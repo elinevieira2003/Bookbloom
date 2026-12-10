@@ -1,11 +1,15 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/palette.dart';
+import '../../core/utils/motion.dart';
 import '../../core/utils/breakpoints.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../books/book.dart';
 import 'book_spine.dart';
+import 'shelf_reorder.dart';
 import 'spine_painter.dart';
 import 'spine_style.dart';
 
@@ -14,7 +18,9 @@ const double _plankHeight = 14;
 
 /// One shelf: title + count + "See all", books standing on a wooden plank.
 /// Scrolls sideways on phones; wraps onto more planks on wide screens.
-class ShelfWidget extends StatelessWidget {
+/// Books can be dragged to a new place on the same shelf: long-press on
+/// phones, a plain drag with a mouse. Screen readers get "Move left/right".
+class ShelfWidget extends ConsumerStatefulWidget {
   const ShelfWidget({
     super.key,
     required this.status,
@@ -23,14 +29,70 @@ class ShelfWidget extends StatelessWidget {
   });
 
   final BookStatus status;
+
+  /// Already in shelf order (see [sortForShelf]).
   final List<Book> books;
   final VoidCallback onAddBook;
+
+  @override
+  ConsumerState<ShelfWidget> createState() => _ShelfWidgetState();
+}
+
+class _ShelfWidgetState extends ConsumerState<ShelfWidget> {
+  late List<Book> _books = widget.books;
+
+  @override
+  void didUpdateWidget(ShelfWidget old) {
+    super.didUpdateWidget(old);
+    if (!identical(old.books, widget.books)) _books = widget.books;
+  }
+
+  void _moveTo(Book book, int index) {
+    final from = _books.indexWhere((b) => b.id == book.id);
+    if (from < 0 || from == index) return;
+    saveShelfOrder(
+      ref: ref,
+      l10n: AppLocalizations.of(context),
+      before: _books,
+      after: moveInShelf(_books, book, index),
+      apply: (books) {
+        if (mounted) setState(() => _books = books);
+      },
+    );
+  }
+
+  Widget _spine(Book book, {required bool longPress}) {
+    final l10n = AppLocalizations.of(context);
+    final i = _books.indexWhere((b) => b.id == book.id);
+    final rtl = Directionality.of(context) == TextDirection.rtl;
+    // "Left" means earlier on the shelf, except in right-to-left languages.
+    final leftIndex = rtl ? i + 1 : i - 1;
+    final rightIndex = rtl ? i - 1 : i + 1;
+    bool ok(int j) => j >= 0 && j < _books.length;
+    return _DraggableSpine(
+      book: book,
+      index: i,
+      indexOf: (b) => _books.indexWhere((x) => x.id == b.id),
+      longPress: longPress,
+      onDrop: (dragged) => _moveTo(dragged, i),
+      customActions: {
+        if (ok(leftIndex))
+          CustomSemanticsAction(label: l10n.moveLeft): () =>
+              _moveTo(book, leftIndex),
+        if (ok(rightIndex))
+          CustomSemanticsAction(label: l10n.moveRight): () =>
+              _moveTo(book, rightIndex),
+      },
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final wide = windowSizeOf(context) != WindowSize.compact;
+    final books = _books;
+    final status = widget.status;
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
@@ -69,13 +131,137 @@ class ShelfWidget extends StatelessWidget {
             duration: const Duration(milliseconds: 250),
             alignment: AlignmentDirectional.topStart,
             child: books.isEmpty
-                ? _EmptyShelf(status: status, onAddBook: onAddBook)
+                ? _EmptyShelf(status: status, onAddBook: widget.onAddBook)
                 : wide
-                ? _WrappedShelf(books: books)
-                : _ScrollingShelf(books: books),
+                // Wide screens: no sideways scrolling, so a plain drag works.
+                ? _WrappedShelf(
+                    books: books,
+                    spine: (b) => _spine(b, longPress: false),
+                  )
+                // Phones: the shelf scrolls sideways, so drag on long-press.
+                : _ScrollingShelf(
+                    books: books,
+                    spine: (b) => _spine(b, longPress: true),
+                  ),
           ),
         ],
       ),
+    );
+  }
+}
+
+/// A spine that can be picked up and dropped onto another spine of the same
+/// shelf. While a book hovers over it, a gap with a marker opens on the side
+/// where the book will land.
+class _DraggableSpine extends StatelessWidget {
+  const _DraggableSpine({
+    required this.book,
+    required this.index,
+    required this.indexOf,
+    required this.longPress,
+    required this.onDrop,
+    required this.customActions,
+  });
+
+  final Book book;
+  final int index;
+  final int Function(Book) indexOf;
+  final bool longPress;
+  final ValueChanged<Book> onDrop;
+  final Map<CustomSemanticsAction, VoidCallback> customActions;
+
+  @override
+  Widget build(BuildContext context) {
+    final spine = BookSpine(
+      key: ValueKey('spine-${book.id}'),
+      book: book,
+      shelfHeight: kShelfHeight,
+      customActions: customActions,
+    );
+    final feedback = Transform.rotate(
+      angle: -0.06,
+      child: Material(
+        color: Colors.transparent,
+        elevation: 8,
+        child: BookSpineArt(
+          book: book,
+          width: SpineStyle.widthFor(book.pageCount),
+          height: kShelfHeight * book.spine.heightFactor,
+        ),
+      ),
+    );
+    final ghost = Opacity(
+      opacity: 0.3,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: BookSpineArt(
+          book: book,
+          width: SpineStyle.widthFor(book.pageCount),
+          height: kShelfHeight * book.spine.heightFactor,
+        ),
+      ),
+    );
+
+    final Widget draggable = longPress
+        ? LongPressDraggable<Book>(
+            data: book,
+            delay: const Duration(milliseconds: 350),
+            hapticFeedbackOnStart: true,
+            feedback: feedback,
+            childWhenDragging: ghost,
+            child: spine,
+          )
+        : Draggable<Book>(
+            data: book,
+            feedback: feedback,
+            childWhenDragging: ghost,
+            child: MouseRegion(cursor: SystemMouseCursors.grab, child: spine),
+          );
+
+    return DragTarget<Book>(
+      onWillAcceptWithDetails: (d) =>
+          d.data.id != book.id && d.data.status == book.status,
+      onAcceptWithDetails: (d) => onDrop(d.data),
+      builder: (context, candidates, _) {
+        final dragged = candidates.whereType<Book>().firstOrNull;
+        // Coming from the start side → lands after this book, and vice versa.
+        final after = dragged != null && indexOf(dragged) < index;
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.end,
+          children: [
+            _DropGap(show: dragged != null && !after),
+            draggable,
+            _DropGap(show: dragged != null && after),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _DropGap extends StatelessWidget {
+  const _DropGap({required this.show});
+
+  final bool show;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: motion(context, kShort),
+      curve: Curves.easeOut,
+      width: show ? 14 : 0,
+      height: kShelfHeight * 0.9,
+      alignment: Alignment.center,
+      child: show
+          ? Container(
+              width: 4,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.primary,
+                borderRadius: BorderRadius.circular(2),
+              ),
+            )
+          : null,
     );
   }
 }
@@ -94,9 +280,10 @@ class _Plank extends StatelessWidget {
 }
 
 class _ScrollingShelf extends StatelessWidget {
-  const _ScrollingShelf({required this.books});
+  const _ScrollingShelf({required this.books, required this.spine});
 
   final List<Book> books;
+  final Widget Function(Book) spine;
 
   @override
   Widget build(BuildContext context) {
@@ -110,8 +297,9 @@ class _ScrollingShelf extends StatelessWidget {
             padding: const EdgeInsetsDirectional.only(start: 8, end: 8, top: 8),
             itemCount: books.length,
             itemBuilder: (_, i) => Align(
+              key: ValueKey(books[i].id),
               alignment: Alignment.bottomCenter,
-              child: BookSpine(book: books[i], shelfHeight: kShelfHeight),
+              child: spine(books[i]),
             ),
           ),
         ),
@@ -123,15 +311,17 @@ class _ScrollingShelf extends StatelessWidget {
 
 /// Wide screens: as many spines per plank as fit, then another plank.
 class _WrappedShelf extends StatelessWidget {
-  const _WrappedShelf({required this.books});
+  const _WrappedShelf({required this.books, required this.spine});
 
   final List<Book> books;
+  final Widget Function(Book) spine;
 
   @override
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final maxRow = constraints.maxWidth - 16;
+        // Leave room for the drop gap that opens while dragging.
+        final maxRow = constraints.maxWidth - 16 - 14;
         final rows = <List<Book>>[[]];
         var used = 0.0;
         for (final b in books) {
@@ -155,7 +345,7 @@ class _WrappedShelf extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.end,
                     children: [
                       for (final b in row)
-                        BookSpine(book: b, shelfHeight: kShelfHeight),
+                        KeyedSubtree(key: ValueKey(b.id), child: spine(b)),
                     ],
                   ),
                 ),

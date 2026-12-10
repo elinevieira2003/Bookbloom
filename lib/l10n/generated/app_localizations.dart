@@ -1539,6 +1539,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{hours} h'**
   String hoursValue(String hours);
+
+  /// No description provided for @shelfOrderSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'New order saved.'**
+  String get shelfOrderSaved;
+
+  /// No description provided for @moveLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Move left'**
+  String get moveLeft;
+
+  /// No description provided for @moveRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Move right'**
+  String get moveRight;
+
+  /// No description provided for @reorderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long-press a book and drag it to change its place, or use the arrows.'**
+  String get reorderHint;
 }
 
 class _AppLocalizationsDelegate

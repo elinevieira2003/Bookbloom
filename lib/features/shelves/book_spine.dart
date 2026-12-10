@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/utils/motion.dart';
@@ -20,10 +21,18 @@ String spineHeroTag(String bookId) => 'spine-$bookId';
 
 /// A book standing on a shelf. Tapping pulls it out into the details.
 class BookSpine extends ConsumerWidget {
-  const BookSpine({super.key, required this.book, required this.shelfHeight});
+  const BookSpine({
+    super.key,
+    required this.book,
+    required this.shelfHeight,
+    this.customActions,
+  });
 
   final Book book;
   final double shelfHeight;
+
+  /// Extra screen-reader actions, e.g. "Move left" / "Move right".
+  final Map<CustomSemanticsAction, VoidCallback>? customActions;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -73,6 +82,7 @@ class BookSpine extends ConsumerWidget {
         percent,
       ),
       excludeSemantics: true,
+      customSemanticsActions: customActions,
       child: Tooltip(
         message: book.title,
         child: InkWell(

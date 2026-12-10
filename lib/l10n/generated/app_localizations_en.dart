@@ -887,4 +887,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String hoursValue(String hours) {
     return '$hours h';
   }
+
+  @override
+  String get shelfOrderSaved => 'New order saved.';
+
+  @override
+  String get moveLeft => 'Move left';
+
+  @override
+  String get moveRight => 'Move right';
+
+  @override
+  String get reorderHint =>
+      'Long-press a book and drag it to change its place, or use the arrows.';
 }

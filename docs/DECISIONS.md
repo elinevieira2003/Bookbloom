@@ -153,6 +153,13 @@ Small choices made where the spec was open. Newest last.
 - Guests keep their own profile (stats and favorites) with a card that explains how to get a public profile. Friends shows only the explanation card with "Create account".
 - Rules: `focusMinutes` must be an int ≥ 0. No new index is needed (the feed and recently-read indexes already exist).
 
+## Reordering books on a shelf
+- Each book stores `shelfOrder` (0 = first). Dragging saves the whole shelf's order in one batch, with an Undo snackbar.
+- Books without a place yet (just added, or just moved from another shelf) stand first, newest first, so a new book is easy to find.
+- Phones: long-press a spine, then drag (a plain drag would fight with the sideways scroll). Wide screens: a plain mouse drag.
+- Accessible alternatives: screen readers get "Move left / Move right" actions on each spine, and "See all" lists have up/down arrow buttons plus long-press drag.
+- No Firestore rule change was needed (the rules don't restrict extra fields).
+
 ## Settings sync per setting (fix)
 
 - Each setting (theme mode, color, font, language) now has its own "changed at" time, on the device (`settings.at.<field>`) and on the account (`settings.changedAt.<field>`). On sign-in the newer choice wins **per setting**. Before, one time covered everything, so picking a language on the login page of a fresh browser made the device "newer" and replaced the theme saved on the account with defaults. Older single-time copies are still read.

@@ -764,10 +764,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get favoritesSaved => 'Favoritos salvos';
 
   @override
-  String get moveUp => 'Subir';
+  String get moveUp => 'Mover para cima';
 
   @override
-  String get moveDown => 'Descer';
+  String get moveDown => 'Mover para baixo';
 
   @override
   String get removeFavorite => 'Remover dos favoritos';
@@ -892,4 +892,17 @@ class AppLocalizationsPt extends AppLocalizations {
   String hoursValue(String hours) {
     return '$hours h';
   }
+
+  @override
+  String get shelfOrderSaved => 'Nova ordem salva.';
+
+  @override
+  String get moveLeft => 'Mover para a esquerda';
+
+  @override
+  String get moveRight => 'Mover para a direita';
+
+  @override
+  String get reorderHint =>
+      'Toque e segure um livro e arraste para mudar o lugar dele, ou use as setas.';
 }
