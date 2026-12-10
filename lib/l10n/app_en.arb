@@ -565,6 +565,27 @@
   "moveLeft": "Move left",
   "moveRight": "Move right",
   "reorderHint": "Long-press a book and drag it to change its place, or use the arrows.",
+  "addConfirm": "Add",
+  "friendsFollowersCount": "Followers ({count})",
+  "@friendsFollowersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendsFollowersEmpty": "No one follows you yet. Share your @username with your friends!",
+  "newFollowersTitle": "New followers",
+  "followBack": "Follow back",
+  "newFollowersSeen": "Got it",
+  "followedYouWhen": "Started following you · {when}",
+  "@followedYouWhen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  },
   "settingsFont": "Font",
   "fontDefault": "Default",
   "@fontDefault": {
@@ -623,7 +644,7 @@
   "helpShelvesQ3": "Can I change the order of my books?",
   "helpShelvesA3": "Yes. Long-press a book and drag it (or just drag with a mouse). The arrows in \"See all\" work too.",
   "helpAddingQ1": "How do I add a book?",
-  "helpAddingA1": "Tap \"Add book\", type a title, author or ISBN, tap the result and choose a shelf. That's it.",
+  "helpAddingA1": "Tap \"Add book\", type a title, author or ISBN, tap the result, pick a shelf and tap Add.",
   "helpAddingQ2": "My book isn't in the search.",
   "helpAddingA2": "Tap \"Can't find it? Add manually\" and type the title. Author and pages are optional.",
   "helpAddingQ3": "How do I rate or favorite a book?",
@@ -639,7 +660,7 @@
   "helpProfileQ2": "What is \"Recently read\"?",
   "helpProfileA2": "The last 4 books you moved to Read, with your stars.",
   "helpFriendsQ1": "How do I find a friend?",
-  "helpFriendsA1": "Type their @username or the start of their name in \"Find friends\" and tap Follow.",
+  "helpFriendsA1": "Type their @username (or just its first letters) in \"Find friends\" and tap Follow.",
   "helpFriendsQ2": "What shows up in the feed?",
   "helpFriendsA2": "When people you follow start or finish a book, rate or favorite one, or read for 5 minutes or more.",
   "helpFriendsQ3": "Why can't I use Friends as a guest?",

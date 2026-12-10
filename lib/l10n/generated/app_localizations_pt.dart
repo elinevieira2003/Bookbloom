@@ -880,6 +880,32 @@ class AppLocalizationsPt extends AppLocalizations {
       'Toque e segure um livro e arraste para mudar o lugar dele, ou use as setas.';
 
   @override
+  String get addConfirm => 'Adicionar';
+
+  @override
+  String friendsFollowersCount(int count) {
+    return 'Seguidores ($count)';
+  }
+
+  @override
+  String get friendsFollowersEmpty =>
+      'Ninguém segue você ainda. Compartilhe seu @usuário com seus amigos!';
+
+  @override
+  String get newFollowersTitle => 'Novos seguidores';
+
+  @override
+  String get followBack => 'Seguir de volta';
+
+  @override
+  String get newFollowersSeen => 'Ok, entendi';
+
+  @override
+  String followedYouWhen(String when) {
+    return 'Começou a seguir você · $when';
+  }
+
+  @override
   String get settingsFont => 'Fonte';
 
   @override
@@ -989,7 +1015,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpAddingA1 =>
-      'Toque em \"Adicionar livro\", digite título, autor ou ISBN, toque no resultado e escolha a estante. Pronto.';
+      'Toque em \"Adicionar livro\", digite título, autor ou ISBN, toque no resultado, escolha a estante e toque em Adicionar.';
 
   @override
   String get helpAddingQ2 => 'Meu livro não aparece na busca.';
@@ -1045,7 +1071,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpFriendsA1 =>
-      'Digite o @usuário ou o começo do nome em \"Encontrar amigos\" e toque em Seguir.';
+      'Digite o @usuário (ou só as primeiras letras) em \"Encontrar amigos\" e toque em Seguir.';
 
   @override
   String get helpFriendsQ2 => 'O que aparece no feed?';

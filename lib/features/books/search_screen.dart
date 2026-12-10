@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/data/data_providers.dart';
 import '../../core/utils/breakpoints.dart';
+import '../../core/utils/motion.dart';
 import '../../core/widgets/help_button.dart';
 import '../../core/widgets/messenger.dart';
 import '../../core/widgets/state_views.dart';
@@ -330,7 +331,8 @@ class _ResultsSkeleton extends StatelessWidget {
   }
 }
 
-/// "Add to shelf": three big shelf buttons + optional stars and heart.
+/// "Add to shelf": pick a shelf (Want to read is picked already), optional
+/// stars and heart, then confirm with "Add".
 /// Returns true if the book was added. Shows a snackbar with Undo.
 Future<bool> showAddToShelfSheet(BuildContext context, BookInfo info) async {
   final compact = windowSizeOf(context) == WindowSize.compact;
@@ -365,12 +367,14 @@ class _AddToShelfSheet extends ConsumerStatefulWidget {
 class _AddToShelfSheetState extends ConsumerState<_AddToShelfSheet> {
   double? _rating;
   bool _favorite = false;
-  BookStatus? _saving;
+  BookStatus _status = BookStatus.want;
+  bool _saving = false;
 
-  Future<void> _add(BookStatus status) async {
-    if (_saving != null) return;
+  Future<void> _add() async {
+    if (_saving) return;
+    final status = _status;
     final l10n = AppLocalizations.of(context);
-    setState(() => _saving = status);
+    setState(() => _saving = true);
     try {
       final actions = ref.read(bookActionsProvider);
       final book = await actions.add(
@@ -388,7 +392,7 @@ class _AddToShelfSheetState extends ConsumerState<_AddToShelfSheet> {
       if (mounted) Navigator.of(context).pop(true);
     } catch (_) {
       if (mounted) {
-        setState(() => _saving = null);
+        setState(() => _saving = false);
         showAppSnackBar(l10n.saveError);
       }
     }
@@ -438,28 +442,32 @@ class _AddToShelfSheetState extends ConsumerState<_AddToShelfSheet> {
           const SizedBox(height: 16),
           Text(l10n.addToShelfTitle, style: theme.textTheme.titleLarge),
           const SizedBox(height: 12),
-          for (final (status, icon) in [
-            (BookStatus.want, Icons.bookmark_add_outlined),
-            (BookStatus.reading, Icons.auto_stories_outlined),
-            (BookStatus.read, Icons.task_alt_rounded),
-          ]) ...[
-            FilledButton.tonalIcon(
-              style: FilledButton.styleFrom(
-                minimumSize: const Size.fromHeight(56),
-                alignment: AlignmentDirectional.centerStart,
-                padding: const EdgeInsetsDirectional.symmetric(horizontal: 20),
-              ),
-              onPressed: _saving == null ? () => _add(status) : null,
-              icon: _saving == status
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(strokeWidth: 2),
-                    )
-                  : Icon(icon),
-              label: Text(statusLabel(l10n, status)),
+          RadioGroup<BookStatus>(
+            groupValue: _status,
+            onChanged: (v) {
+              if (v != null && !_saving) setState(() => _status = v);
+            },
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final (status, icon) in [
+                  (BookStatus.want, Icons.bookmark_add_outlined),
+                  (BookStatus.reading, Icons.auto_stories_outlined),
+                  (BookStatus.read, Icons.task_alt_rounded),
+                ]) ...[
+                  _ShelfChoice(
+                    status: status,
+                    icon: icon,
+                    selected: _status == status,
+                    onTap: _saving
+                        ? null
+                        : () => setState(() => _status = status),
+                  ),
+                  const SizedBox(height: 8),
+                ],
+              ],
             ),
-            const SizedBox(height: 8),
-          ],
+          ),
           const SizedBox(height: 8),
           Text(l10n.addOptional, style: theme.textTheme.labelLarge),
           const SizedBox(height: 4),
@@ -484,7 +492,85 @@ class _AddToShelfSheetState extends ConsumerState<_AddToShelfSheet> {
               ),
             ],
           ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+            ),
+            onPressed: _saving ? null : _add,
+            icon: _saving
+                ? const SizedBox.square(
+                    dimension: 20,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  )
+                : const Icon(Icons.add_rounded),
+            label: Text(l10n.addConfirm),
+          ),
         ],
+      ),
+    );
+  }
+}
+
+/// One shelf to pick in the add sheet: a big row with a radio mark.
+/// The picked one is filled; nothing is saved until "Add".
+class _ShelfChoice extends StatelessWidget {
+  const _ShelfChoice({
+    required this.status,
+    required this.icon,
+    required this.selected,
+    required this.onTap,
+  });
+
+  final BookStatus status;
+  final IconData icon;
+  final bool selected;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final scheme = Theme.of(context).colorScheme;
+    final fg = selected ? scheme.onSecondaryContainer : scheme.onSurface;
+    // One node for screen readers: "Reading, radio button, selected".
+    return MergeSemantics(
+      child: AnimatedContainer(
+        duration: motion(context, kShort),
+        decoration: BoxDecoration(
+          color: selected ? scheme.secondaryContainer : Colors.transparent,
+          borderRadius: BorderRadius.circular(28),
+          border: Border.all(
+            color: selected ? scheme.secondary : scheme.outlineVariant,
+            width: selected ? 2 : 1,
+          ),
+        ),
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(
+            borderRadius: BorderRadius.circular(28),
+            onTap: onTap,
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(minHeight: 56),
+              child: Padding(
+                padding: const EdgeInsetsDirectional.only(start: 20, end: 8),
+                child: Row(
+                  children: [
+                    Icon(icon, color: fg),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        statusLabel(l10n, status),
+                        style: Theme.of(context).textTheme.titleMedium
+                            ?.copyWith(color: fg),
+                      ),
+                    ),
+                    Radio<BookStatus>(value: status, enabled: onTap != null),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }

@@ -1522,6 +1522,48 @@ abstract class AppLocalizations {
   /// **'Long-press a book and drag it to change its place, or use the arrows.'**
   String get reorderHint;
 
+  /// No description provided for @addConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addConfirm;
+
+  /// No description provided for @friendsFollowersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers ({count})'**
+  String friendsFollowersCount(int count);
+
+  /// No description provided for @friendsFollowersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No one follows you yet. Share your @username with your friends!'**
+  String get friendsFollowersEmpty;
+
+  /// No description provided for @newFollowersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New followers'**
+  String get newFollowersTitle;
+
+  /// No description provided for @followBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow back'**
+  String get followBack;
+
+  /// No description provided for @newFollowersSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get newFollowersSeen;
+
+  /// No description provided for @followedYouWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Started following you · {when}'**
+  String followedYouWhen(String when);
+
   /// No description provided for @settingsFont.
   ///
   /// In en, this message translates to:
@@ -1711,7 +1753,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpAddingA1.
   ///
   /// In en, this message translates to:
-  /// **'Tap \"Add book\", type a title, author or ISBN, tap the result and choose a shelf. That\'s it.'**
+  /// **'Tap \"Add book\", type a title, author or ISBN, tap the result, pick a shelf and tap Add.'**
   String get helpAddingA1;
 
   /// No description provided for @helpAddingQ2.
@@ -1807,7 +1849,7 @@ abstract class AppLocalizations {
   /// No description provided for @helpFriendsA1.
   ///
   /// In en, this message translates to:
-  /// **'Type their @username or the start of their name in \"Find friends\" and tap Follow.'**
+  /// **'Type their @username (or just its first letters) in \"Find friends\" and tap Follow.'**
   String get helpFriendsA1;
 
   /// No description provided for @helpFriendsQ2.

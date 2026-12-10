@@ -92,7 +92,28 @@ void main() {
     );
   });
 
-  testWidgets('add a book in 3 taps, then undo', (tester) async {
+  testWidgets('add a book in 3 taps (Want to read is preselected)', (
+    tester,
+  ) async {
+    final db = FakeFirebaseFirestore();
+    final auth = await pumpApp(tester, firestore: db, search: fakeSearch());
+    await tester.tap(find.byType(FloatingActionButton)); // tap 1
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'dom casmurro');
+    await frames(tester, 900);
+    await tester.tap(find.text('Dom Casmurro').first); // tap 2
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Add')); // tap 3
+    await tester.pumpAndSettle();
+    final docs = await db
+        .collection('users/${auth.currentUser!.uid}/books')
+        .get();
+    expect(docs.docs.single['status'], 'want');
+  });
+
+  testWidgets('pick a shelf, nothing is saved until Add, then undo', (
+    tester,
+  ) async {
     final db = FakeFirebaseFirestore();
     final auth = await pumpApp(tester, firestore: db, search: fakeSearch());
 
@@ -107,7 +128,15 @@ void main() {
     await tester.tap(find.text('Dom Casmurro').first); // tap 2
     await tester.pumpAndSettle();
     expect(find.text('Add to shelf'), findsOneWidget);
-    await tester.tap(find.widgetWithText(FilledButton, 'Reading')); // tap 3
+    // Picking a shelf only selects it.
+    await tester.tap(find.text('Reading').last);
+    await tester.pumpAndSettle();
+    expect(find.text('Add to shelf'), findsOneWidget);
+    expect(
+      (await db.collection('users/${auth.currentUser!.uid}/books').get()).docs,
+      isEmpty,
+    );
+    await tester.tap(find.widgetWithText(FilledButton, 'Add'));
     await tester.pumpAndSettle();
 
     expect(find.byType(BookSpine), findsOneWidget);
@@ -138,7 +167,7 @@ void main() {
     );
     await tester.tap(find.text('Next'));
     await tester.pumpAndSettle();
-    await tester.tap(find.widgetWithText(FilledButton, 'Want to read'));
+    await tester.tap(find.widgetWithText(FilledButton, 'Add'));
     await tester.pumpAndSettle();
     expect(find.byType(BookSpine), findsOneWidget);
   });
