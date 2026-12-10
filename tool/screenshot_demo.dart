@@ -221,6 +221,15 @@ Future<void> main() async {
       await db.doc('users/${user.uid}/following/$uid').set({'followedAt': now});
     }
   }
+  // Followers: Leo for a while, Rui just now (shows the "new follower" note).
+  if (!empty) {
+    await db.doc('users/${user.uid}/followers/leo').set({
+      'followedAt': now.subtract(const Duration(days: 3)),
+    });
+    await db.doc('users/${user.uid}/followers/rui').set({
+      'followedAt': now.subtract(const Duration(minutes: 20)),
+    });
+  }
   if (!empty) {
     for (final (uid, name, handle, type, title, rating, minutes, ago) in const [
       ('leo', 'Leo Lima', 'leo_reads', 'finished', 'Dune', 4.5, null, 35),

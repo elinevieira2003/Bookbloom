@@ -144,11 +144,7 @@ class BookActions {
       await _ref
           .read(activityRepositoryProvider)
           .record(
-            actor: (
-              uid: user.uid,
-              name: user.friendlyName ?? username ?? '',
-              username: username,
-            ),
+            actor: (uid: user.uid, name: username ?? '', username: username),
             type: type,
             bookTitle: bookTitle,
             bookCoverUrl: bookCoverUrl,

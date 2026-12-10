@@ -905,4 +905,27 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get reorderHint =>
       'Toque e segure um livro e arraste para mudar o lugar dele, ou use as setas.';
+
+  @override
+  String friendsFollowersCount(int count) {
+    return 'Seguidores ($count)';
+  }
+
+  @override
+  String get friendsFollowersEmpty =>
+      'Ninguém segue você ainda. Compartilhe seu @usuário com seus amigos!';
+
+  @override
+  String get newFollowersTitle => 'Novos seguidores';
+
+  @override
+  String get followBack => 'Seguir de volta';
+
+  @override
+  String get newFollowersSeen => 'Ok, entendi';
+
+  @override
+  String followedYouWhen(String when) {
+    return 'Começou a seguir você · $when';
+  }
 }

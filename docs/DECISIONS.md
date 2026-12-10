@@ -163,3 +163,9 @@ Small choices made where the spec was open. Newest last.
 ## Settings sync per setting (fix)
 
 - Each setting (theme mode, color, font, language) now has its own "changed at" time, on the device (`settings.at.<field>`) and on the account (`settings.changedAt.<field>`). On sign-in the newer choice wins **per setting**. Before, one time covered everything, so picking a language on the login page of a fresh browser made the device "newer" and replaced the theme saved on the account with defaults. Older single-time copies are still read.
+
+## Only the @username is public; followers and new-follower notices
+- Profiles, search results, follow lists and the feed show only the **@username**. Before, the public name came from the start of the email. New accounts store the username as `displayName`; older profiles are fixed the next time their owner opens Profile. Old feed items show the actor's @username too.
+- Followers: following someone also writes `users/{them}/followers/{me}` (same batch), so each person can list who follows them. Only the owner reads that list. Follows made before this change get their follower document once per device when the follower opens Friends.
+- "New followers": a card on Friends lists people who followed you since you last looked, with **Follow back** and **Got it**. Opening the Followers list also marks them as seen. "Last seen" is kept on the device (no extra field on the public profile).
+- Rules: new `followers/{followerUid}` match (create/update only by that follower, only `followedAt` timestamp; delete by the follower or the owner).

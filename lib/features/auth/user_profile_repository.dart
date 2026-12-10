@@ -65,9 +65,10 @@ class FirestoreUserProfileRepository implements UserProfileRepository {
       final userSnap = await tx.get(_user(user.uid));
       if (!reservation.exists) tx.set(_name(username), {'uid': user.uid});
       tx.set(_user(user.uid), {
-        'displayName': user.friendlyName ?? username,
+        // Only the @username is public, never a name taken from the email.
+        'displayName': username,
         // Lowercase copy for "find friends" prefix search.
-        'searchName': (user.friendlyName ?? username).toLowerCase(),
+        'searchName': username,
         'username': username,
         'photoUrl': user.photoUrl,
         if (!userSnap.exists) 'topFavorites': <String>[],
