@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "945758884852",
+    "project_id": "bookbloom-bfcb9",
+    "storage_bucket": "bookbloom-bfcb9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:945758884852:android:2b4bb6f66ebf8bcc655fa1",
+        "android_client_info": {
+          "package_name": "com.bookbloom.bookbloom"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "945758884852-er59lbbtgk3v3qn0a5dorj1p79kpml8u.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBb5T99BP-LZt0DvNqToM1vzSkH6swJ1kc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "945758884852-er59lbbtgk3v3qn0a5dorj1p79kpml8u.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
