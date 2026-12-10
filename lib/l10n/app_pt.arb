@@ -24,6 +24,11 @@
   "themeSystem": "Sistema",
   "themeLight": "Claro",
   "themeDark": "Escuro",
+  "settingsColorTheme": "Cores do app",
+  "colorBrown": "Marrom",
+  "colorWine": "Vinho",
+  "colorPetrol": "Azul petróleo",
+  "colorRust": "Ferrugem",
   "settingsLanguage": "Idioma",
   "backTooltip": "Voltar"
 }

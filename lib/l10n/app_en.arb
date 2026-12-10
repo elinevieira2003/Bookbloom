@@ -34,6 +34,11 @@
   "themeSystem": "System",
   "themeLight": "Light",
   "themeDark": "Dark",
+  "settingsColorTheme": "App colors",
+  "colorBrown": "Brown",
+  "colorWine": "Wine",
+  "colorPetrol": "Petrol blue",
+  "colorRust": "Rust",
   "settingsLanguage": "Language",
   "backTooltip": "Back"
 }

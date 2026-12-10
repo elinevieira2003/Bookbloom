@@ -90,6 +90,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get themeDark => 'Dark';
 
   @override
+  String get settingsColorTheme => 'App colors';
+
+  @override
+  String get colorBrown => 'Brown';
+
+  @override
+  String get colorWine => 'Wine';
+
+  @override
+  String get colorPetrol => 'Petrol blue';
+
+  @override
+  String get colorRust => 'Rust';
+
+  @override
   String get settingsLanguage => 'Language';
 
   @override

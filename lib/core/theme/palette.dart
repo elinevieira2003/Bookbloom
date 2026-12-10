@@ -36,16 +36,22 @@ abstract final class BrandColors {
   ];
 }
 
-/// Theme seed presets offered in Settings (spec §8.7).
-/// `device` means: use the platform's dynamic color, else terracotta.
+/// App color themes the user can pick in Settings, in the order shown.
+///
+/// [brown] is the original look (terracotta seed, tonal spot, which gives the
+/// brown #8D4D2D as primary) and stays the default. The others keep their
+/// exact color as the light-mode primary; dark mode uses lighter tints of it
+/// so text stays readable.
 enum SeedPreset {
-  device(null),
-  terracotta(BrandColors.terracotta),
-  olive(BrandColors.olive),
-  mustard(BrandColors.mustard),
-  dustyRose(BrandColors.dustyRose),
-  inkBlue(BrandColors.inkBlue);
+  brown(BrandColors.terracotta, DynamicSchemeVariant.tonalSpot),
+  wine(Color(0xFF720404), DynamicSchemeVariant.fidelity),
+  petrol(Color(0xFF203F44), DynamicSchemeVariant.fidelity),
+  rust(Color(0xFFB35227), DynamicSchemeVariant.fidelity);
 
-  const SeedPreset(this.color);
-  final Color? color;
+  const SeedPreset(this.color, this.variant);
+  final Color color;
+  final DynamicSchemeVariant variant;
+
+  /// Whether the light theme uses [color] itself as its primary color.
+  bool get exactPrimary => this != brown;
 }

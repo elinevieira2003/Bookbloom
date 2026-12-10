@@ -3,24 +3,37 @@ import 'package:material_ui/material_ui.dart';
 import 'palette.dart';
 import 'typography.dart';
 
-/// Builds light and dark Material 3 themes from a seed color (spec §9.3).
+/// Builds light and dark Material 3 themes from the chosen color theme (spec §9.3).
 abstract final class AppTheme {
   static const double radius = 18;
 
-  static ThemeData light(Color seed, AppFont font) {
-    final scheme = ColorScheme.fromSeed(seedColor: seed).copyWith(
+  /// Light color scheme for a color theme. Its `primary` is also the swatch
+  /// shown in Settings.
+  static ColorScheme lightScheme(SeedPreset seed) {
+    var scheme = ColorScheme.fromSeed(
+      seedColor: seed.color,
+      dynamicSchemeVariant: seed.variant,
+    );
+    if (seed.exactPrimary) {
+      // Use the picked color itself for buttons and highlights.
+      scheme = scheme.copyWith(primary: seed.color, onPrimary: Colors.white);
+    }
+    return scheme.copyWith(
       surface: BrandColors.cream,
       surfaceContainerLowest: BrandColors.paper,
       surfaceContainerLow: BrandColors.paper,
       onSurface: BrandColors.espresso,
     );
-    return _build(scheme, font);
   }
 
-  static ThemeData dark(Color seed, AppFont font) {
+  static ThemeData light(SeedPreset seed, AppFont font) =>
+      _build(lightScheme(seed), font);
+
+  static ThemeData dark(SeedPreset seed, AppFont font) {
     final scheme =
         ColorScheme.fromSeed(
-          seedColor: seed,
+          seedColor: seed.color,
+          dynamicSchemeVariant: seed.variant,
           brightness: Brightness.dark,
         ).copyWith(
           surface: BrandColors.darkBackground,

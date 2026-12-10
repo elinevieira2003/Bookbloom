@@ -84,4 +84,31 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Guest'), findsOneWidget);
   });
+
+  testWidgets('picking an app color changes the theme and is saved', (
+    tester,
+  ) async {
+    await pumpApp(tester, prefs: {'settings.locale': 'pt'});
+    await tester.tap(find.text('Ajustes'));
+    await tester.pumpAndSettle();
+    expect(find.text('Cores do app'), findsOneWidget);
+    final before = Theme.of(tester.element(find.text('Marrom'))).colorScheme;
+
+    await tester.tap(find.text('Vinho'));
+    await tester.pumpAndSettle();
+    final after = Theme.of(tester.element(find.text('Vinho'))).colorScheme;
+    expect(after.primary, isNot(before.primary));
+
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getString('settings.seed'), 'wine');
+  });
+
+  testWidgets('saved app color is loaded on start', (tester) async {
+    await pumpApp(
+      tester,
+      prefs: {'settings.locale': 'en', 'settings.seed': 'petrol'},
+    );
+    final ctx = tester.element(find.byType(NavigationBar));
+    expect(Theme.of(ctx).colorScheme.primary, const Color(0xFF203F44));
+  });
 }

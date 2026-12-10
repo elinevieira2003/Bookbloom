@@ -239,6 +239,36 @@ abstract class AppLocalizations {
   /// **'Dark'**
   String get themeDark;
 
+  /// No description provided for @settingsColorTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'App colors'**
+  String get settingsColorTheme;
+
+  /// No description provided for @colorBrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Brown'**
+  String get colorBrown;
+
+  /// No description provided for @colorWine.
+  ///
+  /// In en, this message translates to:
+  /// **'Wine'**
+  String get colorWine;
+
+  /// No description provided for @colorPetrol.
+  ///
+  /// In en, this message translates to:
+  /// **'Petrol blue'**
+  String get colorPetrol;
+
+  /// No description provided for @colorRust.
+  ///
+  /// In en, this message translates to:
+  /// **'Rust'**
+  String get colorRust;
+
   /// No description provided for @settingsLanguage.
   ///
   /// In en, this message translates to:

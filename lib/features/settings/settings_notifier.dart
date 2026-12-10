@@ -15,7 +15,7 @@ class AppSettings {
   const AppSettings({
     this.themeMode = ThemeMode.system,
     this.locale,
-    this.seed = SeedPreset.device,
+    this.seed = SeedPreset.brown,
     this.font = AppFont.lora,
   });
 
@@ -63,7 +63,7 @@ class SettingsNotifier extends Notifier<AppSettings> {
       seed: byName(
         SeedPreset.values,
         _prefs.getString(_kSeed),
-        SeedPreset.device,
+        SeedPreset.brown,
       ),
       font: byName(AppFont.values, _prefs.getString(_kFont), AppFont.lora),
     );

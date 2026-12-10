@@ -23,3 +23,14 @@ Small choices made where the spec was open. Newest last.
 - **Language list** shows only languages that have an ARB file (en, pt for now).
   All 23 are described in `lib/core/l10n/supported_locales.dart`.
 - **Device language**: if the device language has no translation yet, English is used.
+
+## App colors
+
+- **Four color themes in Settings → Appearance → App colors**: Brown (the
+  original look, default), Wine `#720404`, Petrol blue `#203F44` and Rust
+  `#B35227`, in that order. Saved with `shared_preferences` (`settings.seed`).
+- **The new colors are used exactly** as the light-mode primary; dark mode uses
+  lighter tints of them so text stays readable.
+- **No "device color" option.** Android's dynamic color would replace the brown,
+  so the earlier `device` preset was removed and Brown is always the default.
+  The `dynamic_color` package is still listed but no longer used.
