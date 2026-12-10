@@ -121,20 +121,74 @@ void main() {
     expect(SearchLanguage.forAppLanguage('ja'), SearchLanguage.english);
   });
 
-  test('uses Google when it finds books', () async {
-    final hosts = <String>[];
+  test('asks Google (with and without language) and Open Library', () async {
+    final urls = <Uri>[];
     final api = BookSearchApi(
       client: MockClient((req) async {
-        hosts.add(req.url.host);
-        return jsonResponse(googleJson);
+        urls.add(req.url);
+        return req.url.host == 'openlibrary.org'
+            ? jsonResponse(openLibraryJson)
+            : jsonResponse(googleJson);
       }),
     );
-    final books = await api.search('dom');
+    final books = await api.search('dom', language: SearchLanguage.portuguese);
     expect(books.first.title, 'Dom Casmurro');
-    expect(hosts, ['www.googleapis.com']);
+    expect(books.where((b) => b.title == 'Dom Casmurro'), hasLength(1));
+    expect(urls.map((u) => u.host), [
+      'www.googleapis.com',
+      'www.googleapis.com',
+      'openlibrary.org',
+    ]);
+    expect(urls[0].queryParameters['langRestrict'], 'pt');
+    expect(urls[1].queryParameters.containsKey('langRestrict'), isFalse);
   });
 
-  test('falls back to Open Library when Google fails or is empty', () async {
+  test('unrelated results are dropped and real matches come first', () {
+    BookInfo b(String t, [String a = 'X', String? lang]) => BookInfo(
+      source: BookSource.google,
+      title: t,
+      authors: [a],
+      language: lang,
+    );
+    final ranked = BookSearchApi.rankResults('Palco para vilões', [
+      b('Cristão Mudo sob a Vara de Provação', 'Thomas Brooks', 'pt'),
+      b('Vilões da história'),
+      b('Palco para Vilões', 'Autora', 'pt'),
+      b('Palco para vilões', 'Autora'), // same book again
+      b('Tecendo Limites no Alto Rio Juruá', 'Y', 'pt'),
+    ], language: SearchLanguage.portuguese);
+    expect(ranked.map((x) => x.title), [
+      'Palco para Vilões',
+      'Vilões da história',
+    ]);
+  });
+
+  test('accents and case do not matter', () {
+    expect(
+      BookSearchApi.normalizeText('Nadando no ESCURO, Vilões'),
+      'nadando no escuro, viloes',
+    );
+    expect(BookSearchApi.searchWords('Nadando no escuro'), [
+      'nadando',
+      'escuro',
+    ]);
+    final ranked = BookSearchApi.rankResults('nadando no escuro', [
+      const BookInfo(
+        source: BookSource.openlibrary,
+        title: 'Nadando no Escuro',
+      ),
+    ]);
+    expect(ranked, hasLength(1));
+  });
+
+  test('an ISBN search keeps whatever the sources return', () {
+    final ranked = BookSearchApi.rankResults('978-85-359-0277-8', [
+      const BookInfo(source: BookSource.google, title: 'Dom Casmurro'),
+    ]);
+    expect(ranked, hasLength(1));
+  });
+
+  test('Open Library still answers when Google fails or is empty', () async {
     for (final google in [
       jsonResponse({'error': 'quota'}, 429),
       jsonResponse({'totalItems': 0}),

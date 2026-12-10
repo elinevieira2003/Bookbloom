@@ -124,8 +124,8 @@ List<BookInfo> parseOpenLibrary(Map<String, dynamic> json) {
   return results;
 }
 
-/// Book search: Google Books first, Open Library if Google fails or finds
-/// nothing (spec §7.1). One field for title, author or ISBN.
+/// Book search on Google Books and Open Library (spec §7.1). One field for
+/// title, author or ISBN.
 class BookSearchApi {
   BookSearchApi({http.Client? client, String? googleApiKey})
     : _client = client ?? http.Client(),
@@ -178,6 +178,13 @@ class BookSearchApi {
     return body;
   }
 
+  /// Searches Google Books and Open Library at the same time, merges the
+  /// results, drops duplicates and anything that doesn't match the words
+  /// typed, and puts the best matches first.
+  ///
+  /// With a language filter, Google is also asked without it, because many
+  /// books have no language set; books in the chosen language still come
+  /// first. Only when every source fails is it an error.
   Future<List<BookInfo>> search(
     String query, {
     SearchLanguage language = SearchLanguage.english,
@@ -185,25 +192,128 @@ class BookSearchApi {
     final q = query.trim();
     if (q.isEmpty) return const [];
 
-    var googleFailed = false;
-    try {
-      final found = parseGoogleBooks(await _getJson(googleUri(q, language)));
-      if (found.isNotEmpty) return found;
-    } catch (e) {
-      debugPrint('Google Books search failed: $e');
-      googleFailed = true;
+    Future<List<BookInfo>?> attempt(
+      String name,
+      Uri uri,
+      List<BookInfo> Function(Map<String, dynamic>) parse,
+    ) async {
+      try {
+        return parse(await _getJson(uri));
+      } catch (e) {
+        debugPrint('$name search failed: $e');
+        return null;
+      }
     }
 
-    try {
-      return parseOpenLibrary(await _getJson(openLibraryUri(q, language)));
-    } catch (e) {
-      debugPrint('Open Library search failed: $e');
-      // Both failed: tell the UI. If Google simply found nothing, that's an
-      // empty result, not an error.
-      if (googleFailed) throw const BookSearchException();
-      return const [];
-    }
+    final lists = await Future.wait([
+      attempt('Google Books', googleUri(q, language), parseGoogleBooks),
+      if (language != SearchLanguage.all)
+        attempt(
+          'Google Books (any language)',
+          googleUri(q, SearchLanguage.all),
+          parseGoogleBooks,
+        ),
+      attempt('Open Library', openLibraryUri(q, language), parseOpenLibrary),
+    ]);
+    if (lists.every((l) => l == null)) throw const BookSearchException();
+
+    return rankResults(q, [for (final l in lists) ...?l], language: language);
   }
+
+  /// Merges, de-duplicates, filters and sorts search results.
+  @visibleForTesting
+  static List<BookInfo> rankResults(
+    String query,
+    List<BookInfo> results, {
+    SearchLanguage language = SearchLanguage.all,
+  }) {
+    final isbn = asIsbn(query);
+    final words = searchWords(query);
+    final scored = <({BookInfo book, double score, int order})>[];
+    final seen = <String>{};
+    var order = 0;
+    for (final b in results) {
+      final key =
+          '${normalizeText(b.title)}|${normalizeText(b.authors.firstOrNull ?? '')}';
+      if (!seen.add(key)) continue;
+      double score;
+      if (isbn != null || words.isEmpty) {
+        score = 1;
+      } else {
+        final title = searchWords(b.title).toSet();
+        final authors = searchWords(b.authors.join(' ')).toSet();
+        final inTitle = words.where(title.contains).length;
+        final inAny = words
+            .where((w) => title.contains(w) || authors.contains(w))
+            .length;
+        if (inAny == 0) continue; // nothing in common with what was typed
+        score = inTitle / words.length * 2 + inAny / words.length;
+        if (inTitle == words.length) score += 1;
+      }
+      final lang = language.googleCode;
+      if (lang != null && b.language != null) {
+        final l = b.language!.toLowerCase();
+        if (l == lang || l == language.openLibraryCode) score += 0.5;
+      }
+      if (b.coverUrl != null) score += 0.1;
+      scored.add((book: b, score: score, order: order++));
+    }
+    scored.sort((a, b) {
+      final c = b.score.compareTo(a.score);
+      return c != 0 ? c : a.order.compareTo(b.order);
+    });
+    return [for (final s in scored.take(30)) s.book];
+  }
+
+  /// Lowercase without accents: "Vilões" → "viloes".
+  static String normalizeText(String text) {
+    const from = 'áàâãäåéèêëíìîïóòôõöúùûüçñýÿ';
+    const to = 'aaaaaaeeeeiiiiooooouuuucnyy';
+    final buf = StringBuffer();
+    for (final ch in text.toLowerCase().split('')) {
+      final i = from.indexOf(ch);
+      buf.write(i >= 0 ? to[i] : ch);
+    }
+    return buf.toString();
+  }
+
+  static const _stopWords = {
+    'a',
+    'o',
+    'e',
+    'as',
+    'os',
+    'de',
+    'da',
+    'do',
+    'das',
+    'dos',
+    'em',
+    'no',
+    'na',
+    'nos',
+    'nas',
+    'um',
+    'uma',
+    'para',
+    'por',
+    'com',
+    'the',
+    'of',
+    'and',
+    'an',
+    'to',
+    'in',
+    'on',
+    'for',
+  };
+
+  /// The meaningful words of a text, normalized.
+  static List<String> searchWords(String text) =>
+      normalizeText(text)
+          .split(RegExp(r'[^\p{L}\p{N}]+', unicode: true))
+          .where((w) => w.isNotEmpty && !_stopWords.contains(w))
+          .toList();
 
   void close() => _client.close();
 }
