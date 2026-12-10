@@ -905,4 +905,7 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get reorderHint =>
       'Toque e segure um livro e arraste para mudar o lugar dele, ou use as setas.';
+
+  @override
+  String get addConfirm => 'Adicionar';
 }

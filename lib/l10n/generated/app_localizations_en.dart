@@ -900,4 +900,7 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reorderHint =>
       'Long-press a book and drag it to change its place, or use the arrows.';
+
+  @override
+  String get addConfirm => 'Add';
 }

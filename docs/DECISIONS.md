@@ -163,3 +163,7 @@ Small choices made where the spec was open. Newest last.
 ## Settings sync per setting (fix)
 
 - Each setting (theme mode, color, font, language) now has its own "changed at" time, on the device (`settings.at.<field>`) and on the account (`settings.changedAt.<field>`). On sign-in the newer choice wins **per setting**. Before, one time covered everything, so picking a language on the login page of a fresh browser made the device "newer" and replaced the theme saved on the account with defaults. Older single-time copies are still read.
+
+## Add sheet: pick a shelf, then "Add"
+- The three shelves in "Add to shelf" are now options (radio style) instead of buttons that save at once. Nothing is saved until **Add**, so a wrong tap is harmless.
+- *Want to read* is picked already, so adding still takes 3 taps (Add book → result → Add), as §7.3 asks.

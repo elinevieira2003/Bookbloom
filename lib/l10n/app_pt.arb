@@ -243,5 +243,6 @@
   "shelfOrderSaved": "Nova ordem salva.",
   "moveLeft": "Mover para a esquerda",
   "moveRight": "Mover para a direita",
-  "reorderHint": "Toque e segure um livro e arraste para mudar o lugar dele, ou use as setas."
+  "reorderHint": "Toque e segure um livro e arraste para mudar o lugar dele, ou use as setas.",
+  "addConfirm": "Adicionar"
 }
