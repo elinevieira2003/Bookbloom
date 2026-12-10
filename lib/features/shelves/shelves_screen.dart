@@ -35,7 +35,7 @@ class ShelvesScreen extends ConsumerWidget {
             const SingleChildScrollView(child: LoadingSkeleton(shelves: 3)),
         builder: (context, books) {
           List<Book> on(BookStatus s) =>
-              books.where((b) => b.status == s).toList();
+              sortForShelf(books.where((b) => b.status == s));
           return ListView(
             padding: const EdgeInsets.only(bottom: 96),
             children: [

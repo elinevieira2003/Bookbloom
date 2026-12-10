@@ -77,6 +77,12 @@ class BookActions {
     return updated;
   }
 
+  /// Saves a new order for one shelf (drag and drop, or move buttons).
+  Future<void> reorderShelf(List<Book> ordered) async {
+    await _ref.read(bookRepositoryProvider).reorderShelf(ordered);
+    _bump();
+  }
+
   Future<void> delete(Book book) async {
     await _ref.read(bookRepositoryProvider).deleteBook(book.id);
     _bump();

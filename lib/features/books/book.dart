@@ -81,6 +81,7 @@ class Book {
     this.finishedAt,
     this.addedAt,
     this.updatedAt,
+    this.shelfOrder,
   });
 
   final String id;
@@ -96,6 +97,10 @@ class Book {
   final SpineStyle spine;
   final DateTime? addedAt;
   final DateTime? updatedAt;
+
+  /// Place on its shelf, set when the person drags books around (0 = first).
+  /// Null for books that just arrived on the shelf: they come first.
+  final int? shelfOrder;
 
   String get title => info.title;
   List<String> get authors => info.authors;
@@ -149,6 +154,8 @@ class Book {
       currentPage: next == BookStatus.read && info.pageCount != null
           ? info.pageCount
           : currentPage,
+      // A book moved to another shelf lands at the front of it.
+      shelfOrder: next == status ? null : () => null,
       updatedAt: t,
     );
   }
@@ -162,6 +169,7 @@ class Book {
     DateTime? Function()? startedAt,
     DateTime? Function()? finishedAt,
     DateTime? updatedAt,
+    int? Function()? shelfOrder,
   }) => Book(
     id: id,
     info: info ?? this.info,
@@ -174,6 +182,7 @@ class Book {
     finishedAt: finishedAt != null ? finishedAt() : this.finishedAt,
     addedAt: addedAt,
     updatedAt: updatedAt ?? this.updatedAt,
+    shelfOrder: shelfOrder != null ? shelfOrder() : this.shelfOrder,
   );
 
   Map<String, Object?> toMap() => {
@@ -194,6 +203,7 @@ class Book {
     'spine': spine.toMap(),
     'addedAt': writeDate(addedAt),
     'updatedAt': writeDate(updatedAt),
+    'shelfOrder': shelfOrder,
   };
 
   factory Book.fromMap(String id, Map<String, dynamic> map) {
@@ -224,9 +234,35 @@ class Book {
       ),
       addedAt: readDate(map['addedAt']),
       updatedAt: readDate(map['updatedAt']),
+      shelfOrder: readInt(map['shelfOrder']),
     );
   }
 
   factory Book.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) =>
       Book.fromMap(doc.id, doc.data() ?? const {});
+}
+
+/// The books of one shelf in the order the person arranged them. Books
+/// without a place yet (just added or moved here) come first, newest first.
+List<Book> sortForShelf(Iterable<Book> books) {
+  final list = books.toList();
+  list.sort((a, b) {
+    final ao = a.shelfOrder;
+    final bo = b.shelfOrder;
+    if (ao == null && bo != null) return -1;
+    if (ao != null && bo == null) return 1;
+    if (ao != null && bo != null && ao != bo) return ao.compareTo(bo);
+    final at = a.addedAt;
+    final bt = b.addedAt;
+    final byDate = at == null || bt == null ? 0 : bt.compareTo(at);
+    return byDate != 0 ? byDate : a.id.compareTo(b.id);
+  });
+  return list;
+}
+
+/// [books] with [book] taken out and put back at [index].
+List<Book> moveInShelf(List<Book> books, Book book, int index) {
+  final next = [...books]..removeWhere((b) => b.id == book.id);
+  next.insert(index.clamp(0, next.length), book);
+  return next;
 }

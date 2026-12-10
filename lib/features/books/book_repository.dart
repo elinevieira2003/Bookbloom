@@ -83,5 +83,14 @@ class BookRepository {
     return updated;
   }
 
+  /// Saves the order of one shelf: each book gets its place (0 = first).
+  Future<void> reorderShelf(List<Book> ordered) async {
+    final batch = _db.batch();
+    for (var i = 0; i < ordered.length; i++) {
+      batch.update(_books.doc(ordered[i].id), {'shelfOrder': i});
+    }
+    await batch.commit();
+  }
+
   Future<void> deleteBook(String id) => _books.doc(id).delete();
 }
