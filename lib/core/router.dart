@@ -125,6 +125,12 @@ final routerProvider = Provider<GoRouter>((ref) {
                 path: '/friends',
                 builder: (_, _) => const FriendsScreen(),
               ),
+              GoRoute(
+                path: '/u/:username',
+                builder: (_, state) => PublicProfileScreen(
+                  username: state.pathParameters['username']!,
+                ),
+              ),
             ],
           ),
           StatefulShellBranch(

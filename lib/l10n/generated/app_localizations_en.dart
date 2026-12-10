@@ -694,4 +694,197 @@ class AppLocalizationsEn extends AppLocalizations {
     );
     return '$_temp0';
   }
+
+  @override
+  String get profileReadThisYear => 'Read this year';
+
+  @override
+  String get profileTotalRead => 'Books read';
+
+  @override
+  String get profileHoursFocused => 'Hours focused';
+
+  @override
+  String get profileFavorites => 'Favorite books';
+
+  @override
+  String get profileEdit => 'Edit';
+
+  @override
+  String get profileAddFavorite => 'Add a favorite book';
+
+  @override
+  String get profileEmptySlot => 'Empty spot';
+
+  @override
+  String get profileRecentlyRead => 'Recently read';
+
+  @override
+  String get profileNoRecent => 'No finished books yet.';
+
+  @override
+  String get profileNoFavoritesOther => 'No favorites picked yet.';
+
+  @override
+  String get profileGuestCard =>
+      'Create an account to get a public profile, follow friends and show off your favorite books. Your books come with you.';
+
+  @override
+  String get createAccountButton => 'Create account';
+
+  @override
+  String get favoritesEditorTitle => 'Your 4 favorite books';
+
+  @override
+  String get favoritesEditorHint =>
+      'Drag or use the arrows to change the order.';
+
+  @override
+  String get favoritesPickTitle => 'Pick a favorite';
+
+  @override
+  String get favoritesSearchHint => 'Search your books';
+
+  @override
+  String get favoritesNoBooks =>
+      'Add books to your shelves first, then pick your favorites here.';
+
+  @override
+  String get favoritesNoMatch => 'No book matches that.';
+
+  @override
+  String get favoritesAdd => 'Add a book';
+
+  @override
+  String get favoritesSaved => 'Favorites saved';
+
+  @override
+  String get moveUp => 'Move up';
+
+  @override
+  String get moveDown => 'Move down';
+
+  @override
+  String get removeFavorite => 'Remove from favorites';
+
+  @override
+  String get follow => 'Follow';
+
+  @override
+  String get followingButton => 'Following';
+
+  @override
+  String get friendsSearchHint => 'Find friends by @username or name';
+
+  @override
+  String get friendsNoResults =>
+      'No one found. Check the @username and try again.';
+
+  @override
+  String get friendsFollowingEmpty => 'You don\'t follow anyone yet.';
+
+  @override
+  String get friendsFeedTitle => 'What your friends are reading';
+
+  @override
+  String get friendsFeedEmpty => 'Follow friends to see what they\'re reading.';
+
+  @override
+  String get friendsFeedQuiet =>
+      'Your friends haven\'t shared anything yet. Come back soon!';
+
+  @override
+  String get friendsFind => 'Find friends';
+
+  @override
+  String get friendsGuestTitle => 'Friends need an account';
+
+  @override
+  String get friendsGuestBody =>
+      'To follow friends and share what you read, you need a public profile. Create an account and your guest books come with you.';
+
+  @override
+  String get friendsYou => 'You';
+
+  @override
+  String get timeJustNow => 'just now';
+
+  @override
+  String get timeYesterday => 'yesterday';
+
+  @override
+  String profileNotFound(String username) {
+    return 'We couldn\'t find @$username.';
+  }
+
+  @override
+  String followedMessage(String name) {
+    return 'You\'re following $name.';
+  }
+
+  @override
+  String unfollowedMessage(String name) {
+    return 'You unfollowed $name.';
+  }
+
+  @override
+  String friendsFollowingCount(int count) {
+    return 'Following ($count)';
+  }
+
+  @override
+  String activityStarted(String name, String title) {
+    return '$name started reading $title';
+  }
+
+  @override
+  String activityFinished(String name, String title) {
+    return '$name finished $title';
+  }
+
+  @override
+  String activityFavorited(String name, String title) {
+    return '$name favorited $title';
+  }
+
+  @override
+  String activityRated(String name, String title) {
+    return '$name rated $title';
+  }
+
+  @override
+  String activitySession(String name, String title, int minutes) {
+    return '$name read $title for $minutes min';
+  }
+
+  @override
+  String timeMinutesAgo(int count) {
+    return '$count min ago';
+  }
+
+  @override
+  String timeHoursAgo(int count) {
+    return '$count h ago';
+  }
+
+  @override
+  String timeDaysAgo(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count days ago',
+      one: '1 day ago',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String favoriteSlotLabel(int position, String title) {
+    return 'Favorite $position: $title';
+  }
+
+  @override
+  String hoursValue(String hours) {
+    return '$hours h';
+  }
 }

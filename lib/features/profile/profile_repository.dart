@@ -34,7 +34,7 @@ class ProfileRepository {
     final prefix = q.replaceFirst('@', '');
     final snap = await _users
         .where('searchName', isGreaterThanOrEqualTo: prefix)
-        .where('searchName', isLessThan: '$prefix')
+        .where('searchName', isLessThan: '$prefix\uf8ff')
         .limit(limit)
         .get();
     final results = <String, UserProfile>{};
@@ -46,6 +46,33 @@ class ProfileRepository {
     }
     return results.values.toList();
   }
+
+  /// Read counts for the stats row: this year and in total. Reads only
+  /// books on the Read shelf, which friends are allowed to see.
+  Future<({int thisYear, int total})> readCounts(
+    String uid, {
+    required DateTime now,
+  }) async {
+    final snap = await _users
+        .doc(uid)
+        .collection('books')
+        .where('status', isEqualTo: BookStatus.read.name)
+        .get();
+    final books = snap.docs.map(Book.fromDoc);
+    final thisYear = books
+        .where((b) => (b.finishedAt ?? b.updatedAt)?.year == now.year)
+        .length;
+    return (thisYear: thisYear, total: snap.size);
+  }
+
+  /// Adds focus time to the public total (after a session).
+  Future<void> addFocusMinutes(String uid, int minutes) => _users.doc(uid).set({
+    'focusMinutes': FieldValue.increment(minutes),
+  }, SetOptions(merge: true));
+
+  /// Corrects the public total (own profile, computed from the sessions).
+  Future<void> setFocusMinutes(String uid, int minutes) =>
+      _users.doc(uid).set({'focusMinutes': minutes}, SetOptions(merge: true));
 
   /// Saves the ordered top favorites (max 4) for the signed-in person.
   Future<void> setTopFavorites(String uid, List<String> bookIds) =>

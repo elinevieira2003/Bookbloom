@@ -12,6 +12,7 @@ class UserProfile {
     this.username,
     this.photoUrl,
     this.topFavorites = const [],
+    this.focusMinutes = 0,
     this.createdAt,
     this.updatedAt,
   });
@@ -27,6 +28,10 @@ class UserProfile {
 
   /// Book ids, in the order the person chose. At most 4.
   final List<String> topFavorites;
+
+  /// Total focus time, kept on the profile so friends can see
+  /// "hours focused" (sessions themselves are private).
+  final int focusMinutes;
   final DateTime? createdAt;
   final DateTime? updatedAt;
 
@@ -40,10 +45,14 @@ class UserProfile {
       username: map['username'] as String?,
       photoUrl: map['photoUrl'] as String?,
       topFavorites: favorites.take(maxFavorites).toList(),
+      focusMinutes: readInt(map['focusMinutes']) ?? 0,
       createdAt: readDate(map['createdAt']),
       updatedAt: readDate(map['updatedAt']),
     );
   }
+
+  /// "@ana", or null without a username.
+  String? get handle => username == null ? null : '@$username';
 
   factory UserProfile.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) =>
       UserProfile.fromMap(doc.id, doc.data() ?? const {});
