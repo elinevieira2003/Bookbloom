@@ -134,11 +134,14 @@ class BookSearchApi {
   /// The team's Google Books key, kept in the code at the team's request.
   /// It is a browser key that ships in the web app anyway, and it is
   /// restricted in Google Cloud to the Books API, http://localhost:5000 and
-  /// the GitHub Pages site. `--dart-define=BOOKS_API_KEY=...` overrides it.
-  static const _defaultApiKey = String.fromEnvironment(
-    'BOOKS_API_KEY',
-    defaultValue: 'AIzaSyAf_5WEsGPWnUWDUibtmHufyaMnUwLhgjI',
-  );
+  /// the GitHub Pages site.
+  static const teamApiKey = 'AIzaSyAf_5WEsGPWnUWDUibtmHufyaMnUwLhgjI';
+
+  /// `--dart-define=BOOKS_API_KEY=...` overrides the team key. An empty
+  /// value (e.g. an unset variable in a run config) keeps the team key.
+  static const _envApiKey = String.fromEnvironment('BOOKS_API_KEY');
+  static String get _defaultApiKey =>
+      _envApiKey.isNotEmpty ? _envApiKey : teamApiKey;
 
   final http.Client _client;
   final String _apiKey;
@@ -166,6 +169,9 @@ class BookSearchApi {
       'langRestrict': ?language.googleCode,
       'maxResults': '$maxResults',
       'printType': 'books',
+      // Google refuses requests when it can't tell the reader's country
+      // (some networks and VPNs), so we always say which store to use.
+      'country': language == SearchLanguage.english ? 'US' : 'BR',
       if (_apiKey.isNotEmpty) 'key': _apiKey,
     });
   }
@@ -231,8 +237,12 @@ class BookSearchApi {
     final lists = <List<BookInfo>?>[await googleCall];
     // Ask Google again without the language filter only when the filtered
     // search found little (many books have no language set).
+    // (Not after a failure such as 429 "too many requests": that would only
+    // spend more of the quota.)
+    final first = lists.first;
     if (language != SearchLanguage.all &&
-        (lists.first?.length ?? 0) < fewResults) {
+        first != null &&
+        first.length < fewResults) {
       lists.add(
         await attempt(
           'Google Books (any language)',

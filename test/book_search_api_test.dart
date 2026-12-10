@@ -147,6 +147,26 @@ void main() {
     },
   );
 
+  test('the team key is sent by default', () {
+    final uri = BookSearchApi().googleUri('dune', SearchLanguage.english);
+    expect(uri.queryParameters['key'], BookSearchApi.teamApiKey);
+    expect(uri.queryParameters['country'], 'US');
+  });
+
+  test('a Google failure (429) is not retried without the language', () async {
+    final urls = <Uri>[];
+    final api = BookSearchApi(
+      client: MockClient((req) async {
+        urls.add(req.url);
+        return req.url.host == 'openlibrary.org'
+            ? jsonResponse(openLibraryJson)
+            : jsonResponse({'error': 'quota'}, 429);
+      }),
+    );
+    await api.search('little women', language: SearchLanguage.portuguese);
+    expect(urls.where((u) => u.host == 'www.googleapis.com'), hasLength(1));
+  });
+
   test('enough filtered results: Google is asked only once', () async {
     final many = {
       'items': [

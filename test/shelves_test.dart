@@ -100,7 +100,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(SearchScreen), findsOneWidget);
     await tester.enterText(find.byType(TextField), 'dom casmurro');
-    await frames(tester);
+    await frames(tester, 900);
     expect(find.text('Dom Casmurro'), findsWidgets);
     expect(find.text('1899 · 256 pages'), findsOneWidget);
 

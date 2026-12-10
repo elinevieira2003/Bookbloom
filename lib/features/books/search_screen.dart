@@ -19,7 +19,7 @@ import 'book_search_api.dart';
 import 'rating_widgets.dart';
 
 /// Search → tap a result → pick a shelf: a book is added in 3 taps
-/// (spec §7.3). One field for title, author or ISBN, 400 ms debounce.
+/// (spec §7.3). One field for title, author or ISBN, 600 ms debounce.
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
 
@@ -51,7 +51,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
 
   void _onChanged(String text) {
     _debounce?.cancel();
-    _debounce = Timer(const Duration(milliseconds: 400), () => _search(text));
+    _debounce = Timer(const Duration(milliseconds: 600), () => _search(text));
   }
 
   void _search(String text) {
