@@ -159,6 +159,11 @@ void main() {
       await tester.tap(find.text('Continue'));
       await settle(tester);
       expect(find.byType(NavigationBar), findsOneWidget);
+
+      // The account sheet shows the chosen @username, not the email prefix.
+      await tester.tap(find.byTooltip('Account'));
+      await settle(tester);
+      expect(find.text('@ana_reads'), findsOneWidget);
     });
 
     testWidgets('guest can upgrade and keeps the same account', (tester) async {

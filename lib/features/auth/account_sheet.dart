@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/utils/breakpoints.dart';
 import '../../core/widgets/user_avatar.dart';
 import '../../l10n/generated/app_localizations.dart';
+import 'app_user.dart';
 import 'auth_providers.dart';
 
 /// Opens the account panel: bottom sheet on phones, dialog on larger
@@ -77,19 +78,22 @@ class AccountPanel extends ConsumerWidget {
           children: [
             Center(child: UserAvatar(user: user, radius: 36)),
             const SizedBox(height: 12),
-            Text(
-              isGuest ? l10n.accountGuest : (user.friendlyName ?? ''),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.titleLarge,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              isGuest ? l10n.accountGuestInfo : (user.email ?? ''),
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
+            if (isGuest) ...[
+              Text(
+                l10n.accountGuest,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.titleLarge,
               ),
-            ),
+              const SizedBox(height: 4),
+              Text(
+                l10n.accountGuestInfo,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ] else
+              _MemberNames(user: user),
             const SizedBox(height: 20),
             if (isGuest) ...[
               FilledButton.icon(
@@ -129,6 +133,69 @@ class AccountPanel extends ConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Name, @username (read from Firestore with a FutureBuilder) and email.
+/// Without a real display name, the @username is the main name.
+class _MemberNames extends ConsumerStatefulWidget {
+  const _MemberNames({required this.user});
+
+  final AppUser user;
+
+  @override
+  ConsumerState<_MemberNames> createState() => _MemberNamesState();
+}
+
+class _MemberNamesState extends ConsumerState<_MemberNames> {
+  late Future<String?> _username = _load();
+
+  Future<String?> _load() =>
+      ref.read(userProfileRepositoryProvider).getUsername(widget.user.uid);
+
+  @override
+  void didUpdateWidget(_MemberNames old) {
+    super.didUpdateWidget(old);
+    if (old.user.uid != widget.user.uid) _username = _load();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final user = widget.user;
+    final realName = user.displayName?.trim();
+    final hasName = realName != null && realName.isNotEmpty;
+    return FutureBuilder<String?>(
+      future: _username,
+      builder: (context, snap) {
+        final handle = snap.data == null ? null : '@${snap.data}';
+        final title = hasName ? realName : (handle ?? user.friendlyName ?? '');
+        final lines = [
+          if (hasName && handle != null) handle,
+          if (user.email != null) user.email!,
+        ];
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              title,
+              textAlign: TextAlign.center,
+              style: theme.textTheme.titleLarge,
+            ),
+            for (final line in lines) ...[
+              const SizedBox(height: 4),
+              Text(
+                line,
+                textAlign: TextAlign.center,
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
+          ],
+        );
+      },
     );
   }
 }
