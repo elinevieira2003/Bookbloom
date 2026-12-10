@@ -1,0 +1,141 @@
+# Decisions
+
+Small choices made where the spec was open. Newest last.
+
+## Phase 0
+
+- **App name is a placeholder.** `kAppName = 'Bookbloom'` in `lib/core/constants.dart`
+  (the spec's working title is "Shelf & Sprout"). Also change it in `web/index.html`,
+  `web/manifest.json` and `android/app/src/main/AndroidManifest.xml` if renamed.
+- **Flutter 3.50 uses `package:material_ui`.** Material was moved out of the core
+  framework into the `material_ui` package, so the code imports
+  `package:material_ui/material_ui.dart` instead of `package:flutter/material.dart`.
+  `flutter_localizations` is still listed (spec requirement) but the generated
+  localizations use `material_ui`'s `GlobalMaterialLocalizations`.
+- **ARB files live in `lib/l10n/`** (Flutter's default) and generated code in
+  `lib/l10n/generated/` (committed, so the app builds without running `flutter gen-l10n`).
+- **Help sections are route parameters**: `/help/shelves`, `/help/focus`, etc.
+- **Account opens as a bottom sheet on phones, a dialog on wider screens.**
+  It shows "Guest" until Phase 1 adds sign-in.
+- **Settings in Phase 0** only has theme mode and language so the Riverpod
+  `SettingsNotifier` (saved with `shared_preferences`) can be tried. Seed color
+  and font are already in the notifier and theme; their controls come in Phase 6.
+- **Language list** shows only languages that have an ARB file (en, pt for now).
+  All 23 are described in `lib/core/l10n/supported_locales.dart`.
+- **Device language**: if the device language has no translation yet, English is used.
+
+## App colors
+
+- **Four color themes in Settings → Appearance → App colors**: Brown (the
+  original look, default), Wine `#720404`, Petrol blue `#203F44` and Rust
+  `#B35227`, in that order. Saved with `shared_preferences` (`settings.seed`).
+- **The new colors are used exactly** as the light-mode primary; dark mode uses
+  lighter tints of them so text stays readable.
+- **No "device color" option.** Android's dynamic color would replace the brown,
+  so the earlier `device` preset was removed and Brown is always the default.
+  The `dynamic_color` package is still listed but no longer used.
+
+## Phase 1 (auth & login)
+
+- **Demo mode until Firebase is set up.** `lib/firebase_options.dart` is a
+  placeholder that `flutterfire configure` replaces. While it is the
+  placeholder, the app runs with in-memory sign-in (`LocalAuthRepository`)
+  and the login card says so. Google sign-in is not available in demo mode.
+- **Routes:** `/` is a short splash while we find out who is signed in,
+  `/login` is the sign-in/create form, `/welcome` is the "Choose your
+  @username" step. Help stays reachable while signed out (`/help/account`).
+- **Guests may open `/login`** (from Account → "Create account / Sign in")
+  to upgrade. Creating an account or using Google links the guest account,
+  so the uid and all books stay. Signing into an existing account with email
+  cannot merge, so we sign in and say that guest books were not moved.
+- **Username step only for real accounts**, once, when `users/{uid}` has no
+  `username`. If the check fails (e.g. offline) the person is let in rather
+  than blocked; they'll be asked again next time.
+- **Username is reserved in a transaction** (`usernames/{name}` + `users/{uid}`).
+  A starter `firestore.rules` covers just these two collections; Phase 2
+  extends it.
+- **Language picker shows only translated languages** (en, pt for now), as a
+  searchable grid of SVG flags. It is the same picker on the login page and in
+  Settings. The search also matches English names ("Portuguese").
+- **Log out**: guests get a confirmation (their data can't be recovered);
+  members log out directly.
+
+## Phase 2 (data layer)
+
+- **Repositories talk to Firestore directly** (`BookRepository`,
+  `SessionRepository`, `ProfileRepository`, `FollowRepository`,
+  `ActivityRepository`), one-shot `.get()` reads only. Tests use
+  `fake_cloud_firestore`. There is no in-memory copy for demo mode: data
+  screens need the real Firebase project.
+- **Spines use a stable FNV-1a hash** of the lowercased title (`String.hashCode`
+  differs between platforms). The style is still stored with the book, so
+  changing the algorithm later never changes existing spines. `leaf_vine` is
+  stored with an underscore, as in the spec.
+- **Spine width**: 100 pages → 28 px, 800+ pages → 56 px, unknown → 36 px.
+- **Moving to Read** sets `currentPage` to the page count (100% progress).
+  Moving back to Reading clears `finishedAt` but keeps `startedAt`.
+- **Book search**: Google Books first; Open Library is used when Google fails
+  *or* finds nothing. Only when both fail does the UI show an error. ISBNs
+  (with or without dashes) are searched as `isbn:` on Google and `isbn=` on
+  Open Library. Subtitles are appended to the title ("Dune: Deluxe").
+- **"Find friends" search** uses a lowercase `searchName` field on
+  `users/{uid}` (prefix search) plus an exact `@username` lookup. Only people
+  with a username are listed.
+- **Per-book session history is sorted in the app**, so it needs no extra
+  Firestore index. Two composite indexes are needed and are in
+  `firestore.indexes.json`: feed (`actorUid` + `createdAt`) and recently read
+  (`status` + `finishedAt`).
+- **Feed**: following ids are split into chunks of 30 (`whereIn` limit), each
+  chunk returns its newest 50, then they're merged and cut to 50.
+- **Activities**: focus sessions under 5 minutes are not posted; activity
+  `createdAt` is a server timestamp (the rules check it).
+- **Books of other people** are readable only if read, favorite, or in their
+  top 4 (rules use a `get()` of the profile for the top 4).
+- **`DataFutureBuilder`** is the one FutureBuilder helper: the future is made
+  in `initState`, remade only when its refresh counter bumps or on Retry, and
+  old data stays on screen while a refresh loads.
+
+## Phase 3 (shelves & books)
+
+- **Delete uses Undo, no confirmation dialog.** §8.3 mentions a
+  confirmation, but §10.4 says reversible actions (including deleting a book)
+  get Undo instead of "Are you sure?". Undo is simpler, so we went with it.
+  Moving a book and unfavoriting also show Undo.
+- **Search and Book details are full-screen pages** (`/search`,
+  `/book/:id`) with a back arrow; "See all" (`/shelves/<status>`) stays inside
+  the Shelves tab.
+- **Add sheet**: bottom sheet on phones, dialog on wider screens. Tapping a
+  star again clears the rating there. After adding, the app returns to the
+  shelves, the spine drops onto its plank and a snackbar offers Undo.
+- **Feed events** are posted by `BookActions` for real accounts only:
+  started / finished / favorited / rated (one event per change). A feed
+  failure never blocks the book change.
+- **Spines** draw the title in the theme's serif font and repaint once web
+  fonts finish loading. Width 28–56 px from page count; on phones a shelf
+  scrolls sideways, on tablets/desktop it wraps onto more planks.
+- **Details on desktop** use two columns (info left, sessions right).
+- **Screenshot demo**: `tool/screenshot_demo.dart` runs the app with fake
+  Firestore and sample books, only for screenshots. Build it with
+  `flutter build web --debug -t tool/screenshot_demo.dart`. It is not part
+  of the real app.
+
+## Google Books key
+
+- The key is restricted in Google Cloud to the Books API and to `http://localhost:5000/*` and the GitHub Pages site. Google doesn't accept a wildcard port, so local runs use `--web-port 5000` (README and `.vscode/launch.json`).
+- The team chose to keep the key in the code (`book_search_api.dart`), so nobody needs extra flags. This differs from CLAUDE.md §7.1. It is a browser key that ships in the web app anyway, and the restrictions above protect it. `--dart-define=BOOKS_API_KEY=...` still overrides it.
+
+## Settings follow the account
+
+- Theme mode, color, font and language are saved on the device and in `users/{uid}.settings` (with `changedAt`). When someone signs in, the newest copy wins. This matters because `flutter run -d chrome` opens a fresh browser profile every time, so device storage starts empty.
+
+## Phase 4: Focus and garden
+
+- The timer counts **up** (reading time) and shows how many minutes are left until the plant is fully grown. People can keep reading after the plant is grown; the plant just stays full.
+- Growth stage = `floor(elapsed / growTime × 4)`, so stage 4 (full) is reached exactly at 15/30/60 min. Pauses don't count.
+- The running timer is stored in `shared_preferences` (`focus.running`: book, start page, plant, start time, pause info). After a reload the elapsed time is recalculated from the start time, so nothing is lost.
+- If the Reading shelf is empty, the setup lists *Want to read* books with a "Start reading" button that moves the book to Reading (spec §8.4).
+- After Finish the session is saved, the book's bookmark moves to the page entered, members get a "read for N min" feed event (≥ 5 min), and the Garden tab opens with the new plant popping in. If the page equals the book's page count, we ask "Mark as read?".
+- Partial plants are shown as healthy smaller plants (never withered). Fully grown ones get a soft mustard halo and a star.
+- "This week" in the garden starts on Monday.
+- On phones the "Focus running" pill is an icon button (with tooltip) to keep the app bar from overflowing at 320 px; wider screens show icon + text.
+- Debug builds show the Firebase start-up error under the demo-mode notice, so the team can see why Firebase didn't connect.
