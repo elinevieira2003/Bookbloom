@@ -129,6 +129,22 @@ void main() {
       return books.setCurrentPage(b, page);
     }
 
+    testWidgets('the default plant from Settings is already picked', (
+      tester,
+    ) async {
+      await addDune();
+      await open(
+        tester,
+        prefs: const {'settings.locale': 'en', 'settings.defaultPlant': 'bush'},
+      );
+      await tester.ensureVisible(find.text('Start'));
+      await tester.tap(find.text('Start'));
+      await frames(tester);
+      final sp = await SharedPreferences.getInstance();
+      final running = jsonDecode(sp.getString('focus.running')!) as Map;
+      expect(running['plant'], 'bush');
+    });
+
     testWidgets('start, pause, finish: session saved and page moved', (
       tester,
     ) async {

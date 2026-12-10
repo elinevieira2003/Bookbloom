@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../books/book.dart';
 import '../books/book_actions.dart';
 import '../books/book_cover.dart';
+import '../settings/settings_notifier.dart';
 import 'focus_session.dart';
 import 'focus_session_notifier.dart';
 import 'plant_labels.dart';
@@ -64,7 +65,7 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
   final _formKey = GlobalKey<FormState>();
   final _page = TextEditingController();
   String? _selectedId;
-  PlantType _plant = PlantType.flower;
+  late PlantType _plant = ref.read(settingsProvider).defaultPlant;
   String? _movingId;
 
   List<Book> get _reading =>

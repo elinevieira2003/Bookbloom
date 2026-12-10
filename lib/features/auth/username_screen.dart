@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/widgets/app_logo.dart';
 import '../../core/widgets/messenger.dart';
+import '../../core/widgets/help_button.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'auth_providers.dart';
 import 'user_profile_repository.dart';
@@ -127,6 +128,7 @@ class _UsernameScreenState extends ConsumerState<UsernameScreen> {
         backgroundColor: Colors.transparent,
         automaticallyImplyLeading: false,
         actions: [
+          const HelpButton(section: 'account'),
           TextButton(
             onPressed: () => ref.read(authRepositoryProvider).signOut(),
             child: Text(l10n.accountLogOut),

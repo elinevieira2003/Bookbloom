@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../l10n/generated/app_localizations.dart';
 import '../utils/breakpoints.dart';
+import '../utils/motion.dart';
 
 /// The 5 main destinations, in tab order.
 class _Destination {
@@ -34,10 +35,57 @@ final _destinations = <_Destination>[
 
 /// Responsive navigation shell (spec §13): bottom bar on phones,
 /// rail on tablets, extended rail on desktop.
-class AppShell extends StatelessWidget {
+class AppShell extends StatefulWidget {
   const AppShell({super.key, required this.navigationShell});
 
   final StatefulNavigationShell navigationShell;
+
+  @override
+  State<AppShell> createState() => _AppShellState();
+}
+
+class _AppShellState extends State<AppShell>
+    with SingleTickerProviderStateMixin {
+  // Fade-through between tabs (spec §12): the new tab fades and rises in.
+  late final _fade = AnimationController(
+    vsync: this,
+    duration: kMedium,
+    value: 1,
+  );
+
+  StatefulNavigationShell get navigationShell => widget.navigationShell;
+
+  @override
+  void didUpdateWidget(AppShell old) {
+    super.didUpdateWidget(old);
+    if (old.navigationShell.currentIndex != navigationShell.currentIndex) {
+      if (motion(context, kMedium) == Duration.zero) {
+        _fade.value = 1;
+      } else {
+        _fade.forward(from: 0);
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _fade.dispose();
+    super.dispose();
+  }
+
+  Widget get _body {
+    final curve = CurvedAnimation(parent: _fade, curve: Curves.easeOutCubic);
+    return FadeTransition(
+      opacity: curve,
+      child: SlideTransition(
+        position: Tween(
+          begin: const Offset(0, 0.015),
+          end: Offset.zero,
+        ).animate(curve),
+        child: navigationShell,
+      ),
+    );
+  }
 
   void _go(int index) => navigationShell.goBranch(
     index,
@@ -52,7 +100,7 @@ class AppShell extends StatelessWidget {
 
     if (size == WindowSize.compact) {
       return Scaffold(
-        body: navigationShell,
+        body: _body,
         bottomNavigationBar: NavigationBar(
           selectedIndex: navigationShell.currentIndex,
           onDestinationSelected: _go,
@@ -92,7 +140,7 @@ class AppShell extends StatelessWidget {
             ),
           ),
           const VerticalDivider(width: 1),
-          Expanded(child: navigationShell),
+          Expanded(child: _body),
         ],
       ),
     );

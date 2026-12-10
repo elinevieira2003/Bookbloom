@@ -24,7 +24,7 @@ class EmptyState extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Center(
+    return _CenteredScroll(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -65,7 +65,7 @@ class ErrorState extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    return Center(
+    return _CenteredScroll(
       child: Padding(
         padding: const EdgeInsets.all(24),
         child: Column(
@@ -193,6 +193,32 @@ class _LoadingSkeletonState extends State<LoadingSkeleton>
           },
         ),
       ),
+    );
+  }
+}
+
+/// Centers [child] and lets it scroll when the space is too short (small
+/// phones, large text, the keyboard open), instead of overflowing.
+class _CenteredScroll extends StatelessWidget {
+  const _CenteredScroll({required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return LayoutBuilder(
+      builder: (context, c) {
+        if (!c.hasBoundedHeight) return Center(child: child);
+        return SingleChildScrollView(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              minHeight: c.maxHeight,
+              minWidth: c.hasBoundedWidth ? c.maxWidth : 0,
+            ),
+            child: Center(child: child),
+          ),
+        );
+      },
     );
   }
 }

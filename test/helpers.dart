@@ -35,7 +35,8 @@ Future<LocalAuthRepository> pumpApp(
     tester.platformDispatcher.textScaleFactorTestValue = textScale;
     addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
   }
-  SharedPreferences.setMockInitialValues(prefs);
+  // The welcome tour is tested on its own; skip it everywhere else.
+  SharedPreferences.setMockInitialValues({'onboarding.done': true, ...prefs});
   final sp = await SharedPreferences.getInstance();
   final repo = auth ?? LocalAuthRepository();
   if (asGuest && repo.currentUser == null) await repo.continueAsGuest();
@@ -58,4 +59,20 @@ Future<LocalAuthRepository> pumpApp(
   );
   await tester.pumpAndSettle();
   return repo;
+}
+
+/// Scrolls the page's main list until [finder] is built and visible
+/// (long lists only build what's on screen).
+Future<void> scrollTo(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: find
+        .descendant(
+          of: find.byType(ListView).last,
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  await tester.pumpAndSettle();
 }

@@ -277,6 +277,18 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     expect(find.byType(BookSpine), findsWidgets);
+
+    // Book details and search fit too.
+    await tester.tap(find.byType(BookSpine).first);
+    await frames(tester);
+    expect(find.byType(BookDetailsScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
+    await tester.tap(find.byTooltip('Back'));
+    await frames(tester);
+    await tester.tap(find.byType(FloatingActionButton));
+    await frames(tester);
+    expect(find.byType(SearchScreen), findsOneWidget);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('every motif and color paints without errors', (tester) async {
