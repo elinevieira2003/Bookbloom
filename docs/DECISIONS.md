@@ -118,3 +118,8 @@ Small choices made where the spec was open. Newest last.
   Firestore and sample books, only for screenshots. Build it with
   `flutter build web --debug -t tool/screenshot_demo.dart`. It is not part
   of the real app.
+
+## Google Books key
+
+- The key is restricted in Google Cloud to the Books API and to `http://localhost:5000/*` and the GitHub Pages site. Google doesn't accept a wildcard port, so local runs use `--web-port 5000` (README and `.vscode/launch.json`).
+- The key is not committed (CLAUDE.md §7.1). It is passed with `--dart-define=BOOKS_API_KEY=...`. The deploy workflow will read it from a GitHub Actions secret (Phase 8).
