@@ -92,17 +92,11 @@ class _BookDetailsState extends ConsumerState<_BookDetails> {
   void _undoable(String message, Book before) {
     final l10n = AppLocalizations.of(context);
     final actions = _actions;
-    rootMessengerKey.currentState
-      ?..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          content: Text(message),
-          action: SnackBarAction(
-            label: l10n.undo,
-            onPressed: () => actions.restore(before),
-          ),
-        ),
-      );
+    showAppSnackBar(
+      message,
+      actionLabel: l10n.undo,
+      onAction: () => actions.restore(before),
+    );
   }
 
   Future<void> _changeStatus(BookStatus status) async {

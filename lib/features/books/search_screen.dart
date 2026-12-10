@@ -380,19 +380,11 @@ class _AddToShelfSheetState extends ConsumerState<_AddToShelfSheet> {
         favorite: _favorite,
       );
       HapticFeedback.mediumImpact();
-      rootMessengerKey.currentState
-        ?..hideCurrentSnackBar()
-        ..showSnackBar(
-          SnackBar(
-            content: Text(
-              l10n.addedToShelf(book.title, statusLabel(l10n, status)),
-            ),
-            action: SnackBarAction(
-              label: l10n.undo,
-              onPressed: () => actions.delete(book),
-            ),
-          ),
-        );
+      showAppSnackBar(
+        l10n.addedToShelf(book.title, statusLabel(l10n, status)),
+        actionLabel: l10n.undo,
+        onAction: () => actions.delete(book),
+      );
       if (mounted) Navigator.of(context).pop(true);
     } catch (_) {
       if (mounted) {
