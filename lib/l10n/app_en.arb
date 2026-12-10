@@ -32,24 +32,7 @@
   "@accountTooltip": {
     "description": "Tooltip on the avatar button in the app bar"
   },
-  "comingSoonTitle": "Coming soon",
-  "@comingSoonTitle": {
-    "description": "Title on placeholder screens"
-  },
-  "shelvesPlaceholder": "Your three shelves will live here: Reading, Want to read and Read.",
-  "focusPlaceholder": "Start a reading timer and grow a little plant for your garden.",
-  "friendsPlaceholder": "Follow friends and see what they are reading.",
-  "profilePlaceholder": "Your favorite books and what you finished lately.",
   "helpTitle": "Help",
-  "helpPlaceholder": "Short answers to common questions will appear here.",
-  "helpSectionLabel": "You came from: {section}",
-  "@helpSectionLabel": {
-    "placeholders": {
-      "section": {
-        "type": "String"
-      }
-    }
-  },
   "accountGuest": "Guest",
   "accountGuestInfo": "Guest — your data is saved on this device's account only. Create an account to keep it safe.",
   "close": "Close",
@@ -581,5 +564,111 @@
   "shelfOrderSaved": "New order saved.",
   "moveLeft": "Move left",
   "moveRight": "Move right",
-  "reorderHint": "Long-press a book and drag it to change its place, or use the arrows."
+  "reorderHint": "Long-press a book and drag it to change its place, or use the arrows.",
+  "settingsFont": "Font",
+  "fontDefault": "Default",
+  "@fontDefault": {
+    "description": "Badge next to the default font"
+  },
+  "settingsTextSize": "Text size",
+  "settingsTextSizeValue": "{percent}%",
+  "@settingsTextSizeValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsTextSample": "The best stories grow one page at a time.",
+  "@settingsTextSample": {
+    "description": "Live sample sentence under the text size slider"
+  },
+  "settingsTextSmaller": "Smaller text",
+  "settingsTextLarger": "Larger text",
+  "settingsResetAppearance": "Reset appearance to default",
+  "settingsResetDone": "Appearance is back to default.",
+  "settingsDefaultPlant": "Default plant",
+  "settingsDefaultPlantHint": "Already picked when you open the timer.",
+  "settingsFinishAlert": "Sound and vibration",
+  "settingsFinishAlertHint": "A soft chime when your plant is fully grown.",
+  "settingsHelpAbout": "Help & about",
+  "settingsReplayTutorial": "Replay tutorial",
+  "settingsHelpHint": "Short answers to common questions",
+  "settingsAbout": "About {appName}",
+  "@settingsAbout": {
+    "placeholders": {
+      "appName": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutVersion": "Version {version}",
+  "@aboutVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutDescription": "A cozy reading tracker: shelves for your books, a garden that grows while you read, and friends to share it with.",
+  "aboutCourse": "Made for the Mobile Development course.",
+  "aboutMembers": "Group members",
+  "helpIntro": "Short answers to common questions. Tap a topic to open it.",
+  "helpFocusGarden": "Focus & garden",
+  "helpStillStuck": "Want to see the welcome tour again?",
+  "helpShelvesQ1": "What are the three shelves?",
+  "helpShelvesA1": "Reading is what you have open now, Want to read is your wish list, and Read is everything you finished.",
+  "helpShelvesQ2": "How do I move a book to another shelf?",
+  "helpShelvesA2": "Tap the book, then pick Want to read, Reading or Read at the top. You can undo it right away.",
+  "helpShelvesQ3": "Can I change the order of my books?",
+  "helpShelvesA3": "Yes. Long-press a book and drag it (or just drag with a mouse). The arrows in \"See all\" work too.",
+  "helpAddingQ1": "How do I add a book?",
+  "helpAddingA1": "Tap \"Add book\", type a title, author or ISBN, tap the result and choose a shelf. That's it.",
+  "helpAddingQ2": "My book isn't in the search.",
+  "helpAddingA2": "Tap \"Can't find it? Add manually\" and type the title. Author and pages are optional.",
+  "helpAddingQ3": "How do I rate or favorite a book?",
+  "helpAddingA3": "Open the book and tap the stars (tap the left half for half a star) or the heart.",
+  "helpFocusQ1": "How does the focus timer work?",
+  "helpFocusA1": "Pick a book from Reading, your starting page and a plant, then tap Start. The plant grows while you read.",
+  "helpFocusQ2": "What if I stop early?",
+  "helpFocusA2": "Nothing bad happens. Your plant goes to the garden at the size it reached, and your page is saved.",
+  "helpFocusQ3": "Does the timer keep going if I leave?",
+  "helpFocusA3": "Yes, even if you close the page. A \"Focus running\" button at the top brings you back.",
+  "helpProfileQ1": "How do I choose my 4 favorite books?",
+  "helpProfileA1": "On your profile, tap an empty slot or Edit, pick books and drag them into order.",
+  "helpProfileQ2": "What is \"Recently read\"?",
+  "helpProfileA2": "The last 4 books you moved to Read, with your stars.",
+  "helpFriendsQ1": "How do I find a friend?",
+  "helpFriendsA1": "Type their @username or the start of their name in \"Find friends\" and tap Follow.",
+  "helpFriendsQ2": "What shows up in the feed?",
+  "helpFriendsA2": "When people you follow start or finish a book, rate or favorite one, or read for 5 minutes or more.",
+  "helpFriendsQ3": "Why can't I use Friends as a guest?",
+  "helpFriendsA3": "Friends need a real profile to find you. Create an account and your books come with you.",
+  "helpSettingsQ1": "Can I make the text bigger?",
+  "helpSettingsA1": "Yes. In Settings, move the Text size slider. The sample sentence shows the new size right away.",
+  "helpSettingsQ2": "How do I change the language?",
+  "helpSettingsA2": "Tap the flag in Settings or on the sign-in page and pick your language.",
+  "helpAccountQ1": "What happens to my books as a guest?",
+  "helpAccountA1": "They are saved online, but only on this browser's guest account. Create an account to keep them safe.",
+  "helpAccountQ2": "How do I log out?",
+  "helpAccountA2": "Tap your avatar at the top right, then Log out.",
+  "onboardingSkip": "Skip",
+  "onboardingStart": "Get started",
+  "onboardingStep": "Step {current} of {total}",
+  "@onboardingStep": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "onboarding1Title": "Your books, on shelves",
+  "onboarding1Body": "Add a book in a few taps and see it stand on your Reading, Want to read or Read shelf.",
+  "onboarding2Title": "Grow plants while you read",
+  "onboarding2Body": "Start the focus timer, pick a flower, bush or tree, and watch it grow. Every plant goes to your garden.",
+  "onboarding3Title": "Follow your friends",
+  "onboarding3Body": "See what your friends start, finish and love, and share your own reading."
 }

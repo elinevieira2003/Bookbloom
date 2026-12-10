@@ -35,6 +35,19 @@ class BookbloomApp extends ConsumerWidget {
         return const Locale('en');
       },
       routerConfig: router,
+      // Text size from Settings, on top of the device's own setting.
+      builder: (context, child) {
+        final mq = MediaQuery.of(context);
+        final device = mq.textScaler.scale(14) / 14;
+        return MediaQuery(
+          data: mq.copyWith(
+            textScaler: TextScaler.linear(
+              (device * settings.textScale).clamp(0.85, 2.0),
+            ),
+          ),
+          child: child!,
+        );
+      },
     );
   }
 }

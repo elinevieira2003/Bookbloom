@@ -6,8 +6,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/theme/palette.dart';
+import '../../core/utils/chime.dart';
 import '../../core/utils/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../settings/settings_notifier.dart';
 import 'focus_session_notifier.dart';
 import 'plant_labels.dart';
 import 'plant_painter.dart';
@@ -82,7 +84,11 @@ class _FocusRunningViewState extends ConsumerState<FocusRunningView>
   void _checkGrown(int stage) {
     if (stage == 4 && _lastStage < 4) {
       if (!_reduceMotion) _confetti.forward(from: 0);
-      HapticFeedback.mediumImpact();
+      if (ref.read(settingsProvider).finishAlert) {
+        playFinishChime();
+      } else {
+        HapticFeedback.mediumImpact();
+      }
     }
     _lastStage = stage;
   }

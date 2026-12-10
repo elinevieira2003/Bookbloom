@@ -44,6 +44,7 @@ void main() {
     await pumpApp(tester, prefs: {'settings.locale': 'en'});
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
+    await scrollTo(tester, find.text('English'));
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Português'));
@@ -55,7 +56,9 @@ void main() {
     await pumpApp(tester, prefs: {'settings.locale': 'en'});
     await tester.tap(find.byTooltip('Help'));
     await tester.pumpAndSettle();
-    expect(find.text('You came from: Shelves'), findsOneWidget);
+    // The Shelves topic is open; the others stay closed.
+    expect(find.text('What are the three shelves?'), findsOneWidget);
+    expect(find.text('How does the focus timer work?'), findsNothing);
   });
 
   testWidgets('account button opens the account sheet', (tester) async {

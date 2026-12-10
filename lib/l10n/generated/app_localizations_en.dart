@@ -34,35 +34,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get accountTooltip => 'Account';
 
   @override
-  String get comingSoonTitle => 'Coming soon';
-
-  @override
-  String get shelvesPlaceholder =>
-      'Your three shelves will live here: Reading, Want to read and Read.';
-
-  @override
-  String get focusPlaceholder =>
-      'Start a reading timer and grow a little plant for your garden.';
-
-  @override
-  String get friendsPlaceholder =>
-      'Follow friends and see what they are reading.';
-
-  @override
-  String get profilePlaceholder =>
-      'Your favorite books and what you finished lately.';
-
-  @override
   String get helpTitle => 'Help';
-
-  @override
-  String get helpPlaceholder =>
-      'Short answers to common questions will appear here.';
-
-  @override
-  String helpSectionLabel(String section) {
-    return 'You came from: $section';
-  }
 
   @override
   String get accountGuest => 'Guest';
@@ -900,4 +872,243 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reorderHint =>
       'Long-press a book and drag it to change its place, or use the arrows.';
+
+  @override
+  String get settingsFont => 'Font';
+
+  @override
+  String get fontDefault => 'Default';
+
+  @override
+  String get settingsTextSize => 'Text size';
+
+  @override
+  String settingsTextSizeValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get settingsTextSample => 'The best stories grow one page at a time.';
+
+  @override
+  String get settingsTextSmaller => 'Smaller text';
+
+  @override
+  String get settingsTextLarger => 'Larger text';
+
+  @override
+  String get settingsResetAppearance => 'Reset appearance to default';
+
+  @override
+  String get settingsResetDone => 'Appearance is back to default.';
+
+  @override
+  String get settingsDefaultPlant => 'Default plant';
+
+  @override
+  String get settingsDefaultPlantHint =>
+      'Already picked when you open the timer.';
+
+  @override
+  String get settingsFinishAlert => 'Sound and vibration';
+
+  @override
+  String get settingsFinishAlertHint =>
+      'A soft chime when your plant is fully grown.';
+
+  @override
+  String get settingsHelpAbout => 'Help & about';
+
+  @override
+  String get settingsReplayTutorial => 'Replay tutorial';
+
+  @override
+  String get settingsHelpHint => 'Short answers to common questions';
+
+  @override
+  String settingsAbout(String appName) {
+    return 'About $appName';
+  }
+
+  @override
+  String aboutVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get aboutDescription =>
+      'A cozy reading tracker: shelves for your books, a garden that grows while you read, and friends to share it with.';
+
+  @override
+  String get aboutCourse => 'Made for the Mobile Development course.';
+
+  @override
+  String get aboutMembers => 'Group members';
+
+  @override
+  String get helpIntro =>
+      'Short answers to common questions. Tap a topic to open it.';
+
+  @override
+  String get helpFocusGarden => 'Focus & garden';
+
+  @override
+  String get helpStillStuck => 'Want to see the welcome tour again?';
+
+  @override
+  String get helpShelvesQ1 => 'What are the three shelves?';
+
+  @override
+  String get helpShelvesA1 =>
+      'Reading is what you have open now, Want to read is your wish list, and Read is everything you finished.';
+
+  @override
+  String get helpShelvesQ2 => 'How do I move a book to another shelf?';
+
+  @override
+  String get helpShelvesA2 =>
+      'Tap the book, then pick Want to read, Reading or Read at the top. You can undo it right away.';
+
+  @override
+  String get helpShelvesQ3 => 'Can I change the order of my books?';
+
+  @override
+  String get helpShelvesA3 =>
+      'Yes. Long-press a book and drag it (or just drag with a mouse). The arrows in \"See all\" work too.';
+
+  @override
+  String get helpAddingQ1 => 'How do I add a book?';
+
+  @override
+  String get helpAddingA1 =>
+      'Tap \"Add book\", type a title, author or ISBN, tap the result and choose a shelf. That\'s it.';
+
+  @override
+  String get helpAddingQ2 => 'My book isn\'t in the search.';
+
+  @override
+  String get helpAddingA2 =>
+      'Tap \"Can\'t find it? Add manually\" and type the title. Author and pages are optional.';
+
+  @override
+  String get helpAddingQ3 => 'How do I rate or favorite a book?';
+
+  @override
+  String get helpAddingA3 =>
+      'Open the book and tap the stars (tap the left half for half a star) or the heart.';
+
+  @override
+  String get helpFocusQ1 => 'How does the focus timer work?';
+
+  @override
+  String get helpFocusA1 =>
+      'Pick a book from Reading, your starting page and a plant, then tap Start. The plant grows while you read.';
+
+  @override
+  String get helpFocusQ2 => 'What if I stop early?';
+
+  @override
+  String get helpFocusA2 =>
+      'Nothing bad happens. Your plant goes to the garden at the size it reached, and your page is saved.';
+
+  @override
+  String get helpFocusQ3 => 'Does the timer keep going if I leave?';
+
+  @override
+  String get helpFocusA3 =>
+      'Yes, even if you close the page. A \"Focus running\" button at the top brings you back.';
+
+  @override
+  String get helpProfileQ1 => 'How do I choose my 4 favorite books?';
+
+  @override
+  String get helpProfileA1 =>
+      'On your profile, tap an empty slot or Edit, pick books and drag them into order.';
+
+  @override
+  String get helpProfileQ2 => 'What is \"Recently read\"?';
+
+  @override
+  String get helpProfileA2 =>
+      'The last 4 books you moved to Read, with your stars.';
+
+  @override
+  String get helpFriendsQ1 => 'How do I find a friend?';
+
+  @override
+  String get helpFriendsA1 =>
+      'Type their @username or the start of their name in \"Find friends\" and tap Follow.';
+
+  @override
+  String get helpFriendsQ2 => 'What shows up in the feed?';
+
+  @override
+  String get helpFriendsA2 =>
+      'When people you follow start or finish a book, rate or favorite one, or read for 5 minutes or more.';
+
+  @override
+  String get helpFriendsQ3 => 'Why can\'t I use Friends as a guest?';
+
+  @override
+  String get helpFriendsA3 =>
+      'Friends need a real profile to find you. Create an account and your books come with you.';
+
+  @override
+  String get helpSettingsQ1 => 'Can I make the text bigger?';
+
+  @override
+  String get helpSettingsA1 =>
+      'Yes. In Settings, move the Text size slider. The sample sentence shows the new size right away.';
+
+  @override
+  String get helpSettingsQ2 => 'How do I change the language?';
+
+  @override
+  String get helpSettingsA2 =>
+      'Tap the flag in Settings or on the sign-in page and pick your language.';
+
+  @override
+  String get helpAccountQ1 => 'What happens to my books as a guest?';
+
+  @override
+  String get helpAccountA1 =>
+      'They are saved online, but only on this browser\'s guest account. Create an account to keep them safe.';
+
+  @override
+  String get helpAccountQ2 => 'How do I log out?';
+
+  @override
+  String get helpAccountA2 => 'Tap your avatar at the top right, then Log out.';
+
+  @override
+  String get onboardingSkip => 'Skip';
+
+  @override
+  String get onboardingStart => 'Get started';
+
+  @override
+  String onboardingStep(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get onboarding1Title => 'Your books, on shelves';
+
+  @override
+  String get onboarding1Body =>
+      'Add a book in a few taps and see it stand on your Reading, Want to read or Read shelf.';
+
+  @override
+  String get onboarding2Title => 'Grow plants while you read';
+
+  @override
+  String get onboarding2Body =>
+      'Start the focus timer, pick a flower, bush or tree, and watch it grow. Every plant goes to your garden.';
+
+  @override
+  String get onboarding3Title => 'Follow your friends';
+
+  @override
+  String get onboarding3Body =>
+      'See what your friends start, finish and love, and share your own reading.';
 }

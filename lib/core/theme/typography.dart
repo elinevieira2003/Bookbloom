@@ -30,3 +30,24 @@ TextTheme buildTextTheme(TextTheme base, AppFont font) {
     titleLarge: serif(body.titleLarge),
   );
 }
+
+/// Name of [font] as shown in Settings (proper names, not translated).
+String fontLabel(AppFont font) => switch (font) {
+  AppFont.lora => 'Lora',
+  AppFont.nunito => 'Nunito',
+  AppFont.atkinsonHyperlegible => 'Atkinson Hyperlegible',
+  AppFont.merriweather => 'Merriweather',
+};
+
+/// [base] drawn in [font], so each choice in Settings shows itself.
+TextStyle? fontPreview(AppFont font, TextStyle? base) {
+  if (!useGoogleFonts || base == null) return base;
+  return switch (font) {
+    AppFont.lora => GoogleFonts.lora(textStyle: base),
+    AppFont.nunito => GoogleFonts.nunito(textStyle: base),
+    AppFont.atkinsonHyperlegible => GoogleFonts.atkinsonHyperlegible(
+      textStyle: base,
+    ),
+    AppFont.merriweather => GoogleFonts.merriweather(textStyle: base),
+  };
+}

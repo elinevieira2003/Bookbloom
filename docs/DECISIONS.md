@@ -163,3 +163,17 @@ Small choices made where the spec was open. Newest last.
 ## Settings sync per setting (fix)
 
 - Each setting (theme mode, color, font, language) now has its own "changed at" time, on the device (`settings.at.<field>`) and on the account (`settings.changedAt.<field>`). On sign-in the newer choice wins **per setting**. Before, one time covered everything, so picking a language on the login page of a fresh browser made the device "newer" and replaced the theme saved on the account with defaults. Older single-time copies are still read.
+
+## Phase 6: Settings, help, onboarding, polish
+
+- **Settings** now has font (each name shown in its own font), text size (85%–140% in 5% steps, with A−/A+ buttons and a live sample), Focus (default plant, sound and vibration), Help & about (replay tutorial, help, About with version and group members) and "Reset appearance to default" with Undo. The 4 app colors stay as approved (no "device color").
+- **Text size multiplies the device's own size**, capped at 200% in total. While dragging the slider only the sample sentence changes; the whole app changes when the finger lifts, so the page doesn't jump under it.
+- **Reset appearance** puts back theme mode, color, font and text size. Language and the Focus options are not "appearance", so they stay. Reset uses Undo instead of a confirmation (§10.4).
+- All new settings sync with the account like the others (per-setting times). Text size, plant and the sound switch are stored as strings, like the rest.
+- **Sound and vibration** fire when the plant becomes fully grown (the moment a reader may have missed), not when Finish is tapped (they are already looking then). On the web the sound is two soft notes made with the browser's Web Audio, so no audio files or new package; on Android it is the system alert sound plus a vibration. With the switch off there is only a light haptic.
+- **Version** comes from `kAppVersion` in `constants.dart` (no `package_info_plus`, to avoid a new dependency). Keep it in step with `pubspec.yaml`.
+- **Help**: one expandable card per topic (Shelves, Adding books, Focus & garden, Profile, Friends, Settings, Account) with 2–3 short Q&As. Each "?" opens its topic already expanded and scrolled into view. The small pictures reuse the app's own painters (spines, plants, avatars), so they always match.
+- **Onboarding** shows once per device (`onboarding.done` in `shared_preferences`), before sign-in, because it explains the app to someone who hasn't decided to sign up yet. Skip and Get started both end it. Replay (Settings or Help) opens `/onboarding?replay=1` and returns to where the person was.
+- **Tab changes fade through** (300 ms fade + tiny rise), off when reduce motion is on.
+- **Empty and error states scroll** when space is short (320 px, 140% text, keyboard open) instead of overflowing. A new test found the search screen's empty state overflowing at 320 px / 140%.
+- The "Choose your @username" step got the Help button too, so every screen has one.

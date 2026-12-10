@@ -143,53 +143,11 @@ abstract class AppLocalizations {
   /// **'Account'**
   String get accountTooltip;
 
-  /// Title on placeholder screens
-  ///
-  /// In en, this message translates to:
-  /// **'Coming soon'**
-  String get comingSoonTitle;
-
-  /// No description provided for @shelvesPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Your three shelves will live here: Reading, Want to read and Read.'**
-  String get shelvesPlaceholder;
-
-  /// No description provided for @focusPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Start a reading timer and grow a little plant for your garden.'**
-  String get focusPlaceholder;
-
-  /// No description provided for @friendsPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Follow friends and see what they are reading.'**
-  String get friendsPlaceholder;
-
-  /// No description provided for @profilePlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Your favorite books and what you finished lately.'**
-  String get profilePlaceholder;
-
   /// No description provided for @helpTitle.
   ///
   /// In en, this message translates to:
   /// **'Help'**
   String get helpTitle;
-
-  /// No description provided for @helpPlaceholder.
-  ///
-  /// In en, this message translates to:
-  /// **'Short answers to common questions will appear here.'**
-  String get helpPlaceholder;
-
-  /// No description provided for @helpSectionLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'You came from: {section}'**
-  String helpSectionLabel(String section);
 
   /// No description provided for @accountGuest.
   ///
@@ -1563,6 +1521,420 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Long-press a book and drag it to change its place, or use the arrows.'**
   String get reorderHint;
+
+  /// No description provided for @settingsFont.
+  ///
+  /// In en, this message translates to:
+  /// **'Font'**
+  String get settingsFont;
+
+  /// Badge next to the default font
+  ///
+  /// In en, this message translates to:
+  /// **'Default'**
+  String get fontDefault;
+
+  /// No description provided for @settingsTextSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Text size'**
+  String get settingsTextSize;
+
+  /// No description provided for @settingsTextSizeValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}%'**
+  String settingsTextSizeValue(int percent);
+
+  /// Live sample sentence under the text size slider
+  ///
+  /// In en, this message translates to:
+  /// **'The best stories grow one page at a time.'**
+  String get settingsTextSample;
+
+  /// No description provided for @settingsTextSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller text'**
+  String get settingsTextSmaller;
+
+  /// No description provided for @settingsTextLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get settingsTextLarger;
+
+  /// No description provided for @settingsResetAppearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset appearance to default'**
+  String get settingsResetAppearance;
+
+  /// No description provided for @settingsResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance is back to default.'**
+  String get settingsResetDone;
+
+  /// No description provided for @settingsDefaultPlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Default plant'**
+  String get settingsDefaultPlant;
+
+  /// No description provided for @settingsDefaultPlantHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Already picked when you open the timer.'**
+  String get settingsDefaultPlantHint;
+
+  /// No description provided for @settingsFinishAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'Sound and vibration'**
+  String get settingsFinishAlert;
+
+  /// No description provided for @settingsFinishAlertHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A soft chime when your plant is fully grown.'**
+  String get settingsFinishAlertHint;
+
+  /// No description provided for @settingsHelpAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Help & about'**
+  String get settingsHelpAbout;
+
+  /// No description provided for @settingsReplayTutorial.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay tutorial'**
+  String get settingsReplayTutorial;
+
+  /// No description provided for @settingsHelpHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short answers to common questions'**
+  String get settingsHelpHint;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About {appName}'**
+  String settingsAbout(String appName);
+
+  /// No description provided for @aboutVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String aboutVersion(String version);
+
+  /// No description provided for @aboutDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'A cozy reading tracker: shelves for your books, a garden that grows while you read, and friends to share it with.'**
+  String get aboutDescription;
+
+  /// No description provided for @aboutCourse.
+  ///
+  /// In en, this message translates to:
+  /// **'Made for the Mobile Development course.'**
+  String get aboutCourse;
+
+  /// No description provided for @aboutMembers.
+  ///
+  /// In en, this message translates to:
+  /// **'Group members'**
+  String get aboutMembers;
+
+  /// No description provided for @helpIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Short answers to common questions. Tap a topic to open it.'**
+  String get helpIntro;
+
+  /// No description provided for @helpFocusGarden.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus & garden'**
+  String get helpFocusGarden;
+
+  /// No description provided for @helpStillStuck.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to see the welcome tour again?'**
+  String get helpStillStuck;
+
+  /// No description provided for @helpShelvesQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'What are the three shelves?'**
+  String get helpShelvesQ1;
+
+  /// No description provided for @helpShelvesA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading is what you have open now, Want to read is your wish list, and Read is everything you finished.'**
+  String get helpShelvesA1;
+
+  /// No description provided for @helpShelvesQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I move a book to another shelf?'**
+  String get helpShelvesQ2;
+
+  /// No description provided for @helpShelvesA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the book, then pick Want to read, Reading or Read at the top. You can undo it right away.'**
+  String get helpShelvesA2;
+
+  /// No description provided for @helpShelvesQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I change the order of my books?'**
+  String get helpShelvesQ3;
+
+  /// No description provided for @helpShelvesA3.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. Long-press a book and drag it (or just drag with a mouse). The arrows in \"See all\" work too.'**
+  String get helpShelvesA3;
+
+  /// No description provided for @helpAddingQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I add a book?'**
+  String get helpAddingQ1;
+
+  /// No description provided for @helpAddingA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Add book\", type a title, author or ISBN, tap the result and choose a shelf. That\'s it.'**
+  String get helpAddingA1;
+
+  /// No description provided for @helpAddingQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'My book isn\'t in the search.'**
+  String get helpAddingQ2;
+
+  /// No description provided for @helpAddingA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap \"Can\'t find it? Add manually\" and type the title. Author and pages are optional.'**
+  String get helpAddingA2;
+
+  /// No description provided for @helpAddingQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I rate or favorite a book?'**
+  String get helpAddingQ3;
+
+  /// No description provided for @helpAddingA3.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the book and tap the stars (tap the left half for half a star) or the heart.'**
+  String get helpAddingA3;
+
+  /// No description provided for @helpFocusQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How does the focus timer work?'**
+  String get helpFocusQ1;
+
+  /// No description provided for @helpFocusA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a book from Reading, your starting page and a plant, then tap Start. The plant grows while you read.'**
+  String get helpFocusA1;
+
+  /// No description provided for @helpFocusQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I stop early?'**
+  String get helpFocusQ2;
+
+  /// No description provided for @helpFocusA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing bad happens. Your plant goes to the garden at the size it reached, and your page is saved.'**
+  String get helpFocusA2;
+
+  /// No description provided for @helpFocusQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Does the timer keep going if I leave?'**
+  String get helpFocusQ3;
+
+  /// No description provided for @helpFocusA3.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes, even if you close the page. A \"Focus running\" button at the top brings you back.'**
+  String get helpFocusA3;
+
+  /// No description provided for @helpProfileQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I choose my 4 favorite books?'**
+  String get helpProfileQ1;
+
+  /// No description provided for @helpProfileA1.
+  ///
+  /// In en, this message translates to:
+  /// **'On your profile, tap an empty slot or Edit, pick books and drag them into order.'**
+  String get helpProfileA1;
+
+  /// No description provided for @helpProfileQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'What is \"Recently read\"?'**
+  String get helpProfileQ2;
+
+  /// No description provided for @helpProfileA2.
+  ///
+  /// In en, this message translates to:
+  /// **'The last 4 books you moved to Read, with your stars.'**
+  String get helpProfileA2;
+
+  /// No description provided for @helpFriendsQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I find a friend?'**
+  String get helpFriendsQ1;
+
+  /// No description provided for @helpFriendsA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Type their @username or the start of their name in \"Find friends\" and tap Follow.'**
+  String get helpFriendsA1;
+
+  /// No description provided for @helpFriendsQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'What shows up in the feed?'**
+  String get helpFriendsQ2;
+
+  /// No description provided for @helpFriendsA2.
+  ///
+  /// In en, this message translates to:
+  /// **'When people you follow start or finish a book, rate or favorite one, or read for 5 minutes or more.'**
+  String get helpFriendsA2;
+
+  /// No description provided for @helpFriendsQ3.
+  ///
+  /// In en, this message translates to:
+  /// **'Why can\'t I use Friends as a guest?'**
+  String get helpFriendsQ3;
+
+  /// No description provided for @helpFriendsA3.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends need a real profile to find you. Create an account and your books come with you.'**
+  String get helpFriendsA3;
+
+  /// No description provided for @helpSettingsQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I make the text bigger?'**
+  String get helpSettingsQ1;
+
+  /// No description provided for @helpSettingsA1.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. In Settings, move the Text size slider. The sample sentence shows the new size right away.'**
+  String get helpSettingsA1;
+
+  /// No description provided for @helpSettingsQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I change the language?'**
+  String get helpSettingsQ2;
+
+  /// No description provided for @helpSettingsA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the flag in Settings or on the sign-in page and pick your language.'**
+  String get helpSettingsA2;
+
+  /// No description provided for @helpAccountQ1.
+  ///
+  /// In en, this message translates to:
+  /// **'What happens to my books as a guest?'**
+  String get helpAccountQ1;
+
+  /// No description provided for @helpAccountA1.
+  ///
+  /// In en, this message translates to:
+  /// **'They are saved online, but only on this browser\'s guest account. Create an account to keep them safe.'**
+  String get helpAccountA1;
+
+  /// No description provided for @helpAccountQ2.
+  ///
+  /// In en, this message translates to:
+  /// **'How do I log out?'**
+  String get helpAccountQ2;
+
+  /// No description provided for @helpAccountA2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your avatar at the top right, then Log out.'**
+  String get helpAccountA2;
+
+  /// No description provided for @onboardingSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onboardingSkip;
+
+  /// No description provided for @onboardingStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Get started'**
+  String get onboardingStart;
+
+  /// No description provided for @onboardingStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String onboardingStep(int current, int total);
+
+  /// No description provided for @onboarding1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your books, on shelves'**
+  String get onboarding1Title;
+
+  /// No description provided for @onboarding1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a book in a few taps and see it stand on your Reading, Want to read or Read shelf.'**
+  String get onboarding1Body;
+
+  /// No description provided for @onboarding2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Grow plants while you read'**
+  String get onboarding2Title;
+
+  /// No description provided for @onboarding2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the focus timer, pick a flower, bush or tree, and watch it grow. Every plant goes to your garden.'**
+  String get onboarding2Body;
+
+  /// No description provided for @onboarding3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow your friends'**
+  String get onboarding3Title;
+
+  /// No description provided for @onboarding3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'See what your friends start, finish and love, and share your own reading.'**
+  String get onboarding3Body;
 }
 
 class _AppLocalizationsDelegate

@@ -15,6 +15,8 @@ import '../features/shelves/shelf_list_screen.dart';
 import '../features/focus/focus_screen.dart';
 import '../features/friends/friends_screen.dart';
 import '../features/help/help_screen.dart';
+import '../features/help/onboarding.dart';
+import '../features/help/onboarding_screen.dart';
 import '../features/profile/profile_screen.dart';
 import '../features/settings/settings_screen.dart';
 import '../features/shelves/shelves_screen.dart';
@@ -22,6 +24,7 @@ import 'widgets/app_shell.dart';
 
 /// Where to send someone, given who is signed in (null = stay).
 ///
+/// - First run on this device → the welcome tour (`/onboarding`).
 /// - Still finding out who is signed in → splash (`/`).
 /// - Signed out → `/login` (Help stays reachable).
 /// - Guest → the app; may also open `/login` to create an account.
@@ -32,9 +35,13 @@ String? authRedirect({
   required AsyncValue<AppUser?> auth,
   required AsyncValue<bool> needsUsername,
   required String location,
+  bool onboardingDone = true,
 }) {
   const home = '/shelves';
   final isHelp = location.startsWith('/help');
+  // The tour can always be (re)played; on first run it comes first.
+  if (location == '/onboarding') return null;
+  if (!onboardingDone && !isHelp) return '/onboarding';
   if (auth.isLoading && !auth.hasValue) return location == '/' ? null : '/';
 
   final user = auth.hasValue ? auth.value : null;
@@ -62,6 +69,7 @@ final routerProvider = Provider<GoRouter>((ref) {
   final refresh = ValueNotifier<int>(0);
   ref.listen(authStateProvider, (_, _) => refresh.value++);
   ref.listen(needsUsernameProvider, (_, _) => refresh.value++);
+  ref.listen(onboardingDoneProvider, (_, _) => refresh.value++);
 
   final router = GoRouter(
     initialLocation: '/shelves',
@@ -70,9 +78,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       auth: ref.read(authStateProvider),
       needsUsername: ref.read(needsUsernameProvider),
       location: state.matchedLocation,
+      onboardingDone: ref.read(onboardingDoneProvider),
     ),
     routes: [
       GoRoute(path: '/', builder: (_, _) => const SplashScreen()),
+      GoRoute(
+        path: '/onboarding',
+        builder: (_, state) => OnboardingScreen(
+          replay: state.uri.queryParameters['replay'] == '1',
+        ),
+      ),
       GoRoute(
         path: '/login',
         builder: (_, state) => LoginScreen(

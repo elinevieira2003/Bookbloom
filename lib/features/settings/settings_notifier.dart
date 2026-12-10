@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../core/theme/palette.dart';
 import '../../core/theme/typography.dart';
+import '../focus/focus_session.dart';
 
 /// Overridden in main() with the loaded instance.
 final sharedPreferencesProvider = Provider<SharedPreferences>(
@@ -17,7 +18,14 @@ class AppSettings {
     this.locale,
     this.seed = SeedPreset.brown,
     this.font = AppFont.lora,
+    this.textScale = 1.0,
+    this.defaultPlant = PlantType.flower,
+    this.finishAlert = true,
   });
+
+  /// Smallest and largest text size offered in Settings (spec §8.7).
+  static const minTextScale = 0.85;
+  static const maxTextScale = 1.4;
 
   final ThemeMode themeMode;
 
@@ -26,17 +34,39 @@ class AppSettings {
   final SeedPreset seed;
   final AppFont font;
 
+  /// Text size on top of the device's own (1.0 = 100%).
+  final double textScale;
+
+  /// Plant picked when the Focus timer opens.
+  final PlantType defaultPlant;
+
+  /// Vibrate and play a sound when the plant is fully grown.
+  final bool finishAlert;
+
   AppSettings copyWith({
     ThemeMode? themeMode,
     Locale? Function()? locale,
     SeedPreset? seed,
     AppFont? font,
+    double? textScale,
+    PlantType? defaultPlant,
+    bool? finishAlert,
   }) => AppSettings(
     themeMode: themeMode ?? this.themeMode,
     locale: locale != null ? locale() : this.locale,
     seed: seed ?? this.seed,
     font: font ?? this.font,
+    textScale: textScale ?? this.textScale,
+    defaultPlant: defaultPlant ?? this.defaultPlant,
+    finishAlert: finishAlert ?? this.finishAlert,
   );
+
+  /// True when theme mode, color, font and text size are the defaults.
+  bool get hasDefaultAppearance =>
+      themeMode == ThemeMode.system &&
+      seed == SeedPreset.brown &&
+      font == AppFont.lora &&
+      textScale == 1.0;
 }
 
 /// App settings, applied immediately and saved on the device. They also
@@ -45,7 +75,18 @@ class AppSettings {
 /// a language on the login page doesn't undo the theme saved on the account.
 class SettingsNotifier extends Notifier<AppSettings> {
   /// The settings that are saved, by their key in maps and storage.
-  static const fields = ['themeMode', 'locale', 'seed', 'font'];
+  static const fields = [
+    'themeMode',
+    'locale',
+    'seed',
+    'font',
+    'textScale',
+    'defaultPlant',
+    'finishAlert',
+  ];
+
+  /// The settings that "Reset appearance" puts back.
+  static const appearanceFields = ['themeMode', 'seed', 'font', 'textScale'];
 
   static String _key(String field) => 'settings.$field';
   static String _atKey(String field) => 'settings.at.$field';
@@ -80,7 +121,22 @@ class SettingsNotifier extends Notifier<AppSettings> {
           : null,
       seed: byName(SeedPreset.values, map['seed'], SeedPreset.brown),
       font: byName(AppFont.values, map['font'], AppFont.lora),
+      textScale: _parseScale(map['textScale']),
+      defaultPlant: byName(
+        PlantType.values,
+        map['defaultPlant'],
+        PlantType.flower,
+      ),
+      finishAlert: map['finishAlert'] != 'false',
     );
+  }
+
+  static double _parseScale(Object? raw) {
+    final v = raw is num ? raw.toDouble() : double.tryParse('${raw ?? ''}');
+    if (v == null || v.isNaN) return 1.0;
+    return v
+        .clamp(AppSettings.minTextScale, AppSettings.maxTextScale)
+        .toDouble();
   }
 
   static Map<String, String?> toMap(AppSettings s) => {
@@ -88,6 +144,9 @@ class SettingsNotifier extends Notifier<AppSettings> {
     'locale': s.locale?.languageCode,
     'seed': s.seed.name,
     'font': s.font.name,
+    'textScale': s.textScale.toStringAsFixed(2),
+    'defaultPlant': s.defaultPlant.name,
+    'finishAlert': '${s.finishAlert}',
   };
 
   void _store(AppSettings next, Map<String, DateTime> at) {
@@ -108,6 +167,15 @@ class SettingsNotifier extends Notifier<AppSettings> {
     onChanged?.call(next, field, at);
   }
 
+  /// Saves the appearance settings of [next] at once (reset and its Undo).
+  void _changeAppearance(AppSettings next) {
+    final at = DateTime.now();
+    _store(next, {for (final f in appearanceFields) f: at});
+    for (final f in appearanceFields) {
+      onChanged?.call(next, f, at);
+    }
+  }
+
   /// Settings merged with the account's copy (no upload).
   void applyMerged(AppSettings settings, Map<String, DateTime> at) =>
       _store(settings, at);
@@ -121,6 +189,41 @@ class SettingsNotifier extends Notifier<AppSettings> {
   void setSeed(SeedPreset seed) => _change('seed', state.copyWith(seed: seed));
 
   void setFont(AppFont font) => _change('font', state.copyWith(font: font));
+
+  void setTextScale(double scale) =>
+      _change('textScale', state.copyWith(textScale: _parseScale(scale)));
+
+  void setDefaultPlant(PlantType plant) =>
+      _change('defaultPlant', state.copyWith(defaultPlant: plant));
+
+  void setFinishAlert(bool on) =>
+      _change('finishAlert', state.copyWith(finishAlert: on));
+
+  /// Puts theme mode, color, font and text size back to the defaults and
+  /// returns the previous settings (for Undo).
+  AppSettings resetAppearance() {
+    final before = state;
+    const d = AppSettings();
+    _changeAppearance(
+      state.copyWith(
+        themeMode: d.themeMode,
+        seed: d.seed,
+        font: d.font,
+        textScale: d.textScale,
+      ),
+    );
+    return before;
+  }
+
+  /// Undo of [resetAppearance].
+  void restoreAppearance(AppSettings before) => _changeAppearance(
+    state.copyWith(
+      themeMode: before.themeMode,
+      seed: before.seed,
+      font: before.font,
+      textScale: before.textScale,
+    ),
+  );
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(

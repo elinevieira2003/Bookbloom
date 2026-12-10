@@ -34,34 +34,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get accountTooltip => 'Conta';
 
   @override
-  String get comingSoonTitle => 'Em breve';
-
-  @override
-  String get shelvesPlaceholder =>
-      'Suas três estantes ficarão aqui: Lendo, Quero ler e Lidos.';
-
-  @override
-  String get focusPlaceholder =>
-      'Inicie um cronômetro de leitura e cultive uma plantinha para o seu jardim.';
-
-  @override
-  String get friendsPlaceholder => 'Siga amigos e veja o que eles estão lendo.';
-
-  @override
-  String get profilePlaceholder =>
-      'Seus livros favoritos e o que você terminou de ler recentemente.';
-
-  @override
   String get helpTitle => 'Ajuda';
-
-  @override
-  String get helpPlaceholder =>
-      'Respostas curtas para dúvidas comuns aparecerão aqui.';
-
-  @override
-  String helpSectionLabel(String section) {
-    return 'Você veio de: $section';
-  }
 
   @override
   String get accountGuest => 'Visitante';
@@ -905,4 +878,246 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get reorderHint =>
       'Toque e segure um livro e arraste para mudar o lugar dele, ou use as setas.';
+
+  @override
+  String get settingsFont => 'Fonte';
+
+  @override
+  String get fontDefault => 'Padrão';
+
+  @override
+  String get settingsTextSize => 'Tamanho do texto';
+
+  @override
+  String settingsTextSizeValue(int percent) {
+    return '$percent%';
+  }
+
+  @override
+  String get settingsTextSample =>
+      'As melhores histórias crescem uma página por vez.';
+
+  @override
+  String get settingsTextSmaller => 'Texto menor';
+
+  @override
+  String get settingsTextLarger => 'Texto maior';
+
+  @override
+  String get settingsResetAppearance => 'Restaurar aparência padrão';
+
+  @override
+  String get settingsResetDone => 'A aparência voltou ao padrão.';
+
+  @override
+  String get settingsDefaultPlant => 'Planta padrão';
+
+  @override
+  String get settingsDefaultPlantHint =>
+      'Já vem escolhida quando você abre o timer.';
+
+  @override
+  String get settingsFinishAlert => 'Som e vibração';
+
+  @override
+  String get settingsFinishAlertHint =>
+      'Um som suave quando sua planta crescer por completo.';
+
+  @override
+  String get settingsHelpAbout => 'Ajuda e sobre';
+
+  @override
+  String get settingsReplayTutorial => 'Rever o tutorial';
+
+  @override
+  String get settingsHelpHint => 'Respostas curtas para dúvidas comuns';
+
+  @override
+  String settingsAbout(String appName) {
+    return 'Sobre o $appName';
+  }
+
+  @override
+  String aboutVersion(String version) {
+    return 'Versão $version';
+  }
+
+  @override
+  String get aboutDescription =>
+      'Um diário de leitura aconchegante: estantes para seus livros, um jardim que cresce enquanto você lê e amigos para compartilhar.';
+
+  @override
+  String get aboutCourse =>
+      'Feito para a disciplina de Desenvolvimento Mobile.';
+
+  @override
+  String get aboutMembers => 'Integrantes do grupo';
+
+  @override
+  String get helpIntro =>
+      'Respostas curtas para dúvidas comuns. Toque em um assunto para abrir.';
+
+  @override
+  String get helpFocusGarden => 'Foco e jardim';
+
+  @override
+  String get helpStillStuck => 'Quer ver o tour de boas-vindas de novo?';
+
+  @override
+  String get helpShelvesQ1 => 'O que são as três estantes?';
+
+  @override
+  String get helpShelvesA1 =>
+      'Lendo é o que você está lendo agora, Quero ler é sua lista de desejos e Lido é tudo o que você terminou.';
+
+  @override
+  String get helpShelvesQ2 => 'Como mudo um livro de estante?';
+
+  @override
+  String get helpShelvesA2 =>
+      'Toque no livro e escolha Quero ler, Lendo ou Lido no topo. Dá para desfazer na hora.';
+
+  @override
+  String get helpShelvesQ3 => 'Posso mudar a ordem dos livros?';
+
+  @override
+  String get helpShelvesA3 =>
+      'Sim. Segure o livro e arraste (ou só arraste com o mouse). As setas em \"Ver todos\" também funcionam.';
+
+  @override
+  String get helpAddingQ1 => 'Como adiciono um livro?';
+
+  @override
+  String get helpAddingA1 =>
+      'Toque em \"Adicionar livro\", digite título, autor ou ISBN, toque no resultado e escolha a estante. Pronto.';
+
+  @override
+  String get helpAddingQ2 => 'Meu livro não aparece na busca.';
+
+  @override
+  String get helpAddingA2 =>
+      'Toque em \"Não encontrou? Adicione manualmente\" e digite o título. Autor e páginas são opcionais.';
+
+  @override
+  String get helpAddingQ3 => 'Como dou nota ou favorito?';
+
+  @override
+  String get helpAddingA3 =>
+      'Abra o livro e toque nas estrelas (metade esquerda vale meia estrela) ou no coração.';
+
+  @override
+  String get helpFocusQ1 => 'Como funciona o timer de foco?';
+
+  @override
+  String get helpFocusA1 =>
+      'Escolha um livro de Lendo, a página inicial e uma planta, e toque em Começar. A planta cresce enquanto você lê.';
+
+  @override
+  String get helpFocusQ2 => 'E se eu parar antes?';
+
+  @override
+  String get helpFocusA2 =>
+      'Nada de ruim acontece. A planta vai para o jardim do tamanho que chegou e sua página fica salva.';
+
+  @override
+  String get helpFocusQ3 => 'O timer continua se eu sair?';
+
+  @override
+  String get helpFocusA3 =>
+      'Sim, mesmo se fechar a página. O botão \"Foco ativo\" no topo leva você de volta.';
+
+  @override
+  String get helpProfileQ1 => 'Como escolho meus 4 livros favoritos?';
+
+  @override
+  String get helpProfileA1 =>
+      'No seu perfil, toque em um espaço vazio ou em Editar, escolha os livros e arraste para ordenar.';
+
+  @override
+  String get helpProfileQ2 => 'O que é \"Lidos recentemente\"?';
+
+  @override
+  String get helpProfileA2 =>
+      'Os últimos 4 livros que você moveu para Lido, com suas estrelas.';
+
+  @override
+  String get helpFriendsQ1 => 'Como encontro um amigo?';
+
+  @override
+  String get helpFriendsA1 =>
+      'Digite o @usuário ou o começo do nome em \"Encontrar amigos\" e toque em Seguir.';
+
+  @override
+  String get helpFriendsQ2 => 'O que aparece no feed?';
+
+  @override
+  String get helpFriendsA2 =>
+      'Quando quem você segue começa ou termina um livro, dá nota, favorita ou lê por 5 minutos ou mais.';
+
+  @override
+  String get helpFriendsQ3 => 'Por que não posso usar Amigos como visitante?';
+
+  @override
+  String get helpFriendsA3 =>
+      'Os amigos precisam de um perfil para te encontrar. Crie uma conta e seus livros vão junto.';
+
+  @override
+  String get helpSettingsQ1 => 'Posso aumentar o texto?';
+
+  @override
+  String get helpSettingsA1 =>
+      'Sim. Em Configurações, mova o controle de Tamanho do texto. A frase de exemplo mostra o novo tamanho na hora.';
+
+  @override
+  String get helpSettingsQ2 => 'Como mudo o idioma?';
+
+  @override
+  String get helpSettingsA2 =>
+      'Toque na bandeira em Configurações ou na tela de entrada e escolha seu idioma.';
+
+  @override
+  String get helpAccountQ1 => 'O que acontece com meus livros como visitante?';
+
+  @override
+  String get helpAccountA1 =>
+      'Eles ficam salvos online, mas só na conta de visitante deste navegador. Crie uma conta para não perdê-los.';
+
+  @override
+  String get helpAccountQ2 => 'Como saio da conta?';
+
+  @override
+  String get helpAccountA2 =>
+      'Toque no seu avatar no canto superior direito e depois em Sair.';
+
+  @override
+  String get onboardingSkip => 'Pular';
+
+  @override
+  String get onboardingStart => 'Começar';
+
+  @override
+  String onboardingStep(int current, int total) {
+    return 'Passo $current de $total';
+  }
+
+  @override
+  String get onboarding1Title => 'Seus livros na estante';
+
+  @override
+  String get onboarding1Body =>
+      'Adicione um livro em poucos toques e veja ele na estante Lendo, Quero ler ou Lido.';
+
+  @override
+  String get onboarding2Title => 'Plante enquanto lê';
+
+  @override
+  String get onboarding2Body =>
+      'Ligue o timer de foco, escolha uma flor, arbusto ou árvore e veja crescer. Cada planta vai para o seu jardim.';
+
+  @override
+  String get onboarding3Title => 'Siga seus amigos';
+
+  @override
+  String get onboarding3Body =>
+      'Veja o que seus amigos começam, terminam e amam, e compartilhe suas leituras.';
 }
