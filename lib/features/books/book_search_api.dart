@@ -135,6 +135,10 @@ class BookSearchApi {
   final String _apiKey;
 
   static const maxResults = 20;
+
+  /// Below this many filtered results, Google is also asked without the
+  /// language filter.
+  static const fewResults = 5;
   static const timeout = Duration(seconds: 10);
 
   static final _isbnPattern = RegExp(r'^(97[89])?\d{9}[\dXx]$');
@@ -205,16 +209,30 @@ class BookSearchApi {
       }
     }
 
-    final lists = await Future.wait([
-      attempt('Google Books', googleUri(q, language), parseGoogleBooks),
-      if (language != SearchLanguage.all)
-        attempt(
+    final googleCall = attempt(
+      'Google Books',
+      googleUri(q, language),
+      parseGoogleBooks,
+    );
+    final openLibraryCall = attempt(
+      'Open Library',
+      openLibraryUri(q, language),
+      parseOpenLibrary,
+    );
+    final lists = <List<BookInfo>?>[await googleCall];
+    // Ask Google again without the language filter only when the filtered
+    // search found little (many books have no language set).
+    if (language != SearchLanguage.all &&
+        (lists.first?.length ?? 0) < fewResults) {
+      lists.add(
+        await attempt(
           'Google Books (any language)',
           googleUri(q, SearchLanguage.all),
           parseGoogleBooks,
         ),
-      attempt('Open Library', openLibraryUri(q, language), parseOpenLibrary),
-    ]);
+      );
+    }
+    lists.add(await openLibraryCall);
     if (lists.every((l) => l == null)) throw const BookSearchException();
 
     return rankResults(q, [for (final l in lists) ...?l], language: language);
@@ -253,7 +271,7 @@ class BookSearchApi {
       final lang = language.googleCode;
       if (lang != null && b.language != null) {
         final l = b.language!.toLowerCase();
-        if (l == lang || l == language.openLibraryCode) score += 0.5;
+        if (l.startsWith(lang) || l == language.openLibraryCode) score += 0.5;
       }
       if (b.coverUrl != null) score += 0.1;
       scored.add((book: b, score: score, order: order++));

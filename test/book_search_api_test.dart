@@ -121,26 +121,54 @@ void main() {
     expect(SearchLanguage.forAppLanguage('ja'), SearchLanguage.english);
   });
 
-  test('asks Google (with and without language) and Open Library', () async {
+  test(
+    'few filtered results: asks Google again without the language',
+    () async {
+      final urls = <Uri>[];
+      final api = BookSearchApi(
+        client: MockClient((req) async {
+          urls.add(req.url);
+          return req.url.host == 'openlibrary.org'
+              ? jsonResponse(openLibraryJson)
+              : jsonResponse(googleJson);
+        }),
+      );
+      final books = await api.search(
+        'dom',
+        language: SearchLanguage.portuguese,
+      );
+      expect(books.first.title, 'Dom Casmurro');
+      expect(books.where((b) => b.title == 'Dom Casmurro'), hasLength(1));
+      final google = urls.where((u) => u.host == 'www.googleapis.com').toList();
+      expect(google, hasLength(2));
+      expect(urls.where((u) => u.host == 'openlibrary.org'), hasLength(1));
+      expect(google[0].queryParameters['langRestrict'], 'pt');
+      expect(google[1].queryParameters.containsKey('langRestrict'), isFalse);
+    },
+  );
+
+  test('enough filtered results: Google is asked only once', () async {
+    final many = {
+      'items': [
+        for (var i = 0; i < 6; i++)
+          {
+            'id': 'g$i',
+            'volumeInfo': {'title': 'Dom Casmurro $i', 'language': 'pt-BR'},
+          },
+      ],
+    };
     final urls = <Uri>[];
     final api = BookSearchApi(
       client: MockClient((req) async {
         urls.add(req.url);
         return req.url.host == 'openlibrary.org'
-            ? jsonResponse(openLibraryJson)
-            : jsonResponse(googleJson);
+            ? jsonResponse({'docs': []})
+            : jsonResponse(many);
       }),
     );
     final books = await api.search('dom', language: SearchLanguage.portuguese);
-    expect(books.first.title, 'Dom Casmurro');
-    expect(books.where((b) => b.title == 'Dom Casmurro'), hasLength(1));
-    expect(urls.map((u) => u.host), [
-      'www.googleapis.com',
-      'www.googleapis.com',
-      'openlibrary.org',
-    ]);
-    expect(urls[0].queryParameters['langRestrict'], 'pt');
-    expect(urls[1].queryParameters.containsKey('langRestrict'), isFalse);
+    expect(books, hasLength(6));
+    expect(urls.where((u) => u.host == 'www.googleapis.com'), hasLength(1));
   });
 
   test('unrelated results are dropped and real matches come first', () {
