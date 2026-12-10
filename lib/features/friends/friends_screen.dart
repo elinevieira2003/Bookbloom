@@ -18,6 +18,8 @@ import '../books/book_cover.dart';
 import '../books/rating_widgets.dart';
 import '../focus/focus_session_notifier.dart';
 import '../profile/user_profile.dart';
+import '../settings/settings_notifier.dart';
+import 'follow_repository.dart';
 import 'activity.dart';
 import 'follow_button.dart';
 
@@ -126,7 +128,7 @@ class _FriendsBodyState extends ConsumerState<_FriendsBody> {
       if (_results != null)
         _SearchResults(future: _results!, onRetry: () => _run(_query)),
       const SizedBox(height: 8),
-      const _FollowingTile(),
+      const _Connections(),
     ];
     final feedHeader = Padding(
       padding: const EdgeInsets.only(top: 16, bottom: 8),
@@ -211,7 +213,7 @@ class _SearchResults extends ConsumerWidget {
                     ? Text(l10n.friendsYou)
                     : FollowButton(
                         uid: p.uid,
-                        name: p.displayName,
+                        name: p.publicName,
                         initiallyFollowing: r.following.contains(p.uid),
                         compact: true,
                       ),
@@ -224,25 +226,26 @@ class _SearchResults extends ConsumerWidget {
 }
 
 class _PersonTile extends StatelessWidget {
-  const _PersonTile({required this.profile, this.trailing});
+  const _PersonTile({required this.profile, this.trailing, this.subtitle});
 
   final UserProfile profile;
   final Widget? trailing;
+  final String? subtitle;
 
   @override
   Widget build(BuildContext context) {
     return ListTile(
       contentPadding: EdgeInsets.zero,
       leading: NameAvatar(
-        name: profile.displayName,
+        name: profile.username ?? profile.displayName,
         photoUrl: profile.photoUrl,
       ),
       title: Text(
-        profile.displayName,
+        profile.publicName,
         maxLines: 1,
         overflow: TextOverflow.ellipsis,
       ),
-      subtitle: profile.handle == null ? null : Text(profile.handle!),
+      subtitle: subtitle == null ? null : Text(subtitle!),
       trailing: trailing,
       onTap: profile.username == null
           ? null
@@ -251,67 +254,237 @@ class _PersonTile extends StatelessWidget {
   }
 }
 
-/// "Following (n)": opens the list, with Unfollow (and Undo).
-class _FollowingTile extends ConsumerWidget {
-  const _FollowingTile();
+typedef _NewFollower = ({UserProfile profile, DateTime? at});
+typedef _People = ({
+  List<UserProfile> following,
+  List<_NewFollower> followers,
+  Set<String> followingIds,
+  List<_NewFollower> unseen,
+});
 
-  Future<List<UserProfile>> _load(WidgetRef ref) async {
-    final ids = await ref.read(followRepositoryProvider).followingIds();
+/// "New followers" notices, then "Following (n)" and "Followers (n)".
+/// Each opens a list; followers can be followed back.
+class _Connections extends ConsumerWidget {
+  const _Connections();
+
+  static String _seenKey(String uid) => 'followers.seenAt.$uid';
+  static String _fixedKey(String uid) => 'followers.backfilled.$uid';
+
+  Future<_People> _load(WidgetRef ref) async {
+    final uid = ref.read(currentUidProvider);
+    final prefs = ref.read(sharedPreferencesProvider);
+    final follows = ref.read(followRepositoryProvider);
     final profiles = ref.read(profileRepositoryProvider);
-    final list = await Future.wait(ids.map(profiles.getProfile));
-    return list.whereType<UserProfile>().toList();
+
+    // Once per device: older follows get their follower document.
+    if (!(prefs.getBool(_fixedKey(uid)) ?? false)) {
+      try {
+        await follows.addMissingFollowerDocs();
+        await prefs.setBool(_fixedKey(uid), true);
+      } catch (_) {
+        // Try again next time (e.g. the new rules aren't published yet).
+      }
+    }
+
+    final ids = await follows.followingIds();
+    var followers = const <Follower>[];
+    try {
+      followers = await follows.followers();
+    } catch (_) {
+      // Without the new rules the list can't be read yet: show it empty.
+    }
+    final following = await Future.wait(ids.map(profiles.getProfile));
+    final followerProfiles = await Future.wait(
+      followers.map((f) => profiles.getProfile(f.uid)),
+    );
+    final list = <_NewFollower>[
+      for (var i = 0; i < followers.length; i++)
+        if (followerProfiles[i] != null)
+          (profile: followerProfiles[i]!, at: followers[i].followedAt),
+    ];
+    final seenMs = prefs.getInt(_seenKey(uid));
+    final seen = seenMs == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(seenMs);
+    return (
+      following: following.whereType<UserProfile>().toList(),
+      followers: list,
+      followingIds: ids.toSet(),
+      unseen: [
+        for (final f in list)
+          if (f.at != null && (seen == null || f.at!.isAfter(seen))) f,
+      ],
+    );
+  }
+
+  Future<void> _markSeen(WidgetRef ref) async {
+    final uid = ref.read(currentUidProvider);
+    await ref
+        .read(sharedPreferencesProvider)
+        .setInt(
+          _seenKey(uid),
+          ref.read(clockProvider)().millisecondsSinceEpoch,
+        );
+    ref.read(friendsRefreshProvider.notifier).bump();
   }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    return DataFutureBuilder<List<UserProfile>>(
+    final theme = Theme.of(context);
+    return DataFutureBuilder<_People>(
       load: () => _load(ref),
       refresh: friendsRefreshProvider,
-      loading: (_) => const SizedBox(height: 56),
-      builder: (context, people) => Card(
-        margin: EdgeInsets.zero,
-        child: ListTile(
-          leading: const Icon(Icons.people_rounded),
-          title: Text(l10n.friendsFollowingCount(people.length)),
-          trailing: const Icon(Icons.chevron_right_rounded),
-          onTap: () => showModalBottomSheet<void>(
-            context: context,
-            isScrollControlled: true,
-            showDragHandle: true,
-            builder: (context) => SafeArea(
-              child: ConstrainedBox(
-                constraints: BoxConstraints(
-                  maxHeight: MediaQuery.sizeOf(context).height * 0.7,
-                ),
-                child: people.isEmpty
-                    ? Padding(
-                        padding: const EdgeInsets.all(24),
-                        child: Text(
-                          l10n.friendsFollowingEmpty,
-                          textAlign: TextAlign.center,
-                          style: Theme.of(context).textTheme.bodyLarge,
-                        ),
-                      )
-                    : ListView(
-                        shrinkWrap: true,
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+      loading: (_) => const SizedBox(height: 112),
+      builder: (context, d) {
+        final now = ref.read(clockProvider)();
+        final locale = Localizations.localeOf(context).toString();
+        String? when(DateTime? at) =>
+            at == null ? null : relativeTime(l10n, at, now, locale);
+        Widget followBack(UserProfile p) => FollowButton(
+          uid: p.uid,
+          name: p.publicName,
+          initiallyFollowing: d.followingIds.contains(p.uid),
+          followLabel: l10n.followBack,
+          compact: true,
+        );
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (d.unseen.isNotEmpty) ...[
+              Card(
+                key: const ValueKey('new-followers'),
+                margin: EdgeInsets.zero,
+                color: theme.colorScheme.secondaryContainer,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Row(
                         children: [
-                          for (final p in people)
-                            _PersonTile(
-                              profile: p,
-                              trailing: FollowButton(
-                                uid: p.uid,
-                                name: p.displayName,
-                                initiallyFollowing: true,
-                                compact: true,
+                          Icon(
+                            Icons.notifications_active_rounded,
+                            color: theme.colorScheme.onSecondaryContainer,
+                          ),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              l10n.newFollowersTitle,
+                              style: theme.textTheme.titleMedium?.copyWith(
+                                color: theme.colorScheme.onSecondaryContainer,
                               ),
                             ),
+                          ),
                         ],
                       ),
+                      for (final f in d.unseen.take(5))
+                        _PersonTile(
+                          profile: f.profile,
+                          subtitle: l10n.followedYouWhen(when(f.at) ?? ''),
+                          trailing: followBack(f.profile),
+                        ),
+                      Align(
+                        alignment: AlignmentDirectional.centerEnd,
+                        child: TextButton(
+                          onPressed: () => _markSeen(ref),
+                          child: Text(l10n.newFollowersSeen),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
+            Card(
+              margin: EdgeInsets.zero,
+              child: Column(
+                children: [
+                  ListTile(
+                    leading: const Icon(Icons.people_rounded),
+                    title: Text(l10n.friendsFollowingCount(d.following.length)),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () => _showPeople(
+                      context,
+                      empty: l10n.friendsFollowingEmpty,
+                      tiles: [
+                        for (final p in d.following)
+                          _PersonTile(
+                            profile: p,
+                            trailing: FollowButton(
+                              uid: p.uid,
+                              name: p.publicName,
+                              initiallyFollowing: true,
+                              compact: true,
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const Divider(height: 1),
+                  ListTile(
+                    leading: Badge(
+                      isLabelVisible: d.unseen.isNotEmpty,
+                      label: Text('${d.unseen.length}'),
+                      child: const Icon(Icons.favorite_border_rounded),
+                    ),
+                    title: Text(l10n.friendsFollowersCount(d.followers.length)),
+                    trailing: const Icon(Icons.chevron_right_rounded),
+                    onTap: () {
+                      if (d.unseen.isNotEmpty) _markSeen(ref);
+                      _showPeople(
+                        context,
+                        empty: l10n.friendsFollowersEmpty,
+                        tiles: [
+                          for (final f in d.followers)
+                            _PersonTile(
+                              profile: f.profile,
+                              subtitle: when(f.at),
+                              trailing: followBack(f.profile),
+                            ),
+                        ],
+                      );
+                    },
+                  ),
+                ],
               ),
             ),
+          ],
+        );
+      },
+    );
+  }
+
+  static void _showPeople(
+    BuildContext context, {
+    required String empty,
+    required List<Widget> tiles,
+  }) {
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      showDragHandle: true,
+      builder: (context) => SafeArea(
+        child: ConstrainedBox(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height * 0.7,
           ),
+          child: tiles.isEmpty
+              ? Padding(
+                  padding: const EdgeInsets.all(24),
+                  child: Text(
+                    empty,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodyLarge,
+                  ),
+                )
+              : ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  children: tiles,
+                ),
         ),
       ),
     );
@@ -438,7 +611,7 @@ class _ActivityRow extends StatelessWidget {
         flush();
         spans.add(
           TextSpan(
-            text: a.actorName,
+            text: a.actorUsername != null ? '@${a.actorUsername}' : a.actorName,
             style: const TextStyle(fontWeight: FontWeight.w700),
           ),
         );
@@ -476,7 +649,7 @@ class _ActivityRow extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              NameAvatar(name: a.actorName),
+              NameAvatar(name: a.actorUsername ?? a.actorName),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

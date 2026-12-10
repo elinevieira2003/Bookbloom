@@ -144,6 +144,11 @@ class ProfileView extends ConsumerWidget {
       if (focusMinutes != (profile?.focusMinutes ?? 0)) {
         profiles.setFocusMinutes(uid, focusMinutes).ignore();
       }
+      // Older profiles stored a name taken from the email: keep only @.
+      final handle = profile?.username;
+      if (handle != null && profile!.displayName != handle) {
+        profiles.usePublicHandle(uid, handle).ignore();
+      }
       allBooks = await ref.read(bookRepositoryProvider).listBooks();
     } else {
       following = await ref.read(followRepositoryProvider).isFollowing(uid);
@@ -240,28 +245,27 @@ class _Header extends ConsumerWidget {
     final theme = Theme.of(context);
     final user = ref.watch(authStateProvider).value;
     final profile = data.profile;
+    // Only the @username is shown, never a name taken from the email.
     final name = isGuest
         ? l10n.accountGuest
-        : (profile?.displayName.isNotEmpty ?? false)
-        ? profile!.displayName
-        : (user?.friendlyName ?? '');
+        : profile?.handle ??
+              (profile?.displayName.isNotEmpty ?? false
+                  ? profile!.displayName
+                  : (user?.friendlyName ?? ''));
     final photo = profile?.photoUrl ?? (data.isOwn ? user?.photoUrl : null);
     return Column(
       children: [
-        NameAvatar(name: name, photoUrl: photo, radius: 44),
+        NameAvatar(
+          name: profile?.username ?? name,
+          photoUrl: photo,
+          radius: 44,
+        ),
         const SizedBox(height: 12),
         Text(
           name,
           style: theme.textTheme.headlineSmall,
           textAlign: TextAlign.center,
         ),
-        if (profile?.handle != null)
-          Text(
-            profile!.handle!,
-            style: theme.textTheme.bodyLarge?.copyWith(
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
         if (!data.isOwn && profile != null) ...[
           const SizedBox(height: 12),
           FollowButton(

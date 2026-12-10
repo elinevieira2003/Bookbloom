@@ -4,6 +4,7 @@ import 'package:bookbloom/features/auth/user_profile_repository.dart';
 import 'package:bookbloom/features/books/book.dart';
 import 'package:bookbloom/features/books/book_repository.dart';
 import 'package:bookbloom/features/friends/activity_repository.dart';
+import 'package:bookbloom/features/friends/follow_repository.dart';
 import 'package:bookbloom/features/profile/profile_repository.dart';
 import 'package:bookbloom/l10n/generated/app_localizations_en.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
@@ -160,20 +161,23 @@ void main() {
 
     await tester.enterText(find.byType(TextField), 'leo');
     await frames(tester, 1000);
-    expect(find.text('Leo Lima'), findsOneWidget);
+    // Only the @username is shown, never the stored name.
     expect(find.text('@leo_reads'), findsOneWidget);
+    expect(find.text('Leo Lima'), findsNothing);
     await tester.tap(find.text('Follow'));
     await frames(tester, 1000);
     final me = auth.currentUser!.uid;
     expect((await db.doc('users/$me/following/$leoUid').get()).exists, isTrue);
+    // Leo can now see Ana among his followers.
+    expect((await db.doc('users/$leoUid/followers/$me').get()).exists, isTrue);
     expect(find.text('Following (1)'), findsOneWidget);
-    expect(find.text("You're following Leo Lima."), findsOneWidget);
+    expect(find.text("You're following @leo_reads."), findsOneWidget);
 
     // The feed shows Leo's activity.
     expect(
       find.byWidgetPredicate(
         (w) =>
-            w is RichText && w.text.toPlainText() == 'Leo Lima finished Dune',
+            w is RichText && w.text.toPlainText() == '@leo_reads finished Dune',
       ),
       findsOneWidget,
     );
@@ -195,6 +199,7 @@ void main() {
     await tester.tap(find.text('Following'));
     await frames(tester);
     expect((await db.doc('users/$me/following/$leoUid').get()).exists, isFalse);
+    expect((await db.doc('users/$leoUid/followers/$me').get()).exists, isFalse);
     expect(find.text('Follow'), findsOneWidget);
     await tester.tap(find.text('Undo'));
     await frames(tester);
@@ -224,8 +229,10 @@ void main() {
       );
     }
     await open(tester, 'Profile');
-    expect(find.text('Ana'), findsWidgets);
+    // Only "@ana": the name stays hidden and is replaced on the account.
+    expect(find.text('Ana'), findsNothing);
     expect(find.text('@ana'), findsOneWidget);
+    expect((await db.doc('users/$me').get()).data()!['displayName'], 'ana');
     expect(find.bySemanticsLabel('Books read: 2'), findsOneWidget);
     expect(find.bySemanticsLabel('Add a favorite book'), findsNWidgets(4));
 
@@ -305,5 +312,60 @@ void main() {
     await open(tester, 'Friends', size: const Size(1300, 900));
     expect(find.text('What your friends are reading'), findsOneWidget);
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('followers list and "new follower" notice', (tester) async {
+    await seedLeo(db);
+    await signInAna();
+    final me = auth.currentUser!.uid;
+    // Leo follows Ana (as his app would write it).
+    await db.doc('users/$leoUid/following/$me').set({
+      'followedAt': Timestamp.fromDate(
+        DateTime.now().subtract(const Duration(hours: 3)),
+      ),
+    });
+    await db.doc('users/$me/followers/$leoUid').set({
+      'followedAt': Timestamp.fromDate(
+        DateTime.now().subtract(const Duration(hours: 3)),
+      ),
+    });
+    await open(tester, 'Friends');
+
+    expect(find.text('New followers'), findsOneWidget);
+    expect(find.text('@leo_reads'), findsOneWidget);
+    expect(find.text('Started following you · 3 h ago'), findsOneWidget);
+    expect(find.text('Followers (1)'), findsOneWidget);
+    expect(find.text('Following (0)'), findsOneWidget);
+
+    // Follow back from the notice.
+    await tester.tap(find.text('Follow back'));
+    await frames(tester, 1000);
+    expect((await db.doc('users/$me/following/$leoUid').get()).exists, isTrue);
+    expect(find.text('Following (1)'), findsOneWidget);
+
+    // "Got it" hides the notice; the followers list still has Leo.
+    await tester.tap(find.text('Got it'));
+    await frames(tester);
+    expect(find.text('New followers'), findsNothing);
+    await tester.tap(find.text('Followers (1)'));
+    await frames(tester);
+    expect(find.text('@leo_reads'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('older follows get their follower document', () async {
+    await db.doc('users/me/following/$leoUid').set({
+      'followedAt': Timestamp.fromDate(DateTime(2026, 5, 1)),
+    });
+    final repo = FollowRepository(db, 'me');
+    await repo.addMissingFollowerDocs();
+    final doc = await db.doc('users/$leoUid/followers/me').get();
+    expect(
+      (doc.data()!['followedAt'] as Timestamp).toDate(),
+      DateTime(2026, 5, 1),
+    );
+    expect(await FollowRepository(db, leoUid).followers(), [
+      (uid: 'me', followedAt: DateTime(2026, 5, 1)),
+    ]);
   });
 }

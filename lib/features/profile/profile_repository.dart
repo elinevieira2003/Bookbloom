@@ -71,6 +71,14 @@ class ProfileRepository {
   }, SetOptions(merge: true));
 
   /// Corrects the public total (own profile, computed from the sessions).
+  /// Profiles made before only the @username was public stored a name taken
+  /// from the email. This replaces it with the username.
+  Future<void> usePublicHandle(String uid, String username) =>
+      _users.doc(uid).set({
+        'displayName': username,
+        'searchName': username,
+      }, SetOptions(merge: true));
+
   Future<void> setFocusMinutes(String uid, int minutes) =>
       _users.doc(uid).set({'focusMinutes': minutes}, SetOptions(merge: true));
 
