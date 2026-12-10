@@ -1564,6 +1564,12 @@ abstract class AppLocalizations {
   /// **'Long-press a book and drag it to change its place, or use the arrows.'**
   String get reorderHint;
 
+  /// No description provided for @addConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Add'**
+  String get addConfirm;
+
   /// No description provided for @friendsFollowersCount.
   ///
   /// In en, this message translates to:

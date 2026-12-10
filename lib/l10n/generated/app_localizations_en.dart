@@ -902,6 +902,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Long-press a book and drag it to change its place, or use the arrows.';
 
   @override
+  String get addConfirm => 'Add';
+
+  @override
   String friendsFollowersCount(int count) {
     return 'Followers ($count)';
   }
