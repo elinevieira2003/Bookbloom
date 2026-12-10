@@ -555,4 +555,148 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get helpAdding => 'Adicionar livros';
+
+  @override
+  String get focusTimerTab => 'Cronômetro';
+
+  @override
+  String get focusGardenTab => 'Meu jardim';
+
+  @override
+  String get focusWhatReading => 'O que você está lendo?';
+
+  @override
+  String get focusNoReading =>
+      'Ainda não há nada na estante Lendo. Escolha um livro que você quer ler e nós o colocamos lá.';
+
+  @override
+  String get focusNoBooks =>
+      'Adicione um livro primeiro e volte para cultivar uma planta enquanto lê.';
+
+  @override
+  String get focusStartReading => 'Começar a ler';
+
+  @override
+  String get focusStartPage => 'Página inicial';
+
+  @override
+  String get focusChoosePlant => 'Escolha sua planta';
+
+  @override
+  String get plantFlower => 'Flor';
+
+  @override
+  String get plantBush => 'Arbusto';
+
+  @override
+  String get plantTree => 'Árvore';
+
+  @override
+  String get focusStart => 'Começar';
+
+  @override
+  String get focusPause => 'Pausar';
+
+  @override
+  String get focusResume => 'Continuar';
+
+  @override
+  String get focusFinish => 'Terminar';
+
+  @override
+  String get focusPaused => 'Pausado';
+
+  @override
+  String get focusFullyGrown =>
+      'Cresceu por completo! Continue lendo o quanto quiser.';
+
+  @override
+  String get focusFinishTitle => 'Em que página você parou?';
+
+  @override
+  String get focusPlanted => 'Foi para o seu jardim!';
+
+  @override
+  String get focusMarkReadTitle => 'Você chegou à última página!';
+
+  @override
+  String get focusMarkRead => 'Marcar como lido';
+
+  @override
+  String get focusNotNow => 'Agora não';
+
+  @override
+  String get focusRunningPill => 'Foco ativo';
+
+  @override
+  String get focusRunningTooltip => 'Voltar ao cronômetro de foco';
+
+  @override
+  String get gardenEmpty =>
+      'Seu jardim está esperando. Termine uma sessão de foco para plantar seu primeiro broto.';
+
+  @override
+  String get gardenThisWeek => 'Esta semana';
+
+  @override
+  String get gardenGrown => 'Crescidas';
+
+  @override
+  String get plantComplete => 'Cresceu por completo';
+
+  @override
+  String get plantPartial => 'Ainda crescendo: um brotinho para se orgulhar';
+
+  @override
+  String plantGrowTime(int minutes) {
+    return '$minutes min para crescer';
+  }
+
+  @override
+  String focusTimeLeft(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Faltam $count minutos para crescer',
+      one: 'Falta 1 minuto para crescer',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String validationPageMin(int min) {
+    return 'Digite a página $min ou uma depois dela.';
+  }
+
+  @override
+  String focusMarkReadMessage(String title) {
+    return 'Mover “$title” para a estante Lidos?';
+  }
+
+  @override
+  String plantSemantic(String plant, int percent) {
+    return '$plant, $percent% crescida';
+  }
+
+  @override
+  String focusTimerSemantic(String time) {
+    return 'Tempo de leitura $time';
+  }
+
+  @override
+  String gardenPlantLabel(String plant, String date, String book) {
+    return '$plant de $date, $book';
+  }
+
+  @override
+  String gardenPlantsCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count plantas',
+      one: '1 planta',
+      zero: 'Nenhuma planta ainda',
+    );
+    return '$_temp0';
+  }
 }

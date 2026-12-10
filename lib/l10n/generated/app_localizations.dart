@@ -1011,6 +1011,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Adding books'**
   String get helpAdding;
+
+  /// No description provided for @focusTimerTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Timer'**
+  String get focusTimerTab;
+
+  /// No description provided for @focusGardenTab.
+  ///
+  /// In en, this message translates to:
+  /// **'My garden'**
+  String get focusGardenTab;
+
+  /// No description provided for @focusWhatReading.
+  ///
+  /// In en, this message translates to:
+  /// **'What are you reading?'**
+  String get focusWhatReading;
+
+  /// No description provided for @focusNoReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing on your Reading shelf yet. Pick a book you want to read and we\'ll move it there.'**
+  String get focusNoReading;
+
+  /// No description provided for @focusNoBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a book first, then come back to grow a plant while you read.'**
+  String get focusNoBooks;
+
+  /// No description provided for @focusStartReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Start reading'**
+  String get focusStartReading;
+
+  /// No description provided for @focusStartPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting page'**
+  String get focusStartPage;
+
+  /// No description provided for @focusChoosePlant.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your plant'**
+  String get focusChoosePlant;
+
+  /// No description provided for @plantFlower.
+  ///
+  /// In en, this message translates to:
+  /// **'Flower'**
+  String get plantFlower;
+
+  /// No description provided for @plantBush.
+  ///
+  /// In en, this message translates to:
+  /// **'Bush'**
+  String get plantBush;
+
+  /// No description provided for @plantTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree'**
+  String get plantTree;
+
+  /// No description provided for @focusStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get focusStart;
+
+  /// No description provided for @focusPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get focusPause;
+
+  /// No description provided for @focusResume.
+  ///
+  /// In en, this message translates to:
+  /// **'Resume'**
+  String get focusResume;
+
+  /// No description provided for @focusFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get focusFinish;
+
+  /// No description provided for @focusPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused'**
+  String get focusPaused;
+
+  /// No description provided for @focusFullyGrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully grown! Keep reading as long as you like.'**
+  String get focusFullyGrown;
+
+  /// No description provided for @focusFinishTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Which page did you stop on?'**
+  String get focusFinishTitle;
+
+  /// No description provided for @focusPlanted.
+  ///
+  /// In en, this message translates to:
+  /// **'Planted in your garden!'**
+  String get focusPlanted;
+
+  /// No description provided for @focusMarkReadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You reached the last page!'**
+  String get focusMarkReadTitle;
+
+  /// No description provided for @focusMarkRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Mark as read'**
+  String get focusMarkRead;
+
+  /// No description provided for @focusNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get focusNotNow;
+
+  /// No description provided for @focusRunningPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus running'**
+  String get focusRunningPill;
+
+  /// No description provided for @focusRunningTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to your focus timer'**
+  String get focusRunningTooltip;
+
+  /// No description provided for @gardenEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your garden is waiting. Finish a focus session to plant your first sprout.'**
+  String get gardenEmpty;
+
+  /// No description provided for @gardenThisWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get gardenThisWeek;
+
+  /// No description provided for @gardenGrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully grown'**
+  String get gardenGrown;
+
+  /// No description provided for @plantComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Fully grown'**
+  String get plantComplete;
+
+  /// No description provided for @plantPartial.
+  ///
+  /// In en, this message translates to:
+  /// **'Still growing: a little sprout to be proud of'**
+  String get plantPartial;
+
+  /// No description provided for @plantGrowTime.
+  ///
+  /// In en, this message translates to:
+  /// **'{minutes} min to grow'**
+  String plantGrowTime(int minutes);
+
+  /// No description provided for @focusTimeLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 more minute to grow fully} other{{count} more minutes to grow fully}}'**
+  String focusTimeLeft(int count);
+
+  /// No description provided for @validationPageMin.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter page {min} or later.'**
+  String validationPageMin(int min);
+
+  /// No description provided for @focusMarkReadMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Move “{title}” to your Read shelf?'**
+  String focusMarkReadMessage(String title);
+
+  /// No description provided for @plantSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'{plant}, {percent}% grown'**
+  String plantSemantic(String plant, int percent);
+
+  /// No description provided for @focusTimerSemantic.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading time {time}'**
+  String focusTimerSemantic(String time);
+
+  /// No description provided for @gardenPlantLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'{plant} from {date}, {book}'**
+  String gardenPlantLabel(String plant, String date, String book);
+
+  /// No description provided for @gardenPlantsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No plants yet} =1{1 plant} other{{count} plants}}'**
+  String gardenPlantsCount(int count);
 }
 
 class _AppLocalizationsDelegate

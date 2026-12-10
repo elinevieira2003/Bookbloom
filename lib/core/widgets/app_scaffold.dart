@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/focus/focus_running_pill.dart';
 import '../utils/breakpoints.dart';
 import 'account_button.dart';
 import 'help_button.dart';
@@ -13,6 +14,7 @@ class AppScaffold extends StatelessWidget {
     required this.helpSection,
     required this.body,
     this.floatingActionButton,
+    this.showFocusPill = true,
   });
 
   final String title;
@@ -20,12 +22,16 @@ class AppScaffold extends StatelessWidget {
   final Widget body;
   final Widget? floatingActionButton;
 
+  /// The "Focus running" pill; off on the Focus screen itself.
+  final bool showFocusPill;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: Text(title),
         actions: [
+          if (showFocusPill) const FocusRunningPill(),
           HelpButton(section: helpSection),
           const AccountButton(),
           const SizedBox(width: 8),

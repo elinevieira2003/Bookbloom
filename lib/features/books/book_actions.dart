@@ -98,10 +98,39 @@ class BookActions {
   /// Posts a feed event for the change, if there is one and the person has a
   /// real account. A failure here never blocks the change itself.
   Future<void> _post(Book before, Book after) async {
-    final user = _ref.read(authStateProvider).value;
-    if (user == null || user.isGuest) return;
     final type = ActivityRepository.typeForChange(before, after);
     if (type == null) return;
+    await _record(
+      type: type,
+      bookTitle: after.title,
+      bookCoverUrl: after.info.coverUrl,
+      rating: type == ActivityType.rated || type == ActivityType.finished
+          ? after.rating
+          : null,
+    );
+  }
+
+  /// Posts "read for N min" to the friends feed (members only, ≥ 5 min).
+  Future<void> postSession({
+    required String bookTitle,
+    String? bookCoverUrl,
+    required int minutes,
+  }) => _record(
+    type: ActivityType.session,
+    bookTitle: bookTitle,
+    bookCoverUrl: bookCoverUrl,
+    minutes: minutes,
+  );
+
+  Future<void> _record({
+    required ActivityType type,
+    required String bookTitle,
+    String? bookCoverUrl,
+    double? rating,
+    int? minutes,
+  }) async {
+    final user = _ref.read(authStateProvider).value;
+    if (user == null || user.isGuest) return;
     try {
       final username = await _ref
           .read(userProfileRepositoryProvider)
@@ -115,14 +144,13 @@ class BookActions {
               username: username,
             ),
             type: type,
-            bookTitle: after.title,
-            bookCoverUrl: after.info.coverUrl,
-            rating: type == ActivityType.rated || type == ActivityType.finished
-                ? after.rating
-                : null,
+            bookTitle: bookTitle,
+            bookCoverUrl: bookCoverUrl,
+            rating: rating,
+            minutes: minutes,
           );
     } catch (_) {
-      // The feed is a nice extra; the book change already succeeded.
+      // The feed is a nice extra; the change itself already succeeded.
     }
   }
 }

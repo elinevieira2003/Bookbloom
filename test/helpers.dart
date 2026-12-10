@@ -8,6 +8,7 @@ import 'package:bookbloom/features/books/book_search_api.dart';
 import 'package:bookbloom/features/settings/settings_notifier.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -24,6 +25,7 @@ Future<LocalAuthRepository> pumpApp(
   FakeFirebaseFirestore? firestore,
   BookSearchApi? search,
   double textScale = 1,
+  List<Override> overrides = const [],
 }) async {
   useGoogleFonts = false;
   tester.view.physicalSize = size;
@@ -49,6 +51,7 @@ Future<LocalAuthRepository> pumpApp(
           firestore ?? FakeFirebaseFirestore(),
         ),
         if (search != null) bookSearchApiProvider.overrideWithValue(search),
+        ...overrides,
       ],
       child: const BookbloomApp(),
     ),

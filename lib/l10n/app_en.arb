@@ -305,5 +305,107 @@
       }
     }
   },
-  "helpAdding": "Adding books"
+  "helpAdding": "Adding books",
+  "focusTimerTab": "Timer",
+  "focusGardenTab": "My garden",
+  "focusWhatReading": "What are you reading?",
+  "focusNoReading": "Nothing on your Reading shelf yet. Pick a book you want to read and we'll move it there.",
+  "focusNoBooks": "Add a book first, then come back to grow a plant while you read.",
+  "focusStartReading": "Start reading",
+  "focusStartPage": "Starting page",
+  "focusChoosePlant": "Choose your plant",
+  "plantFlower": "Flower",
+  "plantBush": "Bush",
+  "plantTree": "Tree",
+  "focusStart": "Start",
+  "focusPause": "Pause",
+  "focusResume": "Resume",
+  "focusFinish": "Finish",
+  "focusPaused": "Paused",
+  "focusFullyGrown": "Fully grown! Keep reading as long as you like.",
+  "focusFinishTitle": "Which page did you stop on?",
+  "focusPlanted": "Planted in your garden!",
+  "focusMarkReadTitle": "You reached the last page!",
+  "focusMarkRead": "Mark as read",
+  "focusNotNow": "Not now",
+  "focusRunningPill": "Focus running",
+  "focusRunningTooltip": "Back to your focus timer",
+  "gardenEmpty": "Your garden is waiting. Finish a focus session to plant your first sprout.",
+  "gardenThisWeek": "This week",
+  "gardenGrown": "Fully grown",
+  "plantComplete": "Fully grown",
+  "plantPartial": "Still growing: a little sprout to be proud of",
+  "plantGrowTime": "{minutes} min to grow",
+  "@plantGrowTime": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "focusTimeLeft": "{count, plural, =1{1 more minute to grow fully} other{{count} more minutes to grow fully}}",
+  "@focusTimeLeft": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "validationPageMin": "Please enter page {min} or later.",
+  "@validationPageMin": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "focusMarkReadMessage": "Move “{title}” to your Read shelf?",
+  "@focusMarkReadMessage": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "plantSemantic": "{plant}, {percent}% grown",
+  "@plantSemantic": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "focusTimerSemantic": "Reading time {time}",
+  "@focusTimerSemantic": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenPlantLabel": "{plant} from {date}, {book}",
+  "@gardenPlantLabel": {
+    "placeholders": {
+      "plant": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      },
+      "book": {
+        "type": "String"
+      }
+    }
+  },
+  "gardenPlantsCount": "{count, plural, =0{No plants yet} =1{1 plant} other{{count} plants}}",
+  "@gardenPlantsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
 }

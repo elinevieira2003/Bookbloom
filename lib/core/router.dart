@@ -112,7 +112,11 @@ final routerProvider = Provider<GoRouter>((ref) {
           ),
           StatefulShellBranch(
             routes: [
-              GoRoute(path: '/focus', builder: (_, _) => const FocusScreen()),
+              GoRoute(
+                path: '/focus',
+                builder: (_, state) =>
+                    FocusScreen(bookId: state.uri.queryParameters['book']),
+              ),
             ],
           ),
           StatefulShellBranch(

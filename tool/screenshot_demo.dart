@@ -13,6 +13,7 @@ import 'package:bookbloom/features/books/book.dart';
 import 'package:bookbloom/features/books/book_repository.dart';
 import 'package:bookbloom/features/books/book_search_api.dart';
 import 'package:bookbloom/features/focus/focus_session.dart';
+import 'package:bookbloom/features/focus/focus_session_notifier.dart';
 import 'package:bookbloom/features/focus/session_repository.dart';
 import 'package:bookbloom/features/settings/settings_notifier.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
@@ -106,7 +107,9 @@ Future<void> main() async {
   final user = auth.currentUser!;
   await profiles.claimUsername(user, 'ana_souza');
 
+  await prefs.remove('focus.running');
   if (!empty) {
+    Book? firstReading;
     final repo = BookRepository(db, user.uid);
     final sessions = SessionRepository(db, user.uid);
     for (final (title, author, pages, status, rating, fav, page) in _books) {
@@ -123,6 +126,7 @@ Future<void> main() async {
       );
       if (page > 0 && status == BookStatus.reading) {
         b = await repo.setCurrentPage(b, page);
+        firstReading ??= b;
         for (var i = 0; i < 2; i++) {
           final end = DateTime.now().subtract(Duration(days: i * 2 + 1));
           await sessions.addSession(
@@ -140,6 +144,51 @@ Future<void> main() async {
             ),
           );
         }
+      }
+    }
+    final reading = firstReading;
+    if (reading != null) {
+      // A varied garden: full and partly grown plants of every kind.
+      for (final (type, stage, mins, daysAgo) in const [
+        (PlantType.flower, 4, 15, 0),
+        (PlantType.tree, 3, 48, 3),
+        (PlantType.flower, 1, 5, 4),
+        (PlantType.tree, 4, 60, 6),
+        (PlantType.flower, 4, 20, 8),
+        (PlantType.bush, 2, 16, 10),
+      ]) {
+        final end = DateTime.now().subtract(Duration(days: daysAgo, hours: 1));
+        await sessions.addSession(
+          FocusSession(
+            id: '',
+            bookId: reading.id,
+            bookTitle: reading.title,
+            startPage: 10,
+            endPage: 10 + mins,
+            minutes: mins,
+            plantType: type,
+            plantStage: stage,
+            startedAt: end.subtract(Duration(minutes: mins)),
+            endedAt: end,
+          ),
+        );
+      }
+      if (params['focus'] == 'running') {
+        await prefs.setString(
+          'focus.running',
+          jsonEncode(
+            RunningFocus(
+              bookId: reading.id,
+              bookTitle: reading.title,
+              startPage: reading.currentPage,
+              pageCount: reading.pageCount,
+              plant: PlantType.tree,
+              startedAt: DateTime.now().subtract(
+                const Duration(minutes: 33, seconds: 12),
+              ),
+            ).toJson(),
+          ),
+        );
       }
     }
   }

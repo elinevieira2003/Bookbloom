@@ -14,7 +14,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(
       find.text(
-        'Start a reading timer and grow a little plant for your garden.',
+        'Add a book first, then come back to grow a plant while you read.',
       ),
       findsOneWidget,
     );
