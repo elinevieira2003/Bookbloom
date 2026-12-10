@@ -628,6 +628,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try again'**
   String get retry;
+
+  /// No description provided for @loadError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t load this right now. Check your connection and try again.'**
+  String get loadError;
 }
 
 class _AppLocalizationsDelegate

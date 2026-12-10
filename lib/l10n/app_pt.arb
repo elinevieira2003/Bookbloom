@@ -88,5 +88,6 @@
   "languageNoResults": "Nenhum idioma encontrado.",
   "languageButtonTooltip": "Mudar idioma",
   "loadingLabel": "Carregando…",
-  "retry": "Tentar de novo"
+  "retry": "Tentar de novo",
+  "loadError": "Não conseguimos carregar isso agora. Verifique sua conexão e tente de novo."
 }

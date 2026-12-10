@@ -302,4 +302,8 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get retry => 'Tentar de novo';
+
+  @override
+  String get loadError =>
+      'Não conseguimos carregar isso agora. Verifique sua conexão e tente de novo.';
 }

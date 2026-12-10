@@ -66,6 +66,8 @@ class FirestoreUserProfileRepository implements UserProfileRepository {
       if (!reservation.exists) tx.set(_name(username), {'uid': user.uid});
       tx.set(_user(user.uid), {
         'displayName': user.friendlyName ?? username,
+        // Lowercase copy for "find friends" prefix search.
+        'searchName': (user.friendlyName ?? username).toLowerCase(),
         'username': username,
         'photoUrl': user.photoUrl,
         if (!userSnap.exists) 'topFavorites': <String>[],

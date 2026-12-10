@@ -1,36 +1,112 @@
 rules_version = '2';
 
-// Phase 1 rules: user profile root docs and @username reservations.
-// Phase 2 extends this file with books, sessions, following and activities.
+// Security rules (spec §6.1). Deploy with: firebase deploy --only firestore
 service cloud.firestore {
   match /databases/{database}/documents {
+
+    // ---------- helpers ----------
     function signedIn() { return request.auth != null; }
     function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    // A real account (not a guest).
     function isMember() {
-      return signedIn() && request.auth.token.firebase.sign_in_provider != 'anonymous';
+      return signedIn()
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
+    }
+    function data() { return request.resource.data; }
+    function optString(field, max) {
+      return !(field in data()) || data()[field] == null
+        || (data()[field] is string && data()[field].size() <= max);
+    }
+    function optInt(field) {
+      return !(field in data()) || data()[field] == null || data()[field] is int;
+    }
+    function optTimestamp(field) {
+      return !(field in data()) || data()[field] == null
+        || data()[field] is timestamp;
     }
 
+    // ---------- users/{uid} ----------
     match /users/{uid} {
       // Profiles are public to signed-in, non-guest people (like Letterboxd).
       allow read: if isOwner(uid) || isMember();
       allow create, update: if isOwner(uid)
-        && (!('username' in request.resource.data)
-            || request.resource.data.username is string
-               && request.resource.data.username.matches('^[a-z0-9_]{3,20}$'))
-        && (!('displayName' in request.resource.data)
-            || request.resource.data.displayName is string
-               && request.resource.data.displayName.size() <= 80);
+        && (!('username' in data()) || data().username == null
+            || (data().username is string
+                && data().username.matches('^[a-z0-9_]{3,20}$')))
+        && optString('displayName', 80)
+        && optString('searchName', 80)
+        && optString('photoUrl', 2048)
+        && (!('topFavorites' in data())
+            || (data().topFavorites is list && data().topFavorites.size() <= 4));
       allow delete: if isOwner(uid);
+
+      // ---------- books ----------
+      match /books/{bookId} {
+        // Others may see finished books, favorites and the top 4.
+        allow read: if isOwner(uid)
+          || (isMember()
+              && (resource.data.status == 'read'
+                  || resource.data.favorite == true
+                  || bookId in get(/databases/$(database)/documents/users/$(uid)).data.get('topFavorites', [])));
+        allow create, update: if isOwner(uid)
+          && data().title is string && data().title.size() > 0
+          && data().title.size() <= 300
+          && data().status in ['want', 'reading', 'read']
+          && data().source in ['google', 'openlibrary', 'manual']
+          && data().authors is list && data().authors.size() <= 20
+          && data().favorite is bool
+          && data().currentPage is int && data().currentPage >= 0
+          && (data().rating == null
+              || (data().rating is number
+                  && data().rating >= 0.5 && data().rating <= 5))
+          && optInt('pageCount')
+          && optString('coverUrl', 2048)
+          && optString('isbn', 20)
+          && optTimestamp('startedAt') && optTimestamp('finishedAt')
+          && data().spine is map;
+        allow delete: if isOwner(uid);
+      }
+
+      // ---------- focus sessions (owner only) ----------
+      match /sessions/{sessionId} {
+        allow read, delete: if isOwner(uid);
+        allow create, update: if isOwner(uid)
+          && data().bookId is string
+          && data().minutes is int && data().minutes >= 0
+          && data().plantType in ['flower', 'bush', 'tree']
+          && data().plantStage is int
+          && data().plantStage >= 0 && data().plantStage <= 4;
+      }
+
+      // ---------- following (owner only) ----------
+      match /following/{otherUid} {
+        allow read, delete: if isOwner(uid);
+        allow create: if isOwner(uid) && isMember() && otherUid != uid;
+      }
     }
 
+    // ---------- usernames/{name} ----------
     match /usernames/{name} {
       // Anyone signed in may check whether a name is free.
       allow read: if signedIn();
       allow create: if isMember()
         && name.matches('^[a-z0-9_]{3,20}$')
-        && request.resource.data.uid == request.auth.uid
-        && request.resource.data.keys().hasOnly(['uid']);
+        && data().uid == request.auth.uid
+        && data().keys().hasOnly(['uid']);
       allow delete: if isOwner(resource.data.uid);
+    }
+
+    // ---------- activities (public feed) ----------
+    match /activities/{activityId} {
+      allow read: if isMember();
+      allow create: if isMember()
+        && data().actorUid == request.auth.uid
+        && data().type in ['started', 'finished', 'favorited', 'rated', 'session']
+        && data().bookTitle is string && data().bookTitle.size() <= 300
+        && data().actorName is string && data().actorName.size() <= 80
+        && data().createdAt == request.time;
+      allow update: if false;
+      allow delete: if isMember() && resource.data.actorUid == request.auth.uid;
     }
   }
 }

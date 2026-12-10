@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'app.dart';
+import 'core/data/data_providers.dart';
 import 'features/auth/auth_providers.dart';
 import 'features/auth/auth_repository.dart';
 import 'features/auth/user_profile_repository.dart';
@@ -18,13 +19,15 @@ Future<void> main() async {
 
   AuthRepository auth;
   UserProfileRepository profiles;
+  FirebaseFirestore? firestore;
   var demo = false;
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
     );
     auth = FirebaseAuthRepository(FirebaseAuth.instance);
-    profiles = FirestoreUserProfileRepository(FirebaseFirestore.instance);
+    firestore = FirebaseFirestore.instance;
+    profiles = FirestoreUserProfileRepository(firestore);
   } catch (e) {
     // No firebase_options.dart yet (see docs/DECISIONS.md): demo mode.
     debugPrint('Firebase not available, starting in demo mode: $e');
@@ -40,6 +43,7 @@ Future<void> main() async {
         authRepositoryProvider.overrideWithValue(auth),
         userProfileRepositoryProvider.overrideWithValue(profiles),
         demoModeProvider.overrideWithValue(demo),
+        if (firestore != null) firestoreProvider.overrideWithValue(firestore),
       ],
       child: const BookbloomApp(),
     ),

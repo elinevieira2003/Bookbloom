@@ -298,4 +298,8 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get retry => 'Try again';
+
+  @override
+  String get loadError =>
+      'We couldn\'t load this right now. Check your connection and try again.';
 }

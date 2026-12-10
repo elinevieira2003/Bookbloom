@@ -59,3 +59,38 @@ Small choices made where the spec was open. Newest last.
   Settings. The search also matches English names ("Portuguese").
 - **Log out**: guests get a confirmation (their data can't be recovered);
   members log out directly.
+
+## Phase 2 (data layer)
+
+- **Repositories talk to Firestore directly** (`BookRepository`,
+  `SessionRepository`, `ProfileRepository`, `FollowRepository`,
+  `ActivityRepository`), one-shot `.get()` reads only. Tests use
+  `fake_cloud_firestore`. There is no in-memory copy for demo mode: data
+  screens need the real Firebase project.
+- **Spines use a stable FNV-1a hash** of the lowercased title (`String.hashCode`
+  differs between platforms). The style is still stored with the book, so
+  changing the algorithm later never changes existing spines. `leaf_vine` is
+  stored with an underscore, as in the spec.
+- **Spine width**: 100 pages → 28 px, 800+ pages → 56 px, unknown → 36 px.
+- **Moving to Read** sets `currentPage` to the page count (100% progress).
+  Moving back to Reading clears `finishedAt` but keeps `startedAt`.
+- **Book search**: Google Books first; Open Library is used when Google fails
+  *or* finds nothing. Only when both fail does the UI show an error. ISBNs
+  (with or without dashes) are searched as `isbn:` on Google and `isbn=` on
+  Open Library. Subtitles are appended to the title ("Dune: Deluxe").
+- **"Find friends" search** uses a lowercase `searchName` field on
+  `users/{uid}` (prefix search) plus an exact `@username` lookup. Only people
+  with a username are listed.
+- **Per-book session history is sorted in the app**, so it needs no extra
+  Firestore index. Two composite indexes are needed and are in
+  `firestore.indexes.json`: feed (`actorUid` + `createdAt`) and recently read
+  (`status` + `finishedAt`).
+- **Feed**: following ids are split into chunks of 30 (`whereIn` limit), each
+  chunk returns its newest 50, then they're merged and cut to 50.
+- **Activities**: focus sessions under 5 minutes are not posted; activity
+  `createdAt` is a server timestamp (the rules check it).
+- **Books of other people** are readable only if read, favorite, or in their
+  top 4 (rules use a `get()` of the profile for the top 4).
+- **`DataFutureBuilder`** is the one FutureBuilder helper: the future is made
+  in `initState`, remade only when its refresh counter bumps or on Retry, and
+  old data stays on screen while a refresh loads.
