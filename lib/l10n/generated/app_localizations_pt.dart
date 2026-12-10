@@ -306,4 +306,253 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get loadError =>
       'Não conseguimos carregar isso agora. Verifique sua conexão e tente de novo.';
+
+  @override
+  String get shelfWant => 'Quero ler';
+
+  @override
+  String get shelfReading => 'Lendo';
+
+  @override
+  String get shelfRead => 'Lidos';
+
+  @override
+  String get unknownAuthor => 'Autor desconhecido';
+
+  @override
+  String spineSemantics(
+    String title,
+    String author,
+    String status,
+    int percent,
+  ) {
+    return '$title, de $author, $status, $percent%';
+  }
+
+  @override
+  String bookCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count livros',
+      one: '1 livro',
+      zero: 'Nenhum livro',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get seeAll => 'Ver todos';
+
+  @override
+  String get emptyReading =>
+      'Sua estante está vazia — adicione o livro que você está lendo agora.';
+
+  @override
+  String get emptyWant =>
+      'Nenhum livro guardado para depois. Adicione um que você adoraria ler.';
+
+  @override
+  String get emptyRead =>
+      'Os livros que você terminar vão descansar aqui. Você consegue!';
+
+  @override
+  String get emptyShelfGeneric => 'Esta estante está vazia por enquanto.';
+
+  @override
+  String get addBook => 'Adicionar livro';
+
+  @override
+  String get favorite => 'Adicionar aos favoritos';
+
+  @override
+  String get unfavorite => 'Remover dos favoritos';
+
+  @override
+  String get ratingLabel => 'Sua nota';
+
+  @override
+  String get notRated => 'Ainda sem nota';
+
+  @override
+  String ratingValue(String value) {
+    return '$value de 5 estrelas';
+  }
+
+  @override
+  String get searchHint => 'Título, autor ou ISBN';
+
+  @override
+  String get clearSearch => 'Limpar busca';
+
+  @override
+  String get searchLangPt => 'Português';
+
+  @override
+  String get searchLangEn => 'English';
+
+  @override
+  String get searchLangAll => 'Todos';
+
+  @override
+  String get addManually => 'Não encontrou? Adicione manualmente';
+
+  @override
+  String get searchIntro =>
+      'Digite um título, um autor ou um ISBN para encontrar seu livro.';
+
+  @override
+  String get searchError =>
+      'Não conseguimos buscar agora. Verifique sua conexão e tente de novo.';
+
+  @override
+  String searchNoResults(String query) {
+    return 'Nenhum livro encontrado para \"$query\".';
+  }
+
+  @override
+  String pagesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count páginas',
+      one: '1 página',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String addedToShelf(String title, String shelf) {
+    return '\"$title\" está na estante $shelf.';
+  }
+
+  @override
+  String get undo => 'Desfazer';
+
+  @override
+  String get saveError => 'Não conseguimos salvar. Tente de novo.';
+
+  @override
+  String get addToShelfTitle => 'Adicionar à estante';
+
+  @override
+  String get addOptional => 'Opcional: dê uma nota ou marque como favorito';
+
+  @override
+  String get addManuallyTitle => 'Adicionar livro manualmente';
+
+  @override
+  String get fieldTitle => 'Título';
+
+  @override
+  String get validationTitle => 'Digite o título.';
+
+  @override
+  String get fieldAuthorOptional => 'Autor (opcional)';
+
+  @override
+  String get fieldPagesOptional => 'Número de páginas (opcional)';
+
+  @override
+  String get next => 'Próximo';
+
+  @override
+  String get save => 'Salvar';
+
+  @override
+  String get bookDetailsTitle => 'Livro';
+
+  @override
+  String get bookNotFound =>
+      'Não encontramos este livro. Talvez ele tenha sido removido.';
+
+  @override
+  String get backToShelves => 'Voltar às estantes';
+
+  @override
+  String movedToShelf(String shelf) {
+    return 'Movido para $shelf.';
+  }
+
+  @override
+  String get removedFavorite => 'Removido dos favoritos.';
+
+  @override
+  String deletedBook(String title) {
+    return '\"$title\" foi removido.';
+  }
+
+  @override
+  String get shelfLabel => 'Estante';
+
+  @override
+  String get removeRating => 'Remover nota';
+
+  @override
+  String get deleteBook => 'Remover este livro';
+
+  @override
+  String get progressLabel => 'Progresso';
+
+  @override
+  String pageOnly(int page) {
+    return 'Página $page';
+  }
+
+  @override
+  String pageOf(int page, int total) {
+    return 'Página $page de $total';
+  }
+
+  @override
+  String get editPage => 'Editar';
+
+  @override
+  String get startFocus => 'Iniciar sessão de foco';
+
+  @override
+  String get sessionsTitle => 'Sessões de leitura';
+
+  @override
+  String get sessionsEmpty => 'Ainda não há sessões de foco para este livro.';
+
+  @override
+  String minutesCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count min',
+      one: '1 min',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String pagesReadCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count páginas lidas',
+      one: '1 página lida',
+      zero: 'nenhuma página',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get whichPage => 'Em que página você está?';
+
+  @override
+  String get pageNumber => 'Página';
+
+  @override
+  String get validationPage => 'Digite o número da página.';
+
+  @override
+  String validationPageMax(int max) {
+    return 'Este livro tem $max páginas.';
+  }
+
+  @override
+  String get helpAdding => 'Adicionar livros';
 }

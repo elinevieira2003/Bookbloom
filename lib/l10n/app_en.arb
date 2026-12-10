@@ -137,5 +137,173 @@
   "languageButtonTooltip": "Change language",
   "loadingLabel": "Loading…",
   "retry": "Try again",
-  "loadError": "We couldn't load this right now. Check your connection and try again."
+  "loadError": "We couldn't load this right now. Check your connection and try again.",
+  "shelfWant": "Want to read",
+  "shelfReading": "Reading",
+  "shelfRead": "Read",
+  "unknownAuthor": "Unknown author",
+  "spineSemantics": "{title} by {author}, {status}, {percent}%",
+  "@spineSemantics": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "author": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "bookCount": "{count, plural, =0{No books} =1{1 book} other{{count} books}}",
+  "@bookCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "seeAll": "See all",
+  "emptyReading": "Your shelf is empty — add the book you're reading now.",
+  "emptyWant": "No books saved for later yet. Add one you'd love to read.",
+  "emptyRead": "Books you finish will rest here. You've got this!",
+  "emptyShelfGeneric": "This shelf is empty for now.",
+  "addBook": "Add book",
+  "favorite": "Add to favorites",
+  "unfavorite": "Remove from favorites",
+  "ratingLabel": "Your rating",
+  "notRated": "Not rated yet",
+  "ratingValue": "{value} of 5 stars",
+  "@ratingValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "searchHint": "Title, author or ISBN",
+  "clearSearch": "Clear search",
+  "searchLangPt": "Português",
+  "searchLangEn": "English",
+  "searchLangAll": "All",
+  "addManually": "Can't find it? Add manually",
+  "searchIntro": "Type a title, an author or an ISBN to find your book.",
+  "searchError": "We couldn't search right now. Check your connection and try again.",
+  "searchNoResults": "No books found for \"{query}\".",
+  "@searchNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "pagesCount": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@pagesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "addedToShelf": "\"{title}\" is on your {shelf} shelf.",
+  "@addedToShelf": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "shelf": {
+        "type": "String"
+      }
+    }
+  },
+  "undo": "Undo",
+  "saveError": "We couldn't save that. Please try again.",
+  "addToShelfTitle": "Add to shelf",
+  "addOptional": "Optional: rate it or mark as favorite",
+  "addManuallyTitle": "Add a book manually",
+  "fieldTitle": "Title",
+  "validationTitle": "Please enter the title.",
+  "fieldAuthorOptional": "Author (optional)",
+  "fieldPagesOptional": "Number of pages (optional)",
+  "next": "Next",
+  "save": "Save",
+  "bookDetailsTitle": "Book",
+  "bookNotFound": "We couldn't find this book. It may have been removed.",
+  "backToShelves": "Back to my shelves",
+  "movedToShelf": "Moved to {shelf}.",
+  "@movedToShelf": {
+    "placeholders": {
+      "shelf": {
+        "type": "String"
+      }
+    }
+  },
+  "removedFavorite": "Removed from favorites.",
+  "deletedBook": "\"{title}\" was removed.",
+  "@deletedBook": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "shelfLabel": "Shelf",
+  "removeRating": "Remove rating",
+  "deleteBook": "Remove this book",
+  "progressLabel": "Progress",
+  "pageOnly": "Page {page}",
+  "@pageOnly": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      }
+    }
+  },
+  "pageOf": "Page {page} of {total}",
+  "@pageOf": {
+    "placeholders": {
+      "page": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "editPage": "Edit",
+  "startFocus": "Start focus session",
+  "sessionsTitle": "Reading sessions",
+  "sessionsEmpty": "No focus sessions for this book yet.",
+  "minutesCount": "{count, plural, =1{1 min} other{{count} min}}",
+  "@minutesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "pagesReadCount": "{count, plural, =0{no pages} =1{1 page read} other{{count} pages read}}",
+  "@pagesReadCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "whichPage": "Which page are you on?",
+  "pageNumber": "Page",
+  "validationPage": "Please enter a page number.",
+  "validationPageMax": "This book has {max} pages.",
+  "@validationPageMax": {
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "helpAdding": "Adding books"
 }

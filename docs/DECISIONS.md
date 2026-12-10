@@ -94,3 +94,27 @@ Small choices made where the spec was open. Newest last.
 - **`DataFutureBuilder`** is the one FutureBuilder helper: the future is made
   in `initState`, remade only when its refresh counter bumps or on Retry, and
   old data stays on screen while a refresh loads.
+
+## Phase 3 (shelves & books)
+
+- **Delete uses Undo, no confirmation dialog.** §8.3 mentions a
+  confirmation, but §10.4 says reversible actions (including deleting a book)
+  get Undo instead of "Are you sure?". Undo is simpler, so we went with it.
+  Moving a book and unfavoriting also show Undo.
+- **Search and Book details are full-screen pages** (`/search`,
+  `/book/:id`) with a back arrow; "See all" (`/shelves/<status>`) stays inside
+  the Shelves tab.
+- **Add sheet**: bottom sheet on phones, dialog on wider screens. Tapping a
+  star again clears the rating there. After adding, the app returns to the
+  shelves, the spine drops onto its plank and a snackbar offers Undo.
+- **Feed events** are posted by `BookActions` for real accounts only:
+  started / finished / favorited / rated (one event per change). A feed
+  failure never blocks the book change.
+- **Spines** draw the title in the theme's serif font and repaint once web
+  fonts finish loading. Width 28–56 px from page count; on phones a shelf
+  scrolls sideways, on tablets/desktop it wraps onto more planks.
+- **Details on desktop** use two columns (info left, sessions right).
+- **Screenshot demo**: `tool/screenshot_demo.dart` runs the app with fake
+  Firestore and sample books, only for screenshots. Build it with
+  `flutter build web --debug -t tool/screenshot_demo.dart`. It is not part
+  of the real app.

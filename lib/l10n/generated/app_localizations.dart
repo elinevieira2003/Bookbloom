@@ -634,6 +634,383 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'We couldn\'t load this right now. Check your connection and try again.'**
   String get loadError;
+
+  /// No description provided for @shelfWant.
+  ///
+  /// In en, this message translates to:
+  /// **'Want to read'**
+  String get shelfWant;
+
+  /// No description provided for @shelfReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading'**
+  String get shelfReading;
+
+  /// No description provided for @shelfRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get shelfRead;
+
+  /// No description provided for @unknownAuthor.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown author'**
+  String get unknownAuthor;
+
+  /// No description provided for @spineSemantics.
+  ///
+  /// In en, this message translates to:
+  /// **'{title} by {author}, {status}, {percent}%'**
+  String spineSemantics(
+    String title,
+    String author,
+    String status,
+    int percent,
+  );
+
+  /// No description provided for @bookCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{No books} =1{1 book} other{{count} books}}'**
+  String bookCount(int count);
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @emptyReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shelf is empty — add the book you\'re reading now.'**
+  String get emptyReading;
+
+  /// No description provided for @emptyWant.
+  ///
+  /// In en, this message translates to:
+  /// **'No books saved for later yet. Add one you\'d love to read.'**
+  String get emptyWant;
+
+  /// No description provided for @emptyRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Books you finish will rest here. You\'ve got this!'**
+  String get emptyRead;
+
+  /// No description provided for @emptyShelfGeneric.
+  ///
+  /// In en, this message translates to:
+  /// **'This shelf is empty for now.'**
+  String get emptyShelfGeneric;
+
+  /// No description provided for @addBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Add book'**
+  String get addBook;
+
+  /// No description provided for @favorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favorites'**
+  String get favorite;
+
+  /// No description provided for @unfavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get unfavorite;
+
+  /// No description provided for @ratingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rating'**
+  String get ratingLabel;
+
+  /// No description provided for @notRated.
+  ///
+  /// In en, this message translates to:
+  /// **'Not rated yet'**
+  String get notRated;
+
+  /// No description provided for @ratingValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} of 5 stars'**
+  String ratingValue(String value);
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Title, author or ISBN'**
+  String get searchHint;
+
+  /// No description provided for @clearSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear search'**
+  String get clearSearch;
+
+  /// No description provided for @searchLangPt.
+  ///
+  /// In en, this message translates to:
+  /// **'Português'**
+  String get searchLangPt;
+
+  /// No description provided for @searchLangEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get searchLangEn;
+
+  /// No description provided for @searchLangAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get searchLangAll;
+
+  /// No description provided for @addManually.
+  ///
+  /// In en, this message translates to:
+  /// **'Can\'t find it? Add manually'**
+  String get addManually;
+
+  /// No description provided for @searchIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a title, an author or an ISBN to find your book.'**
+  String get searchIntro;
+
+  /// No description provided for @searchError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t search right now. Check your connection and try again.'**
+  String get searchError;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No books found for \"{query}\".'**
+  String searchNoResults(String query);
+
+  /// No description provided for @pagesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
+  String pagesCount(int count);
+
+  /// No description provided for @addedToShelf.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" is on your {shelf} shelf.'**
+  String addedToShelf(String title, String shelf);
+
+  /// No description provided for @undo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get undo;
+
+  /// No description provided for @saveError.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t save that. Please try again.'**
+  String get saveError;
+
+  /// No description provided for @addToShelfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to shelf'**
+  String get addToShelfTitle;
+
+  /// No description provided for @addOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional: rate it or mark as favorite'**
+  String get addOptional;
+
+  /// No description provided for @addManuallyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a book manually'**
+  String get addManuallyTitle;
+
+  /// No description provided for @fieldTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Title'**
+  String get fieldTitle;
+
+  /// No description provided for @validationTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter the title.'**
+  String get validationTitle;
+
+  /// No description provided for @fieldAuthorOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Author (optional)'**
+  String get fieldAuthorOptional;
+
+  /// No description provided for @fieldPagesOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of pages (optional)'**
+  String get fieldPagesOptional;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @bookDetailsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Book'**
+  String get bookDetailsTitle;
+
+  /// No description provided for @bookNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find this book. It may have been removed.'**
+  String get bookNotFound;
+
+  /// No description provided for @backToShelves.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to my shelves'**
+  String get backToShelves;
+
+  /// No description provided for @movedToShelf.
+  ///
+  /// In en, this message translates to:
+  /// **'Moved to {shelf}.'**
+  String movedToShelf(String shelf);
+
+  /// No description provided for @removedFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Removed from favorites.'**
+  String get removedFavorite;
+
+  /// No description provided for @deletedBook.
+  ///
+  /// In en, this message translates to:
+  /// **'\"{title}\" was removed.'**
+  String deletedBook(String title);
+
+  /// No description provided for @shelfLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Shelf'**
+  String get shelfLabel;
+
+  /// No description provided for @removeRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove rating'**
+  String get removeRating;
+
+  /// No description provided for @deleteBook.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove this book'**
+  String get deleteBook;
+
+  /// No description provided for @progressLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress'**
+  String get progressLabel;
+
+  /// No description provided for @pageOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String pageOnly(int page);
+
+  /// No description provided for @pageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page} of {total}'**
+  String pageOf(int page, int total);
+
+  /// No description provided for @editPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get editPage;
+
+  /// No description provided for @startFocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Start focus session'**
+  String get startFocus;
+
+  /// No description provided for @sessionsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading sessions'**
+  String get sessionsTitle;
+
+  /// No description provided for @sessionsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No focus sessions for this book yet.'**
+  String get sessionsEmpty;
+
+  /// No description provided for @minutesCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 min} other{{count} min}}'**
+  String minutesCount(int count);
+
+  /// No description provided for @pagesReadCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{no pages} =1{1 page read} other{{count} pages read}}'**
+  String pagesReadCount(int count);
+
+  /// No description provided for @whichPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Which page are you on?'**
+  String get whichPage;
+
+  /// No description provided for @pageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get pageNumber;
+
+  /// No description provided for @validationPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter a page number.'**
+  String get validationPage;
+
+  /// No description provided for @validationPageMax.
+  ///
+  /// In en, this message translates to:
+  /// **'This book has {max} pages.'**
+  String validationPageMax(int max);
+
+  /// No description provided for @helpAdding.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding books'**
+  String get helpAdding;
 }
 
 class _AppLocalizationsDelegate

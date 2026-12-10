@@ -1,22 +1,58 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/data/data_providers.dart';
 import '../../core/widgets/app_scaffold.dart';
+import '../../core/widgets/data_future_builder.dart';
+import '../../core/widgets/state_views.dart';
 import '../../l10n/generated/app_localizations.dart';
+import '../books/book.dart';
+import 'shelf_widget.dart';
 
-/// Placeholder (Phase 0). Built for real in a later phase.
-class ShelvesScreen extends StatelessWidget {
+/// Home: three shelves, Reading first (most used), then Want to read and
+/// Read (spec §8.2). Firestore data shown with FutureBuilder (spec §7.4).
+class ShelvesScreen extends ConsumerWidget {
   const ShelvesScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    void addBook() => context.push('/search');
+
     return AppScaffold(
       title: l10n.navShelves,
       helpSection: 'shelves',
-      body: PlaceholderBody(
-        icon: Icons.shelves,
-        title: l10n.comingSoonTitle,
-        message: l10n.shelvesPlaceholder,
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: addBook,
+        icon: const Icon(Icons.add_rounded),
+        label: Text(l10n.addBook),
+      ),
+      body: DataFutureBuilder<List<Book>>(
+        load: () => ref.read(bookRepositoryProvider).listBooks(),
+        refresh: booksRefreshProvider,
+        loading: (_) =>
+            const SingleChildScrollView(child: LoadingSkeleton(shelves: 3)),
+        builder: (context, books) {
+          List<Book> on(BookStatus s) =>
+              books.where((b) => b.status == s).toList();
+          return ListView(
+            padding: const EdgeInsets.only(bottom: 96),
+            children: [
+              for (final status in const [
+                BookStatus.reading,
+                BookStatus.want,
+                BookStatus.read,
+              ])
+                ShelfWidget(
+                  key: ValueKey(status),
+                  status: status,
+                  books: on(status),
+                  onAddBook: addBook,
+                ),
+            ],
+          );
+        },
       ),
     );
   }

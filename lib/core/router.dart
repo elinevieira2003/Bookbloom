@@ -7,6 +7,10 @@ import '../features/auth/auth_providers.dart';
 import '../features/auth/login_screen.dart';
 import '../features/auth/splash_screen.dart';
 import '../features/auth/username_screen.dart';
+import '../features/books/book.dart';
+import '../features/books/book_details_screen.dart';
+import '../features/books/search_screen.dart';
+import '../features/shelves/shelf_list_screen.dart';
 
 import '../features/focus/focus_screen.dart';
 import '../features/friends/friends_screen.dart';
@@ -78,6 +82,12 @@ final routerProvider = Provider<GoRouter>((ref) {
         ),
       ),
       GoRoute(path: '/welcome', builder: (_, _) => const UsernameScreen()),
+      GoRoute(path: '/search', builder: (_, _) => const SearchScreen()),
+      GoRoute(
+        path: '/book/:id',
+        builder: (_, state) =>
+            BookDetailsScreen(bookId: state.pathParameters['id']!),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => AppShell(navigationShell: shell),
         branches: [
@@ -86,6 +96,17 @@ final routerProvider = Provider<GoRouter>((ref) {
               GoRoute(
                 path: '/shelves',
                 builder: (_, _) => const ShelvesScreen(),
+                routes: [
+                  GoRoute(
+                    path: ':status',
+                    builder: (_, state) => ShelfListScreen(
+                      status: BookStatus.values.firstWhere(
+                        (s) => s.name == state.pathParameters['status'],
+                        orElse: () => BookStatus.reading,
+                      ),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),

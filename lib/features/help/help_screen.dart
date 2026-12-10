@@ -19,6 +19,7 @@ class HelpScreen extends StatelessWidget {
       'profile' => l10n.navProfile,
       'settings' => l10n.navSettings,
       'account' => l10n.accountTooltip,
+      'adding' => l10n.helpAdding,
       _ => null,
     };
     return Scaffold(
