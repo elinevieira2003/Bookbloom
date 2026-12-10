@@ -123,3 +123,7 @@ Small choices made where the spec was open. Newest last.
 
 - The key is restricted in Google Cloud to the Books API and to `http://localhost:5000/*` and the GitHub Pages site. Google doesn't accept a wildcard port, so local runs use `--web-port 5000` (README and `.vscode/launch.json`).
 - The team chose to keep the key in the code (`book_search_api.dart`), so nobody needs extra flags. This differs from CLAUDE.md §7.1. It is a browser key that ships in the web app anyway, and the restrictions above protect it. `--dart-define=BOOKS_API_KEY=...` still overrides it.
+
+## Settings follow the account
+
+- Theme mode, color, font and language are saved on the device and in `users/{uid}.settings` (with `changedAt`). When someone signs in, the newest copy wins. This matters because `flutter run -d chrome` opens a fresh browser profile every time, so device storage starts empty.

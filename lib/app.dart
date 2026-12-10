@@ -6,6 +6,7 @@ import 'core/router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/messenger.dart';
 import 'features/settings/settings_notifier.dart';
+import 'features/settings/settings_sync.dart';
 import 'l10n/generated/app_localizations.dart';
 
 class BookbloomApp extends ConsumerWidget {
@@ -14,6 +15,7 @@ class BookbloomApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final settings = ref.watch(settingsProvider);
+    ref.watch(settingsSyncProvider);
     final router = ref.watch(routerProvider);
 
     return MaterialApp.router(

@@ -39,59 +39,80 @@ class AppSettings {
   );
 }
 
-/// App settings, applied immediately and saved on the device.
+/// App settings, applied immediately and saved on the device. They also
+/// follow the account: see `settings_sync.dart` (the newest copy wins).
 class SettingsNotifier extends Notifier<AppSettings> {
   static const _kTheme = 'settings.themeMode';
   static const _kLocale = 'settings.locale';
   static const _kSeed = 'settings.seed';
   static const _kFont = 'settings.font';
+  static const _kChangedAt = 'settings.changedAt';
 
   SharedPreferences get _prefs => ref.read(sharedPreferencesProvider);
 
+  /// Called after every change the person makes (set by the sync).
+  void Function(AppSettings settings, DateTime changedAt)? onChanged;
+
+  /// When the person last changed a setting on this device (null = never).
+  DateTime? get changedAt {
+    final ms = _prefs.getInt(_kChangedAt);
+    return ms == null ? null : DateTime.fromMillisecondsSinceEpoch(ms);
+  }
+
   @override
-  AppSettings build() {
-    T byName<T extends Enum>(List<T> values, String? name, T fallback) =>
+  AppSettings build() => fromMap({
+    'themeMode': _prefs.getString(_kTheme),
+    'locale': _prefs.getString(_kLocale),
+    'seed': _prefs.getString(_kSeed),
+    'font': _prefs.getString(_kFont),
+  });
+
+  static AppSettings fromMap(Map<String, Object?> map) {
+    T byName<T extends Enum>(List<T> values, Object? name, T fallback) =>
         values.where((v) => v.name == name).firstOrNull ?? fallback;
-    final localeTag = _prefs.getString(_kLocale);
+    final localeTag = map['locale'];
     return AppSettings(
-      themeMode: byName(
-        ThemeMode.values,
-        _prefs.getString(_kTheme),
-        ThemeMode.system,
-      ),
-      locale: localeTag == null ? null : Locale(localeTag),
-      seed: byName(
-        SeedPreset.values,
-        _prefs.getString(_kSeed),
-        SeedPreset.brown,
-      ),
-      font: byName(AppFont.values, _prefs.getString(_kFont), AppFont.lora),
+      themeMode: byName(ThemeMode.values, map['themeMode'], ThemeMode.system),
+      locale: localeTag is String && localeTag.isNotEmpty
+          ? Locale(localeTag)
+          : null,
+      seed: byName(SeedPreset.values, map['seed'], SeedPreset.brown),
+      font: byName(AppFont.values, map['font'], AppFont.lora),
     );
   }
 
-  void setThemeMode(ThemeMode mode) {
-    state = state.copyWith(themeMode: mode);
-    _prefs.setString(_kTheme, mode.name);
+  static Map<String, Object?> toMap(AppSettings s) => {
+    'themeMode': s.themeMode.name,
+    'locale': s.locale?.languageCode,
+    'seed': s.seed.name,
+    'font': s.font.name,
+  };
+
+  void _save(AppSettings next, {DateTime? changedAt, bool notify = true}) {
+    state = next;
+    void put(String key, String? value) =>
+        value == null ? _prefs.remove(key) : _prefs.setString(key, value);
+    final map = toMap(next);
+    put(_kTheme, map['themeMode'] as String?);
+    put(_kLocale, map['locale'] as String?);
+    put(_kSeed, map['seed'] as String?);
+    put(_kFont, map['font'] as String?);
+    final at = changedAt ?? DateTime.now();
+    _prefs.setInt(_kChangedAt, at.millisecondsSinceEpoch);
+    if (notify) onChanged?.call(next, at);
   }
 
-  void setLocale(Locale? locale) {
-    state = state.copyWith(locale: () => locale);
-    if (locale == null) {
-      _prefs.remove(_kLocale);
-    } else {
-      _prefs.setString(_kLocale, locale.languageCode);
-    }
-  }
+  /// Settings saved on the account, newer than this device's.
+  void applyFromAccount(AppSettings settings, DateTime changedAt) =>
+      _save(settings, changedAt: changedAt, notify: false);
 
-  void setSeed(SeedPreset seed) {
-    state = state.copyWith(seed: seed);
-    _prefs.setString(_kSeed, seed.name);
-  }
+  void setThemeMode(ThemeMode mode) => _save(state.copyWith(themeMode: mode));
 
-  void setFont(AppFont font) {
-    state = state.copyWith(font: font);
-    _prefs.setString(_kFont, font.name);
-  }
+  void setLocale(Locale? locale) => _save(state.copyWith(locale: () => locale));
+
+  void setSeed(SeedPreset seed) => _save(state.copyWith(seed: seed));
+
+  void setFont(AppFont font) => _save(state.copyWith(font: font));
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(

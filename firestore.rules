@@ -37,7 +37,8 @@ service cloud.firestore {
         && optString('searchName', 80)
         && optString('photoUrl', 2048)
         && (!('topFavorites' in data())
-            || (data().topFavorites is list && data().topFavorites.size() <= 4));
+            || (data().topFavorites is list && data().topFavorites.size() <= 4))
+        && (!('settings' in data()) || data().settings is map);
       allow delete: if isOwner(uid);
 
       // ---------- books ----------
