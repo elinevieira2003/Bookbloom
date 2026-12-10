@@ -12,6 +12,10 @@ University project for Mobile Development. Full spec: [CLAUDE.md](CLAUDE.md).
 - [x] Phase 1 to 3: sign-in, data layer, shelves and books
 - [ ] Phase 4 to 8: see `CLAUDE.md` §15
 
+## Live app
+
+https://elinevieira2003.github.io/Bookbloom/ (published automatically by GitHub Actions on every push to `main`).
+
 ## Run it
 
 ```sh
