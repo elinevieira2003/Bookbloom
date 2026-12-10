@@ -54,6 +54,10 @@ class UserProfile {
   /// "@ana", or null without a username.
   String? get handle => username == null ? null : '@$username';
 
+  /// What other people see: only the @username (never a name taken from
+  /// the email). Falls back to the stored name for older profiles.
+  String get publicName => handle ?? displayName;
+
   factory UserProfile.fromDoc(DocumentSnapshot<Map<String, dynamic>> doc) =>
       UserProfile.fromMap(doc.id, doc.data() ?? const {});
 }

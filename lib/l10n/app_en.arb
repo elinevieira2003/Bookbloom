@@ -582,5 +582,25 @@
   "moveLeft": "Move left",
   "moveRight": "Move right",
   "reorderHint": "Long-press a book and drag it to change its place, or use the arrows.",
-  "addConfirm": "Add"
+  "addConfirm": "Add",
+  "friendsFollowersCount": "Followers ({count})",
+  "@friendsFollowersCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "friendsFollowersEmpty": "No one follows you yet. Share your @username with your friends!",
+  "newFollowersTitle": "New followers",
+  "followBack": "Follow back",
+  "newFollowersSeen": "Got it",
+  "followedYouWhen": "Started following you · {when}",
+  "@followedYouWhen": {
+    "placeholders": {
+      "when": {
+        "type": "String"
+      }
+    }
+  }
 }

@@ -1569,6 +1569,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Add'**
   String get addConfirm;
+
+  /// No description provided for @friendsFollowersCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Followers ({count})'**
+  String friendsFollowersCount(int count);
+
+  /// No description provided for @friendsFollowersEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'No one follows you yet. Share your @username with your friends!'**
+  String get friendsFollowersEmpty;
+
+  /// No description provided for @newFollowersTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New followers'**
+  String get newFollowersTitle;
+
+  /// No description provided for @followBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow back'**
+  String get followBack;
+
+  /// No description provided for @newFollowersSeen.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get newFollowersSeen;
+
+  /// No description provided for @followedYouWhen.
+  ///
+  /// In en, this message translates to:
+  /// **'Started following you · {when}'**
+  String followedYouWhen(String when);
 }
 
 class _AppLocalizationsDelegate

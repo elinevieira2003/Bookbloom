@@ -16,12 +16,16 @@ class FollowButton extends ConsumerStatefulWidget {
     required this.name,
     required this.initiallyFollowing,
     this.compact = false,
+    this.followLabel,
   });
 
   final String uid;
   final String name;
   final bool initiallyFollowing;
   final bool compact;
+
+  /// Text of the button when not following yet (default "Follow").
+  final String? followLabel;
 
   @override
   ConsumerState<FollowButton> createState() => _FollowButtonState();
@@ -94,7 +98,7 @@ class _FollowButtonState extends ConsumerState<FollowButton> {
             style: FilledButton.styleFrom(minimumSize: size),
             onPressed: _busy ? null : () => _set(true),
             icon: const Icon(Icons.person_add_alt_1_rounded),
-            label: Text(l10n.follow),
+            label: Text(widget.followLabel ?? l10n.follow),
           );
     return AnimatedSwitcher(
       duration: motion(context, kShort),
