@@ -22,8 +22,16 @@ class FollowRepository {
   Future<bool> isFollowing(String otherUid) async =>
       (await _following.doc(otherUid).get()).exists;
 
+  /// Newest follows first.
   Future<List<String>> followingIds() async {
     final snap = await _following.get();
-    return snap.docs.map((d) => d.id).toList();
+    final docs = snap.docs.toList()
+      ..sort((a, b) {
+        final x = a.data()['followedAt'];
+        final y = b.data()['followedAt'];
+        if (x is Timestamp && y is Timestamp) return y.compareTo(x);
+        return 0;
+      });
+    return docs.map((d) => d.id).toList();
   }
 }

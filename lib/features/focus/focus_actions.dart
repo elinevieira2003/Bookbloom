@@ -39,6 +39,17 @@ class FocusActions {
     _ref.read(focusSessionProvider.notifier).clear();
     _ref.read(sessionsRefreshProvider.notifier).bump();
 
+    if (session.minutes > 0) {
+      try {
+        await _ref
+            .read(profileRepositoryProvider)
+            .addFocusMinutes(_ref.read(currentUidProvider), session.minutes);
+        _ref.read(profileRefreshProvider.notifier).bump();
+      } catch (_) {
+        // Only the public total; the session itself is saved.
+      }
+    }
+
     final actions = _ref.read(bookActionsProvider);
     var book = await _ref.read(bookRepositoryProvider).getBook(run.bookId);
     if (book != null && book.currentPage != endPage) {

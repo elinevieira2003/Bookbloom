@@ -407,5 +407,175 @@
         "type": "int"
       }
     }
+  },
+  "profileReadThisYear": "Read this year",
+  "profileTotalRead": "Books read",
+  "profileHoursFocused": "Hours focused",
+  "profileFavorites": "Favorite books",
+  "profileEdit": "Edit",
+  "profileAddFavorite": "Add a favorite book",
+  "profileEmptySlot": "Empty spot",
+  "profileRecentlyRead": "Recently read",
+  "profileNoRecent": "No finished books yet.",
+  "profileNoFavoritesOther": "No favorites picked yet.",
+  "profileGuestCard": "Create an account to get a public profile, follow friends and show off your favorite books. Your books come with you.",
+  "createAccountButton": "Create account",
+  "favoritesEditorTitle": "Your 4 favorite books",
+  "favoritesEditorHint": "Drag or use the arrows to change the order.",
+  "favoritesPickTitle": "Pick a favorite",
+  "favoritesSearchHint": "Search your books",
+  "favoritesNoBooks": "Add books to your shelves first, then pick your favorites here.",
+  "favoritesNoMatch": "No book matches that.",
+  "favoritesAdd": "Add a book",
+  "favoritesSaved": "Favorites saved",
+  "moveUp": "Move up",
+  "moveDown": "Move down",
+  "removeFavorite": "Remove from favorites",
+  "follow": "Follow",
+  "followingButton": "Following",
+  "friendsSearchHint": "Find friends by @username or name",
+  "friendsNoResults": "No one found. Check the @username and try again.",
+  "friendsFollowingEmpty": "You don't follow anyone yet.",
+  "friendsFeedTitle": "What your friends are reading",
+  "friendsFeedEmpty": "Follow friends to see what they're reading.",
+  "friendsFeedQuiet": "Your friends haven't shared anything yet. Come back soon!",
+  "friendsFind": "Find friends",
+  "friendsGuestTitle": "Friends need an account",
+  "friendsGuestBody": "To follow friends and share what you read, you need a public profile. Create an account and your guest books come with you.",
+  "friendsYou": "You",
+  "timeJustNow": "just now",
+  "timeYesterday": "yesterday",
+  "profileNotFound": "We couldn't find @{username}.",
+  "@profileNotFound": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      }
+    }
+  },
+  "followedMessage": "You're following {name}.",
+  "@followedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "unfollowedMessage": "You unfollowed {name}.",
+  "@unfollowedMessage": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "friendsFollowingCount": "Following ({count})",
+  "@friendsFollowingCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "activityStarted": "{name} started reading {title}",
+  "@activityStarted": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "activityFinished": "{name} finished {title}",
+  "@activityFinished": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "activityFavorited": "{name} favorited {title}",
+  "@activityFavorited": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "activityRated": "{name} rated {title}",
+  "@activityRated": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "activitySession": "{name} read {title} for {minutes} min",
+  "@activitySession": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "timeMinutesAgo": "{count} min ago",
+  "@timeMinutesAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeHoursAgo": "{count} h ago",
+  "@timeHoursAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "timeDaysAgo": "{count, plural, =1{1 day ago} other{{count} days ago}}",
+  "@timeDaysAgo": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "favoriteSlotLabel": "Favorite {position}: {title}",
+  "@favoriteSlotLabel": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "hoursValue": "{hours} h",
+  "@hoursValue": {
+    "placeholders": {
+      "hours": {
+        "type": "String"
+      }
+    }
   }
 }

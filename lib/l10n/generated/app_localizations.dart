@@ -1233,6 +1233,312 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count, plural, =0{No plants yet} =1{1 plant} other{{count} plants}}'**
   String gardenPlantsCount(int count);
+
+  /// No description provided for @profileReadThisYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Read this year'**
+  String get profileReadThisYear;
+
+  /// No description provided for @profileTotalRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Books read'**
+  String get profileTotalRead;
+
+  /// No description provided for @profileHoursFocused.
+  ///
+  /// In en, this message translates to:
+  /// **'Hours focused'**
+  String get profileHoursFocused;
+
+  /// No description provided for @profileFavorites.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite books'**
+  String get profileFavorites;
+
+  /// No description provided for @profileEdit.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit'**
+  String get profileEdit;
+
+  /// No description provided for @profileAddFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a favorite book'**
+  String get profileAddFavorite;
+
+  /// No description provided for @profileEmptySlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Empty spot'**
+  String get profileEmptySlot;
+
+  /// No description provided for @profileRecentlyRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Recently read'**
+  String get profileRecentlyRead;
+
+  /// No description provided for @profileNoRecent.
+  ///
+  /// In en, this message translates to:
+  /// **'No finished books yet.'**
+  String get profileNoRecent;
+
+  /// No description provided for @profileNoFavoritesOther.
+  ///
+  /// In en, this message translates to:
+  /// **'No favorites picked yet.'**
+  String get profileNoFavoritesOther;
+
+  /// No description provided for @profileGuestCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to get a public profile, follow friends and show off your favorite books. Your books come with you.'**
+  String get profileGuestCard;
+
+  /// No description provided for @createAccountButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get createAccountButton;
+
+  /// No description provided for @favoritesEditorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your 4 favorite books'**
+  String get favoritesEditorTitle;
+
+  /// No description provided for @favoritesEditorHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag or use the arrows to change the order.'**
+  String get favoritesEditorHint;
+
+  /// No description provided for @favoritesPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a favorite'**
+  String get favoritesPickTitle;
+
+  /// No description provided for @favoritesSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your books'**
+  String get favoritesSearchHint;
+
+  /// No description provided for @favoritesNoBooks.
+  ///
+  /// In en, this message translates to:
+  /// **'Add books to your shelves first, then pick your favorites here.'**
+  String get favoritesNoBooks;
+
+  /// No description provided for @favoritesNoMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'No book matches that.'**
+  String get favoritesNoMatch;
+
+  /// No description provided for @favoritesAdd.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a book'**
+  String get favoritesAdd;
+
+  /// No description provided for @favoritesSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorites saved'**
+  String get favoritesSaved;
+
+  /// No description provided for @moveUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Move up'**
+  String get moveUp;
+
+  /// No description provided for @moveDown.
+  ///
+  /// In en, this message translates to:
+  /// **'Move down'**
+  String get moveDown;
+
+  /// No description provided for @removeFavorite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favorites'**
+  String get removeFavorite;
+
+  /// No description provided for @follow.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow'**
+  String get follow;
+
+  /// No description provided for @followingButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Following'**
+  String get followingButton;
+
+  /// No description provided for @friendsSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find friends by @username or name'**
+  String get friendsSearchHint;
+
+  /// No description provided for @friendsNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No one found. Check the @username and try again.'**
+  String get friendsNoResults;
+
+  /// No description provided for @friendsFollowingEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'You don\'t follow anyone yet.'**
+  String get friendsFollowingEmpty;
+
+  /// No description provided for @friendsFeedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What your friends are reading'**
+  String get friendsFeedTitle;
+
+  /// No description provided for @friendsFeedEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow friends to see what they\'re reading.'**
+  String get friendsFeedEmpty;
+
+  /// No description provided for @friendsFeedQuiet.
+  ///
+  /// In en, this message translates to:
+  /// **'Your friends haven\'t shared anything yet. Come back soon!'**
+  String get friendsFeedQuiet;
+
+  /// No description provided for @friendsFind.
+  ///
+  /// In en, this message translates to:
+  /// **'Find friends'**
+  String get friendsFind;
+
+  /// No description provided for @friendsGuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends need an account'**
+  String get friendsGuestTitle;
+
+  /// No description provided for @friendsGuestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'To follow friends and share what you read, you need a public profile. Create an account and your guest books come with you.'**
+  String get friendsGuestBody;
+
+  /// No description provided for @friendsYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get friendsYou;
+
+  /// No description provided for @timeJustNow.
+  ///
+  /// In en, this message translates to:
+  /// **'just now'**
+  String get timeJustNow;
+
+  /// No description provided for @timeYesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'yesterday'**
+  String get timeYesterday;
+
+  /// No description provided for @profileNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t find @{username}.'**
+  String profileNotFound(String username);
+
+  /// No description provided for @followedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re following {name}.'**
+  String followedMessage(String name);
+
+  /// No description provided for @unfollowedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You unfollowed {name}.'**
+  String unfollowedMessage(String name);
+
+  /// No description provided for @friendsFollowingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Following ({count})'**
+  String friendsFollowingCount(int count);
+
+  /// No description provided for @activityStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} started reading {title}'**
+  String activityStarted(String name, String title);
+
+  /// No description provided for @activityFinished.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} finished {title}'**
+  String activityFinished(String name, String title);
+
+  /// No description provided for @activityFavorited.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} favorited {title}'**
+  String activityFavorited(String name, String title);
+
+  /// No description provided for @activityRated.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} rated {title}'**
+  String activityRated(String name, String title);
+
+  /// No description provided for @activitySession.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} read {title} for {minutes} min'**
+  String activitySession(String name, String title, int minutes);
+
+  /// No description provided for @timeMinutesAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} min ago'**
+  String timeMinutesAgo(int count);
+
+  /// No description provided for @timeHoursAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} h ago'**
+  String timeHoursAgo(int count);
+
+  /// No description provided for @timeDaysAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 day ago} other{{count} days ago}}'**
+  String timeDaysAgo(int count);
+
+  /// No description provided for @favoriteSlotLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite {position}: {title}'**
+  String favoriteSlotLabel(int position, String title);
+
+  /// No description provided for @hoursValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{hours} h'**
+  String hoursValue(String hours);
 }
 
 class _AppLocalizationsDelegate

@@ -139,3 +139,16 @@ Small choices made where the spec was open. Newest last.
 - "This week" in the garden starts on Monday.
 - On phones the "Focus running" pill is an icon button (with tooltip) to keep the app bar from overflowing at 320 px; wider screens show icon + text.
 - Debug builds show the Firebase start-up error under the demo-mode notice, so the team can see why Firebase didn't connect.
+
+## Phase 5: Profile and friends
+
+- **Hours focused on someone else's profile**: sessions are private (rules), so each profile keeps a public total `focusMinutes` on `users/{uid}`. It goes up with `FieldValue.increment` when a session finishes. Your own profile recalculates the exact total from your sessions and corrects the public copy, so sessions from before Phase 5 count too.
+- **Read counts** ("read this year", "total read") come from the person's Read shelf, which friends may read under the rules. They are counted on the device, so no new Firestore index is needed.
+- Public profiles live at `/u/:username` inside the Friends tab, so the navigation bar stays and Back returns to the feed. Your own @username opens your own profile.
+- Favorites: an empty slot opens the picker directly, and "Edit" opens an editor where you drag **or** use ↑/↓ buttons (keyboard and screen readers), remove books, then Save. Tapping your own favorite or recent book opens it. Other people's books open nothing, because their book pages are private.
+- Unfollow shows Undo instead of "Are you sure?" (§10.4). Following someone shows a short confirmation.
+- Friend search: an exact `@username` match through `usernames/`, plus a name-prefix search on `searchName`. People without a username (guests) never appear. Search waits 500 ms after typing stops.
+- The feed is one `DataFutureBuilder`. Pull-to-refresh bumps `friendsRefreshProvider`, and so do follow and unfollow. With no follows it says "Follow friends…" and focuses the search field. If you follow people but they haven't posted yet, it says so.
+- Relative times are "just now", "5 min ago", "3 h ago", "yesterday", "4 days ago", then a date.
+- Guests keep their own profile (stats and favorites) with a card that explains how to get a public profile. Friends shows only the explanation card with "Create account".
+- Rules: `focusMinutes` must be an int ≥ 0. No new index is needed (the feed and recently-read indexes already exist).

@@ -182,6 +182,9 @@ void main() {
       expect(s['startPage'], 40);
       expect(s['endPage'], 75);
       expect((await books.listBooks()).single.currentPage, 75);
+      // Public total for "hours focused" on the profile.
+      final me = await db.doc('users/${auth.currentUser!.uid}').get();
+      expect(me.data()?['focusMinutes'], 31);
 
       // The garden opens with the new plant; the timer is gone.
       expect(find.text('Planted in your garden!'), findsOneWidget);

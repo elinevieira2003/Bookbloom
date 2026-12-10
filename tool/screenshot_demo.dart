@@ -108,6 +108,7 @@ Future<void> main() async {
   await profiles.claimUsername(user, 'ana_souza');
 
   await prefs.remove('focus.running');
+  final favoriteIds = <String>[];
   if (!empty) {
     Book? firstReading;
     final repo = BookRepository(db, user.uid);
@@ -124,6 +125,7 @@ Future<void> main() async {
         rating: rating,
         favorite: fav,
       );
+      if (status == BookStatus.read && b.favorite) favoriteIds.add(b.id);
       if (page > 0 && status == BookStatus.reading) {
         b = await repo.setCurrentPage(b, page);
         firstReading ??= b;
@@ -190,6 +192,106 @@ Future<void> main() async {
           ),
         );
       }
+    }
+  }
+
+  // Profiles and friends (Phase 5).
+  await db.doc('users/${user.uid}').set({
+    'displayName': 'Ana Souza',
+    'searchName': 'ana souza',
+    'username': 'ana_souza',
+    'topFavorites': favoriteIds,
+  });
+  await db.doc('usernames/ana_souza').set({'uid': user.uid});
+  final now = DateTime.now();
+  for (final (uid, name, handle, minutes) in const [
+    ('leo', 'Leo Lima', 'leo_reads', 340),
+    ('mia', 'Mia Tanaka', 'mia.t', 75),
+    ('rui', 'Rui Costa', 'ruicosta', 20),
+  ]) {
+    await db.doc('users/$uid').set({
+      'displayName': name,
+      'searchName': name.toLowerCase(),
+      'username': handle.replaceAll('.', '_'),
+      'focusMinutes': minutes,
+      'topFavorites': <String>[],
+    });
+    await db.doc('usernames/${handle.replaceAll('.', '_')}').set({'uid': uid});
+    if (!empty && uid != 'rui') {
+      await db.doc('users/${user.uid}/following/$uid').set({'followedAt': now});
+    }
+  }
+  if (!empty) {
+    for (final (uid, name, handle, type, title, rating, minutes, ago) in const [
+      ('leo', 'Leo Lima', 'leo_reads', 'finished', 'Dune', 4.5, null, 35),
+      (
+        'mia',
+        'Mia Tanaka',
+        'mia_t',
+        'session',
+        'Kafka on the Shore',
+        null,
+        45,
+        180,
+      ),
+      (
+        'mia',
+        'Mia Tanaka',
+        'mia_t',
+        'started',
+        'Kafka on the Shore',
+        null,
+        null,
+        240,
+      ),
+      (
+        'leo',
+        'Leo Lima',
+        'leo_reads',
+        'favorited',
+        'Little Women',
+        null,
+        null,
+        1500,
+      ),
+      ('mia', 'Mia Tanaka', 'mia_t', 'rated', 'Circe', 4.0, null, 3000),
+      (
+        'leo',
+        'Leo Lima',
+        'leo_reads',
+        'started',
+        'Dom Casmurro',
+        null,
+        null,
+        6000,
+      ),
+    ]) {
+      await db.collection('activities').add({
+        'actorUid': uid,
+        'actorName': name,
+        'actorUsername': handle,
+        'type': type,
+        'bookTitle': title,
+        'rating': rating,
+        'minutes': minutes,
+        'createdAt': now.subtract(Duration(minutes: ago)),
+      });
+    }
+    for (final (title, author, rating) in const [
+      ('Dune', 'Frank Herbert', 4.5),
+      ('The Name of the Wind', 'Patrick Rothfuss', 5.0),
+      ('Little Women', 'Louisa May Alcott', 4.0),
+    ]) {
+      final b = await BookRepository(db, 'leo').addBook(
+        BookInfo(source: BookSource.manual, title: title, authors: [author]),
+        BookStatus.read,
+        rating: rating,
+      );
+      final doc = await db.doc('users/leo').get();
+      final favs = [...(doc.data()?['topFavorites'] as List? ?? [])];
+      await db.doc('users/leo').update({
+        'topFavorites': [...favs, b.id],
+      });
     }
   }
 
