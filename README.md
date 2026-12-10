@@ -16,17 +16,15 @@ University project for Mobile Development. Full spec: [CLAUDE.md](CLAUDE.md).
 
 ```sh
 flutter pub get
-flutter run -d chrome --web-port 5000 --dart-define=BOOKS_API_KEY=<our Google Books key>
+flutter run -d chrome --web-port 5000
 ```
 
-- **Always use port 5000.** The Google Books key only accepts
+- **Always use port 5000.** Our Google Books key (in
+  `lib/features/books/book_search_api.dart`) only accepts
   `http://localhost:5000` and the GitHub Pages site. On another port, book
   search falls back to Open Library only.
-- The key is not in the repository. Ask the team for it. Without it, search
-  still works, but Google's shared free quota often runs out.
-- VS Code: set an environment variable `BOOKS_API_KEY` with the key, then use
-  the **Bookbloom (Chrome)** launch configuration. It already passes the port
-  and the key.
+- VS Code: use the **Bookbloom (Chrome)** launch configuration, which already
+  sets the port.
 
 Checks: `flutter analyze`, `flutter test`, `flutter build web`.
 
