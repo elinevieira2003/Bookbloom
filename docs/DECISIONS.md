@@ -127,3 +127,15 @@ Small choices made where the spec was open. Newest last.
 ## Settings follow the account
 
 - Theme mode, color, font and language are saved on the device and in `users/{uid}.settings` (with `changedAt`). When someone signs in, the newest copy wins. This matters because `flutter run -d chrome` opens a fresh browser profile every time, so device storage starts empty.
+
+## Phase 4: Focus and garden
+
+- The timer counts **up** (reading time) and shows how many minutes are left until the plant is fully grown. People can keep reading after the plant is grown; the plant just stays full.
+- Growth stage = `floor(elapsed / growTime × 4)`, so stage 4 (full) is reached exactly at 15/30/60 min. Pauses don't count.
+- The running timer is stored in `shared_preferences` (`focus.running`: book, start page, plant, start time, pause info). After a reload the elapsed time is recalculated from the start time, so nothing is lost.
+- If the Reading shelf is empty, the setup lists *Want to read* books with a "Start reading" button that moves the book to Reading (spec §8.4).
+- After Finish the session is saved, the book's bookmark moves to the page entered, members get a "read for N min" feed event (≥ 5 min), and the Garden tab opens with the new plant popping in. If the page equals the book's page count, we ask "Mark as read?".
+- Partial plants are shown as healthy smaller plants (never withered). Fully grown ones get a soft mustard halo and a star.
+- "This week" in the garden starts on Monday.
+- On phones the "Focus running" pill is an icon button (with tooltip) to keep the app bar from overflowing at 320 px; wider screens show icon + text.
+- Debug builds show the Firebase start-up error under the demo-mode notice, so the team can see why Firebase didn't connect.
