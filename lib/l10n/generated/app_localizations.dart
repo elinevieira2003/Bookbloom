@@ -200,7 +200,7 @@ abstract class AppLocalizations {
   /// No description provided for @accountGuestInfo.
   ///
   /// In en, this message translates to:
-  /// **'Sign in will arrive soon. For now you are browsing as a guest.'**
+  /// **'Guest — your data is saved on this device\'s account only. Create an account to keep it safe.'**
   String get accountGuestInfo;
 
   /// No description provided for @close.
@@ -280,6 +280,354 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Back'**
   String get backTooltip;
+
+  /// No description provided for @loginModeSignIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get loginModeSignIn;
+
+  /// No description provided for @loginModeCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get loginModeCreate;
+
+  /// No description provided for @loginEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get loginEmail;
+
+  /// No description provided for @loginPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Password'**
+  String get loginPassword;
+
+  /// No description provided for @loginConfirmPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm password'**
+  String get loginConfirmPassword;
+
+  /// No description provided for @loginShowPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Show password'**
+  String get loginShowPassword;
+
+  /// No description provided for @loginHidePassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide password'**
+  String get loginHidePassword;
+
+  /// No description provided for @loginForgotPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Forgot password?'**
+  String get loginForgotPassword;
+
+  /// No description provided for @loginGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get loginGoogle;
+
+  /// No description provided for @loginGuest.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue without account'**
+  String get loginGuest;
+
+  /// No description provided for @loginOr.
+  ///
+  /// In en, this message translates to:
+  /// **'or'**
+  String get loginOr;
+
+  /// No description provided for @loginMadeBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Made by: {members}'**
+  String loginMadeBy(String members);
+
+  /// No description provided for @loginBackToApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to the app'**
+  String get loginBackToApp;
+
+  /// No description provided for @loginUpgradeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create an account to keep your books safe. Everything you added as a guest comes with you.'**
+  String get loginUpgradeHint;
+
+  /// No description provided for @loginDemoMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Demo mode: Firebase isn\'t connected yet, so accounts only last until you reload the page.'**
+  String get loginDemoMode;
+
+  /// No description provided for @loginSignInInstead.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in instead'**
+  String get loginSignInInstead;
+
+  /// No description provided for @validationEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email, like name@example.com.'**
+  String get validationEmail;
+
+  /// No description provided for @validationPasswordEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your password.'**
+  String get validationPasswordEmpty;
+
+  /// No description provided for @validationPasswordShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Use at least 6 characters.'**
+  String get validationPasswordShort;
+
+  /// No description provided for @validationPasswordMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The passwords don\'t match.'**
+  String get validationPasswordMismatch;
+
+  /// No description provided for @errInvalidEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'That email doesn\'t look right. Check for typos.'**
+  String get errInvalidEmail;
+
+  /// No description provided for @errWrongCredentials.
+  ///
+  /// In en, this message translates to:
+  /// **'Email or password is incorrect.'**
+  String get errWrongCredentials;
+
+  /// No description provided for @errEmailInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'There\'s already an account with this email.'**
+  String get errEmailInUse;
+
+  /// No description provided for @errWeakPassword.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a stronger password (at least 6 characters).'**
+  String get errWeakPassword;
+
+  /// No description provided for @errNetwork.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check it and try again.'**
+  String get errNetwork;
+
+  /// No description provided for @errTooManyRequests.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many tries. Please wait a minute and try again.'**
+  String get errTooManyRequests;
+
+  /// No description provided for @errUserDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This account has been turned off.'**
+  String get errUserDisabled;
+
+  /// No description provided for @errPopupBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your browser blocked the Google window. Allow pop-ups and try again.'**
+  String get errPopupBlocked;
+
+  /// No description provided for @errProviderDisabled.
+  ///
+  /// In en, this message translates to:
+  /// **'This way of signing in isn\'t available right now.'**
+  String get errProviderDisabled;
+
+  /// No description provided for @errUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errUnknown;
+
+  /// No description provided for @resetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset your password'**
+  String get resetTitle;
+
+  /// No description provided for @resetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We\'ll email you a link to choose a new password.'**
+  String get resetBody;
+
+  /// No description provided for @resetSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send link'**
+  String get resetSend;
+
+  /// No description provided for @resetSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your inbox: we sent a link to {email}.'**
+  String resetSent(String email);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @welcomeSignedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome! You\'re signed in.'**
+  String get welcomeSignedIn;
+
+  /// No description provided for @guestLinkedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Account created. Your guest books are safe in it.'**
+  String get guestLinkedMessage;
+
+  /// No description provided for @guestNotMergedMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'re in your existing account. Books added as a guest were not moved into it.'**
+  String get guestNotMergedMessage;
+
+  /// No description provided for @usernameTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your @username'**
+  String get usernameTitle;
+
+  /// No description provided for @usernameBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This is how friends will find you. Use 3–20 lowercase letters, numbers or _.'**
+  String get usernameBody;
+
+  /// No description provided for @usernameLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Username'**
+  String get usernameLabel;
+
+  /// No description provided for @usernameChecking.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking…'**
+  String get usernameChecking;
+
+  /// No description provided for @usernameAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Available!'**
+  String get usernameAvailable;
+
+  /// No description provided for @usernameTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Already taken. Try another one.'**
+  String get usernameTaken;
+
+  /// No description provided for @usernameInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'Use 3–20 lowercase letters, numbers or _.'**
+  String get usernameInvalid;
+
+  /// No description provided for @usernameCheckFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn\'t check right now. Try again.'**
+  String get usernameCheckFailed;
+
+  /// No description provided for @usernameContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get usernameContinue;
+
+  /// No description provided for @accountSignInOrCreate.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account / Sign in'**
+  String get accountSignInOrCreate;
+
+  /// No description provided for @accountLogOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out'**
+  String get accountLogOut;
+
+  /// No description provided for @logoutGuestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out of the guest account?'**
+  String get logoutGuestTitle;
+
+  /// No description provided for @logoutGuestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest books can\'t be recovered after you log out. Create an account first to keep them.'**
+  String get logoutGuestBody;
+
+  /// No description provided for @logoutGuestConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Log out and lose data'**
+  String get logoutGuestConfirm;
+
+  /// No description provided for @languagePickerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your language'**
+  String get languagePickerTitle;
+
+  /// No description provided for @languageSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Search languages'**
+  String get languageSearch;
+
+  /// No description provided for @languageNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No language found.'**
+  String get languageNoResults;
+
+  /// No description provided for @languageButtonTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Change language'**
+  String get languageButtonTooltip;
+
+  /// No description provided for @loadingLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading…'**
+  String get loadingLabel;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
 }
 
 class _AppLocalizationsDelegate

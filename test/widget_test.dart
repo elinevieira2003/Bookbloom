@@ -1,30 +1,8 @@
-import 'package:bookbloom/app.dart';
-import 'package:bookbloom/core/theme/typography.dart';
-import 'package:bookbloom/features/settings/settings_notifier.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-Future<void> pumpApp(
-  WidgetTester tester, {
-  Size size = const Size(400, 800),
-  Map<String, Object> prefs = const {},
-}) async {
-  useGoogleFonts = false;
-  tester.view.physicalSize = size;
-  tester.view.devicePixelRatio = 1;
-  addTearDown(tester.view.reset);
-  SharedPreferences.setMockInitialValues(prefs);
-  final sp = await SharedPreferences.getInstance();
-  await tester.pumpWidget(
-    ProviderScope(
-      overrides: [sharedPreferencesProvider.overrideWithValue(sp)],
-      child: const BookbloomApp(),
-    ),
-  );
-  await tester.pumpAndSettle();
-}
+import 'helpers.dart';
 
 void main() {
   testWidgets('phone shows bottom bar and tabs navigate', (tester) async {
@@ -65,6 +43,8 @@ void main() {
   testWidgets('switching language in settings updates the UI', (tester) async {
     await pumpApp(tester, prefs: {'settings.locale': 'en'});
     await tester.tap(find.text('Settings'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Português'));
     await tester.pumpAndSettle();

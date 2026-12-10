@@ -1,14 +1,14 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../core/l10n/supported_locales.dart';
 import '../../core/theme/app_theme.dart';
 import '../../core/theme/palette.dart';
 import '../../core/widgets/app_scaffold.dart';
+import '../../core/widgets/language_picker.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'settings_notifier.dart';
 
-/// Phase 0: theme mode, app colors and language. The full settings arrive in Phase 6.
+/// Theme mode, app colors and language (flag picker). The full settings arrive in Phase 6.
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -18,7 +18,6 @@ class SettingsScreen extends ConsumerWidget {
     final settings = ref.watch(settingsProvider);
     final notifier = ref.read(settingsProvider.notifier);
     final theme = Theme.of(context);
-    final current = Localizations.localeOf(context).languageCode;
 
     return AppScaffold(
       title: l10n.navSettings,
@@ -70,20 +69,7 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 24),
           Text(l10n.settingsLanguage, style: theme.textTheme.titleLarge),
           const SizedBox(height: 8),
-          // Flag picker replaces this list in Phase 1.
-          RadioGroup<String>(
-            groupValue: current,
-            onChanged: (code) => notifier.setLocale(Locale(code!)),
-            child: Column(
-              children: [
-                for (final lang in availableLanguages)
-                  RadioListTile<String>(
-                    value: lang.locale.languageCode,
-                    title: Text(lang.nativeName),
-                  ),
-              ],
-            ),
-          ),
+          const LanguageTile(),
         ],
       ),
     );

@@ -1,82 +1,23 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../features/auth/account_sheet.dart';
+import '../../features/auth/auth_providers.dart';
 import '../../l10n/generated/app_localizations.dart';
-import '../utils/breakpoints.dart';
+import 'user_avatar.dart';
 
-/// Avatar button, top-right on every main screen. Opens the account sheet
-/// (bottom sheet on phones, dialog on larger screens).
-/// Phase 1 fills in the real account (email, log out).
-class AccountButton extends StatelessWidget {
+/// Avatar button, top-right on every main screen. Opens the account panel.
+class AccountButton extends ConsumerWidget {
   const AccountButton({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
+    final user = ref.watch(authStateProvider).value;
     return IconButton(
       tooltip: l10n.accountTooltip,
-      icon: CircleAvatar(
-        radius: 16,
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-        child: Icon(
-          Icons.person_rounded,
-          size: 20,
-          color: Theme.of(context).colorScheme.onPrimaryContainer,
-        ),
-      ),
-      onPressed: () => _open(context),
-    );
-  }
-
-  void _open(BuildContext context) {
-    if (windowSizeOf(context) == WindowSize.compact) {
-      showModalBottomSheet<void>(
-        context: context,
-        builder: (_) => const _AccountContent(),
-      );
-    } else {
-      showDialog<void>(
-        context: context,
-        builder: (_) => const Dialog(child: _AccountContent()),
-      );
-    }
-  }
-}
-
-class _AccountContent extends StatelessWidget {
-  const _AccountContent();
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
-    final theme = Theme.of(context);
-    return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 420),
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            CircleAvatar(
-              radius: 32,
-              backgroundColor: theme.colorScheme.primaryContainer,
-              child: Icon(
-                Icons.person_rounded,
-                size: 36,
-                color: theme.colorScheme.onPrimaryContainer,
-              ),
-            ),
-            const SizedBox(height: 12),
-            Text(l10n.accountGuest, style: theme.textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(l10n.accountGuestInfo, textAlign: TextAlign.center),
-            const SizedBox(height: 16),
-            FilledButton.tonal(
-              onPressed: () => Navigator.of(context).pop(),
-              child: Text(l10n.close),
-            ),
-          ],
-        ),
-      ),
+      icon: UserAvatar(user: user),
+      onPressed: () => showAccountSheet(context),
     );
   }
 }

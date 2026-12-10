@@ -1,23 +1,41 @@
 {
   "@@locale": "en",
   "appTagline": "Grow your reading, one page at a time.",
-  "@appTagline": {"description": "One-line tagline under the app name"},
+  "@appTagline": {
+    "description": "One-line tagline under the app name"
+  },
   "navShelves": "Shelves",
-  "@navShelves": {"description": "Bottom navigation label for the shelves (home) tab"},
+  "@navShelves": {
+    "description": "Bottom navigation label for the shelves (home) tab"
+  },
   "navFocus": "Focus",
-  "@navFocus": {"description": "Navigation label for the focus timer and garden tab"},
+  "@navFocus": {
+    "description": "Navigation label for the focus timer and garden tab"
+  },
   "navFriends": "Friends",
-  "@navFriends": {"description": "Navigation label for the friends tab"},
+  "@navFriends": {
+    "description": "Navigation label for the friends tab"
+  },
   "navProfile": "Profile",
-  "@navProfile": {"description": "Navigation label for the profile tab"},
+  "@navProfile": {
+    "description": "Navigation label for the profile tab"
+  },
   "navSettings": "Settings",
-  "@navSettings": {"description": "Navigation label for the settings tab"},
+  "@navSettings": {
+    "description": "Navigation label for the settings tab"
+  },
   "helpTooltip": "Help",
-  "@helpTooltip": {"description": "Tooltip on the ? button in the app bar"},
+  "@helpTooltip": {
+    "description": "Tooltip on the ? button in the app bar"
+  },
   "accountTooltip": "Account",
-  "@accountTooltip": {"description": "Tooltip on the avatar button in the app bar"},
+  "@accountTooltip": {
+    "description": "Tooltip on the avatar button in the app bar"
+  },
   "comingSoonTitle": "Coming soon",
-  "@comingSoonTitle": {"description": "Title on placeholder screens"},
+  "@comingSoonTitle": {
+    "description": "Title on placeholder screens"
+  },
   "shelvesPlaceholder": "Your three shelves will live here: Reading, Want to read and Read.",
   "focusPlaceholder": "Start a reading timer and grow a little plant for your garden.",
   "friendsPlaceholder": "Follow friends and see what they are reading.",
@@ -25,9 +43,15 @@
   "helpTitle": "Help",
   "helpPlaceholder": "Short answers to common questions will appear here.",
   "helpSectionLabel": "You came from: {section}",
-  "@helpSectionLabel": {"placeholders": {"section": {"type": "String"}}},
+  "@helpSectionLabel": {
+    "placeholders": {
+      "section": {
+        "type": "String"
+      }
+    }
+  },
   "accountGuest": "Guest",
-  "accountGuestInfo": "Sign in will arrive soon. For now you are browsing as a guest.",
+  "accountGuestInfo": "Guest — your data is saved on this device's account only. Create an account to keep it safe.",
   "close": "Close",
   "settingsAppearance": "Appearance",
   "settingsThemeMode": "Theme",
@@ -40,5 +64,77 @@
   "colorPetrol": "Petrol blue",
   "colorRust": "Rust",
   "settingsLanguage": "Language",
-  "backTooltip": "Back"
+  "backTooltip": "Back",
+  "loginModeSignIn": "Sign in",
+  "loginModeCreate": "Create account",
+  "loginEmail": "Email",
+  "loginPassword": "Password",
+  "loginConfirmPassword": "Confirm password",
+  "loginShowPassword": "Show password",
+  "loginHidePassword": "Hide password",
+  "loginForgotPassword": "Forgot password?",
+  "loginGoogle": "Continue with Google",
+  "loginGuest": "Continue without account",
+  "loginOr": "or",
+  "loginMadeBy": "Made by: {members}",
+  "@loginMadeBy": {
+    "placeholders": {
+      "members": {
+        "type": "String"
+      }
+    }
+  },
+  "loginBackToApp": "Back to the app",
+  "loginUpgradeHint": "Create an account to keep your books safe. Everything you added as a guest comes with you.",
+  "loginDemoMode": "Demo mode: Firebase isn't connected yet, so accounts only last until you reload the page.",
+  "loginSignInInstead": "Sign in instead",
+  "validationEmail": "Enter a valid email, like name@example.com.",
+  "validationPasswordEmpty": "Enter your password.",
+  "validationPasswordShort": "Use at least 6 characters.",
+  "validationPasswordMismatch": "The passwords don't match.",
+  "errInvalidEmail": "That email doesn't look right. Check for typos.",
+  "errWrongCredentials": "Email or password is incorrect.",
+  "errEmailInUse": "There's already an account with this email.",
+  "errWeakPassword": "Pick a stronger password (at least 6 characters).",
+  "errNetwork": "No internet connection. Check it and try again.",
+  "errTooManyRequests": "Too many tries. Please wait a minute and try again.",
+  "errUserDisabled": "This account has been turned off.",
+  "errPopupBlocked": "Your browser blocked the Google window. Allow pop-ups and try again.",
+  "errProviderDisabled": "This way of signing in isn't available right now.",
+  "errUnknown": "Something went wrong. Please try again.",
+  "resetTitle": "Reset your password",
+  "resetBody": "We'll email you a link to choose a new password.",
+  "resetSend": "Send link",
+  "resetSent": "Check your inbox: we sent a link to {email}.",
+  "@resetSent": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "cancel": "Cancel",
+  "welcomeSignedIn": "Welcome! You're signed in.",
+  "guestLinkedMessage": "Account created. Your guest books are safe in it.",
+  "guestNotMergedMessage": "You're in your existing account. Books added as a guest were not moved into it.",
+  "usernameTitle": "Choose your @username",
+  "usernameBody": "This is how friends will find you. Use 3–20 lowercase letters, numbers or _.",
+  "usernameLabel": "Username",
+  "usernameChecking": "Checking…",
+  "usernameAvailable": "Available!",
+  "usernameTaken": "Already taken. Try another one.",
+  "usernameInvalid": "Use 3–20 lowercase letters, numbers or _.",
+  "usernameCheckFailed": "We couldn't check right now. Try again.",
+  "usernameContinue": "Continue",
+  "accountSignInOrCreate": "Create account / Sign in",
+  "accountLogOut": "Log out",
+  "logoutGuestTitle": "Log out of the guest account?",
+  "logoutGuestBody": "Guest books can't be recovered after you log out. Create an account first to keep them.",
+  "logoutGuestConfirm": "Log out and lose data",
+  "languagePickerTitle": "Choose your language",
+  "languageSearch": "Search languages",
+  "languageNoResults": "No language found.",
+  "languageButtonTooltip": "Change language",
+  "loadingLabel": "Loading…",
+  "retry": "Try again"
 }

@@ -34,3 +34,28 @@ Small choices made where the spec was open. Newest last.
 - **No "device color" option.** Android's dynamic color would replace the brown,
   so the earlier `device` preset was removed and Brown is always the default.
   The `dynamic_color` package is still listed but no longer used.
+
+## Phase 1 (auth & login)
+
+- **Demo mode until Firebase is set up.** `lib/firebase_options.dart` is a
+  placeholder that `flutterfire configure` replaces. While it is the
+  placeholder, the app runs with in-memory sign-in (`LocalAuthRepository`)
+  and the login card says so. Google sign-in is not available in demo mode.
+- **Routes:** `/` is a short splash while we find out who is signed in,
+  `/login` is the sign-in/create form, `/welcome` is the "Choose your
+  @username" step. Help stays reachable while signed out (`/help/account`).
+- **Guests may open `/login`** (from Account → "Create account / Sign in")
+  to upgrade. Creating an account or using Google links the guest account,
+  so the uid and all books stay. Signing into an existing account with email
+  cannot merge, so we sign in and say that guest books were not moved.
+- **Username step only for real accounts**, once, when `users/{uid}` has no
+  `username`. If the check fails (e.g. offline) the person is let in rather
+  than blocked; they'll be asked again next time.
+- **Username is reserved in a transaction** (`usernames/{name}` + `users/{uid}`).
+  A starter `firestore.rules` covers just these two collections; Phase 2
+  extends it.
+- **Language picker shows only translated languages** (en, pt for now), as a
+  searchable grid of SVG flags. It is the same picker on the login page and in
+  Settings. The search also matches English names ("Portuguese").
+- **Log out**: guests get a confirmation (their data can't be recovered);
+  members log out directly.
