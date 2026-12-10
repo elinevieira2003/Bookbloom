@@ -8,11 +8,11 @@ import 'settings_notifier.dart';
 
 /// Keeps theme, color, font and language with the account, in
 /// `users/{uid}.settings`, so they come back after signing in on another
-/// browser (or in the fresh browser `flutter run` opens every time).
+/// browser (e.g. the live site, or the fresh browser `flutter run` opens).
 ///
-/// Every change is saved on the device and on the account. When someone
-/// signs in, the newest copy wins: the account's, or this device's if it
-/// was changed more recently (e.g. the language picked on the login page).
+/// Each setting carries its own "changed at" time (`settings.changedAt`).
+/// On sign-in the two copies are merged **per setting**: the newer choice
+/// wins, and whatever the device has that the account lacks is uploaded.
 final settingsSyncProvider = Provider<void>((ref) {
   final notifier = ref.read(settingsProvider.notifier);
 
@@ -26,14 +26,17 @@ final settingsSyncProvider = Provider<void>((ref) {
     }
   }
 
-  Future<void> upload(AppSettings settings, DateTime changedAt) async {
+  Future<void> upload(AppSettings s, Map<String, DateTime> at) async {
     final doc = userDoc();
-    if (doc == null) return;
+    if (doc == null || at.isEmpty) return;
+    final values = SettingsNotifier.toMap(s);
     try {
       await doc.set({
         'settings': {
-          ...SettingsNotifier.toMap(settings),
-          'changedAt': Timestamp.fromDate(changedAt),
+          for (final f in at.keys) f: values[f],
+          'changedAt': {
+            for (final e in at.entries) e.key: Timestamp.fromDate(e.value),
+          },
         },
       }, SetOptions(merge: true));
     } catch (e) {
@@ -41,7 +44,7 @@ final settingsSyncProvider = Provider<void>((ref) {
     }
   }
 
-  notifier.onChanged = upload;
+  notifier.onChanged = (s, field, at) => upload(s, {field: at});
   ref.onDispose(() => notifier.onChanged = null);
 
   Future<void> restore() async {
@@ -50,17 +53,37 @@ final settingsSyncProvider = Provider<void>((ref) {
     try {
       final snap = await doc.get();
       final remote = snap.data()?['settings'];
-      final local = notifier.changedAt;
-      if (remote is Map<String, dynamic>) {
-        final at = remote['changedAt'];
-        final remoteAt = at is Timestamp ? at.toDate() : DateTime(2000);
-        if (local == null || remoteAt.isAfter(local)) {
-          notifier.applyFromAccount(SettingsNotifier.fromMap(remote), remoteAt);
-          return;
+      final remoteValues = remote is Map<String, dynamic>
+          ? remote
+          : const <String, dynamic>{};
+      // Per-setting times; older copies had one time for everything.
+      final rawAt = remoteValues['changedAt'];
+      final remoteAt = <String, DateTime>{
+        for (final f in SettingsNotifier.fields)
+          if (rawAt is Map && rawAt[f] is Timestamp)
+            f: (rawAt[f] as Timestamp).toDate()
+          else if (rawAt is Timestamp && remoteValues.containsKey(f))
+            f: rawAt.toDate(),
+      };
+      final localAt = notifier.changedAt;
+      final local = SettingsNotifier.toMap(ref.read(settingsProvider));
+
+      final merged = <String, Object?>{...local};
+      final mergedAt = <String, DateTime>{...localAt};
+      final toUpload = <String, DateTime>{};
+      for (final f in SettingsNotifier.fields) {
+        final r = remoteAt[f];
+        final l = localAt[f];
+        if (r != null && (l == null || r.isAfter(l))) {
+          merged[f] = remoteValues[f];
+          mergedAt[f] = r;
+        } else if (l != null && (r == null || l.isAfter(r))) {
+          toUpload[f] = l;
         }
       }
-      // Nothing on the account yet, or this device is newer.
-      if (local != null) await upload(ref.read(settingsProvider), local);
+      final settings = SettingsNotifier.fromMap(merged);
+      notifier.applyMerged(settings, mergedAt);
+      await upload(settings, toUpload);
     } catch (e) {
       debugPrint('Could not load settings from the account: $e');
     }
