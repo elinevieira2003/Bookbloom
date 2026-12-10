@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -190,6 +191,14 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
                                   icon: Icons.science_outlined,
                                   text: l10n.loginDemoMode,
                                 ),
+                                if (kDebugMode &&
+                                    ref.watch(demoReasonProvider) != null) ...[
+                                  const SizedBox(height: 4),
+                                  SelectableText(
+                                    ref.watch(demoReasonProvider)!,
+                                    style: theme.textTheme.bodySmall,
+                                  ),
+                                ],
                               ],
                               const SizedBox(height: 20),
                               SegmentedButton<LoginMode>(

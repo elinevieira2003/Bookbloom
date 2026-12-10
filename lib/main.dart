@@ -21,6 +21,7 @@ Future<void> main() async {
   UserProfileRepository profiles;
   FirebaseFirestore? firestore;
   var demo = false;
+  String? demoReason;
   try {
     await Firebase.initializeApp(
       options: DefaultFirebaseOptions.currentPlatform,
@@ -34,6 +35,7 @@ Future<void> main() async {
     auth = LocalAuthRepository(delay: const Duration(milliseconds: 600));
     profiles = LocalUserProfileRepository();
     demo = true;
+    demoReason = 'Firebase error: $e';
   }
 
   runApp(
@@ -43,6 +45,7 @@ Future<void> main() async {
         authRepositoryProvider.overrideWithValue(auth),
         userProfileRepositoryProvider.overrideWithValue(profiles),
         demoModeProvider.overrideWithValue(demo),
+        demoReasonProvider.overrideWithValue(demoReason),
         if (firestore != null) firestoreProvider.overrideWithValue(firestore),
       ],
       child: const BookbloomApp(),

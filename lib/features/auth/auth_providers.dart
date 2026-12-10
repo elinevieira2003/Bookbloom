@@ -17,6 +17,10 @@ final userProfileRepositoryProvider = Provider<UserProfileRepository>(
 /// True when Firebase is not configured yet: auth works in memory only.
 final demoModeProvider = Provider<bool>((ref) => false);
 
+/// Why Firebase could not start (shown on the login screen in debug builds
+/// only, so the team can see what went wrong).
+final demoReasonProvider = Provider<String?>((ref) => null);
+
 /// The signed-in person (null = signed out). Drives the router redirect.
 final authStateProvider = StreamProvider<AppUser?>(
   (ref) => ref.watch(authRepositoryProvider).authStateChanges(),
