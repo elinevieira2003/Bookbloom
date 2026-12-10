@@ -52,7 +52,7 @@ void main() {
     await tester.pumpAndSettle();
     final doc = await db.doc('users/${auth.currentUser!.uid}').get();
     expect(doc.data()?['settings']['seed'], 'petrol');
-    expect(doc.data()?['settings']['locale'], 'en');
+    expect(doc.data()?['settings']['changedAt']['seed'], isA<Timestamp>());
   });
 
   testWidgets('a newer choice on this device beats the account', (
@@ -81,4 +81,40 @@ void main() {
     final doc = await db.doc('users/${auth.currentUser!.uid}').get();
     expect(doc.data()?['settings']['locale'], 'en');
   });
+
+  testWidgets(
+    'a language picked on the login page keeps the theme from the account',
+    (tester) async {
+      await db.doc('users/${auth.currentUser!.uid}').set({
+        'settings': {
+          'themeMode': 'dark',
+          'seed': 'wine',
+          'locale': 'en',
+          'changedAt': {
+            'themeMode': Timestamp.fromDate(DateTime(2026, 12, 1)),
+            'seed': Timestamp.fromDate(DateTime(2026, 12, 1)),
+            'locale': Timestamp.fromDate(DateTime(2026, 12, 1)),
+          },
+        },
+      });
+      // New browser: only the language was chosen (on the login page).
+      await pumpApp(
+        tester,
+        auth: auth,
+        firestore: db,
+        prefs: {
+          'settings.locale': 'pt',
+          'settings.at.locale': DateTime(2026, 12, 10).millisecondsSinceEpoch,
+        },
+      );
+      await tester.pumpAndSettle();
+      final s = containerOf(tester).read(settingsProvider);
+      expect(s.seed, SeedPreset.wine);
+      expect(s.themeMode, ThemeMode.dark);
+      expect(s.locale, const Locale('pt'));
+      final doc = await db.doc('users/${auth.currentUser!.uid}').get();
+      expect(doc.data()?['settings']['locale'], 'pt');
+      expect(doc.data()?['settings']['seed'], 'wine');
+    },
+  );
 }
