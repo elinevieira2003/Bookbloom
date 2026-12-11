@@ -27,6 +27,7 @@ jobs:
           cache: true
       - run: flutter pub get
       - run: flutter gen-l10n
+      - run: flutter analyze
       - run: flutter test
       - run: flutter build web --release --base-href "/${{ github.event.repository.name }}/"
       # Refreshing a deep link must not 404 on GitHub Pages.
