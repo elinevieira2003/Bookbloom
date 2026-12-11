@@ -5,6 +5,7 @@ import 'package:bookbloom/features/auth/auth_providers.dart';
 import 'package:bookbloom/features/auth/auth_repository.dart';
 import 'package:bookbloom/features/auth/user_profile_repository.dart';
 import 'package:bookbloom/features/books/book_search_api.dart';
+import 'package:bookbloom/features/help/tour/tour_controller.dart';
 import 'package:bookbloom/features/settings/settings_notifier.dart';
 import 'package:fake_cloud_firestore/fake_cloud_firestore.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -25,6 +26,7 @@ Future<LocalAuthRepository> pumpApp(
   FakeFirebaseFirestore? firestore,
   BookSearchApi? search,
   double textScale = 1,
+  bool tour = false,
   List<Override> overrides = const [],
 }) async {
   useGoogleFonts = false;
@@ -52,6 +54,7 @@ Future<LocalAuthRepository> pumpApp(
           firestore ?? FakeFirebaseFirestore(),
         ),
         if (search != null) bookSearchApiProvider.overrideWithValue(search),
+        if (!tour) tourAutoStartProvider.overrideWithValue(false),
         ...overrides,
       ],
       child: const BookbloomApp(),

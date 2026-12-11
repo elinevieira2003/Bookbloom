@@ -5,7 +5,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/utils/motion.dart';
 import '../../l10n/generated/app_localizations.dart';
 import 'illustrations.dart';
+import '../auth/auth_providers.dart';
 import 'onboarding.dart';
+import 'tour/tour_controller.dart';
 
 /// First-run welcome tour (spec §8.10): 3 short slides, "Skip" always
 /// visible, "Get started" on the last one. Replayed from Settings or Help
@@ -34,6 +36,10 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
     ref.read(onboardingDoneProvider.notifier).markDone();
     if (widget.replay && context.canPop()) {
       context.pop();
+      // Replay continues with the guided tour of the real screens.
+      if (ref.read(authStateProvider).value != null) {
+        ref.read(tourProvider.notifier).start();
+      }
     } else {
       // The router sends the person to sign in, or home if already in.
       context.go('/');

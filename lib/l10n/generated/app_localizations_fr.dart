@@ -1151,4 +1151,89 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'Voyez ce que vos amis commencent, terminent et adorent, et partagez vos propres lectures.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current sur $total';
+  }
+
+  @override
+  String get tourBack => 'Retour';
+
+  @override
+  String get tourDone => 'Terminé';
+
+  @override
+  String get tourAddTitle => 'Ajoutez un livre';
+
+  @override
+  String get tourAddBody =>
+      'Commencez ici : cherchez par titre, auteur ou ISBN et rangez le livre sur une étagère.';
+
+  @override
+  String get tourShelvesTitle => 'Vos étagères';
+
+  @override
+  String get tourShelvesBody =>
+      'En cours, À lire et Lu. Touchez un livre pour l’ouvrir, le noter ou le déplacer.';
+
+  @override
+  String get tourHelpTitle => 'De l’aide partout';
+
+  @override
+  String get tourHelpBody =>
+      'Un doute ? Le bouton ? explique l’écran où vous êtes.';
+
+  @override
+  String get tourAccountTitle => 'Votre compte';
+
+  @override
+  String get tourAccountBody =>
+      'Touchez votre photo pour voir votre compte, en créer un ou vous déconnecter.';
+
+  @override
+  String get tourFocusTitle => 'Lisez et faites pousser';
+
+  @override
+  String get tourFocusBody =>
+      'Choisissez un livre et une plante, puis touchez Commencer. La plante pousse pendant que vous lisez.';
+
+  @override
+  String get tourGardenTitle => 'Votre jardin';
+
+  @override
+  String get tourGardenBody =>
+      'Chaque lecture laisse une plante ici, avec vos minutes de la semaine.';
+
+  @override
+  String get tourFriendsTitle => 'Amis';
+
+  @override
+  String get tourFriendsBody =>
+      'Trouvez vos amis par @pseudo, suivez-les et voyez ce qu’ils lisent.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'Les amis demandent un compte. Créez-en un ici, vos livres vous suivent.';
+
+  @override
+  String get tourProfileTitle => 'Votre profil';
+
+  @override
+  String get tourProfileBody =>
+      'Choisissez vos 4 livres préférés et voyez vos dernières lectures.';
+
+  @override
+  String get tourSettingsTitle => 'À votre goût';
+
+  @override
+  String get tourSettingsBody =>
+      'Changez le thème, les couleurs, la police et la taille du texte.';
+
+  @override
+  String get tourReplayTitle => 'Revoir la visite';
+
+  @override
+  String get tourReplayBody =>
+      'Vous pouvez revoir cette visite quand vous voulez, ici. Bonne lecture !';
 }

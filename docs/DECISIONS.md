@@ -199,3 +199,13 @@ Small choices made where the spec was open. Newest last.
 - **Right to left.** Arabic, Urdu and Western Panjabi mirror the whole app (shelves start on the right, arrows flip). A book spine's title direction now follows the title itself, so an Arabic title reads correctly even when the app is in English.
 - **Long words.** "See all" on a shelf may now wrap (it overflowed at 320 px / 140% in Polish and Tamil).
 - **Tests.** `test/translations_test.dart` checks keys and placeholders in every file, the fallbacks, RTL, the language picker, and opens every main tab, Help and Account in each of the 23 languages on a 320 px phone at 140% text. Two older friends tests used "2 h ago", which becomes "yesterday" just after midnight and failed at night; they now use minutes.
+
+## Guided tour (click by click)
+
+- After the 3 intro pages, a **guided tour** points at the real screens: the screen dims, the widget of each step stays lit, and a bubble explains it with Back, Next and Skip (Esc also skips). 10 steps: Add book, the shelves, Help (?), Account, Focus plants, the garden, Friends (guests are told it needs an account), favorites on Profile, Appearance and "Replay tutorial" in Settings. The tour switches tabs by itself.
+- **When:** once per account on each device (`tour.done.<uid>` in `shared_preferences`), right after the first sign-in (guest or account) once a main tab opens. Guests who later create an account keep their uid, so they don't see it twice. "Replay tutorial" (Settings or Help) shows the 3 pages and then the tour.
+- **Built in the app, no package.** Widgets are marked with `TourAnchor(id: …)`; the tour finds the one that is on screen (tabs kept alive in the background are skipped), scrolls it into view and measures it. If a widget doesn't exist yet (e.g. no books on the Reading shelf, so no plant cards) the bubble waits in the middle of the screen, and the spotlight moves there once the widget appears.
+- The bubble goes below the lit widget, or above it when there is more room, and stays on screen; buttons stack on narrow screens / large text. Taps outside the bubble are blocked so the tour can't be lost halfway. Reduce motion turns its animations off.
+- Settings builds its whole list up front (`scrollCacheExtent`) so the tour can reach "Replay tutorial" at the bottom.
+- Tests turn the automatic start off (`tourAutoStartProvider`) except in `test/tour_test.dart`.
+- Strings are in all 23 languages; besides en and pt they are machine translations, like the rest.

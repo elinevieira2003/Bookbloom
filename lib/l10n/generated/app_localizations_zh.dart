@@ -1076,4 +1076,78 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get onboarding3Body => '看看好友开始读、读完和喜爱哪些书，也分享你自己的阅读。';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current/$total';
+  }
+
+  @override
+  String get tourBack => '上一步';
+
+  @override
+  String get tourDone => '完成';
+
+  @override
+  String get tourAddTitle => '添加一本书';
+
+  @override
+  String get tourAddBody => '从这里开始：按书名、作者或 ISBN 搜索，然后把书放上书架。';
+
+  @override
+  String get tourShelvesTitle => '你的书架';
+
+  @override
+  String get tourShelvesBody => '在读、想读和已读。点一本书即可打开、评分或移动。';
+
+  @override
+  String get tourHelpTitle => '每个页面都有帮助';
+
+  @override
+  String get tourHelpBody => '有疑问？? 按钮会讲解当前页面。';
+
+  @override
+  String get tourAccountTitle => '你的账户';
+
+  @override
+  String get tourAccountBody => '点头像查看账户、创建账户或退出登录。';
+
+  @override
+  String get tourFocusTitle => '读书种植物';
+
+  @override
+  String get tourFocusBody => '选一本书和一种植物，然后点开始。你读书时植物会长大。';
+
+  @override
+  String get tourGardenTitle => '你的花园';
+
+  @override
+  String get tourGardenBody => '每次阅读都会在这里留下一株植物，还有你本周的阅读分钟数。';
+
+  @override
+  String get tourFriendsTitle => '好友';
+
+  @override
+  String get tourFriendsBody => '通过 @用户名 找到好友，关注他们，看看他们在读什么。';
+
+  @override
+  String get tourFriendsGuestBody => '好友功能需要账户。在这里创建一个，你的书会一起保留。';
+
+  @override
+  String get tourProfileTitle => '你的主页';
+
+  @override
+  String get tourProfileBody => '挑选 4 本最爱的书，看看最近读完了什么。';
+
+  @override
+  String get tourSettingsTitle => '随心设置';
+
+  @override
+  String get tourSettingsBody => '更改主题、颜色、字体和文字大小。';
+
+  @override
+  String get tourReplayTitle => '再看一次';
+
+  @override
+  String get tourReplayBody => '你随时可以在这里重看这个导览。阅读愉快！';
 }

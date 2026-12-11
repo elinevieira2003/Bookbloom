@@ -1137,4 +1137,89 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'See what your friends start, finish and love, and share your own reading.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current of $total';
+  }
+
+  @override
+  String get tourBack => 'Back';
+
+  @override
+  String get tourDone => 'Done';
+
+  @override
+  String get tourAddTitle => 'Add a book';
+
+  @override
+  String get tourAddBody =>
+      'Start here: search by title, author or ISBN and put the book on a shelf.';
+
+  @override
+  String get tourShelvesTitle => 'Your shelves';
+
+  @override
+  String get tourShelvesBody =>
+      'Reading, Want to read and Read. Tap a book to open it, rate it or move it.';
+
+  @override
+  String get tourHelpTitle => 'Help on every screen';
+
+  @override
+  String get tourHelpBody =>
+      'Stuck? The ? button explains the screen you\'re on.';
+
+  @override
+  String get tourAccountTitle => 'Your account';
+
+  @override
+  String get tourAccountBody =>
+      'Tap your picture to see your account, create one or log out.';
+
+  @override
+  String get tourFocusTitle => 'Read and grow a plant';
+
+  @override
+  String get tourFocusBody =>
+      'Pick a book and a plant, then tap Start. The plant grows while you read.';
+
+  @override
+  String get tourGardenTitle => 'Your garden';
+
+  @override
+  String get tourGardenBody =>
+      'Every reading session leaves a plant here, with your minutes of the week.';
+
+  @override
+  String get tourFriendsTitle => 'Friends';
+
+  @override
+  String get tourFriendsBody =>
+      'Find friends by @username, follow them and see what they\'re reading.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'Friends need an account. Create one here, and your books come with you.';
+
+  @override
+  String get tourProfileTitle => 'Your profile';
+
+  @override
+  String get tourProfileBody =>
+      'Pick your 4 favorite books and see what you read lately.';
+
+  @override
+  String get tourSettingsTitle => 'Make it yours';
+
+  @override
+  String get tourSettingsBody =>
+      'Change the theme, colors, font and text size.';
+
+  @override
+  String get tourReplayTitle => 'See this again';
+
+  @override
+  String get tourReplayBody =>
+      'You can replay this tour any time from here. Happy reading!';
 }

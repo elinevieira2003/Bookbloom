@@ -1094,4 +1094,79 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get onboarding3Body => '친구들이 시작하고, 끝내고, 사랑한 책을 보고 내 독서도 나눠 보세요.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current/$total';
+  }
+
+  @override
+  String get tourBack => '이전';
+
+  @override
+  String get tourDone => '완료';
+
+  @override
+  String get tourAddTitle => '책 추가';
+
+  @override
+  String get tourAddBody => '여기서 시작하세요: 제목, 저자 또는 ISBN으로 검색하고 책을 책장에 꽂으세요.';
+
+  @override
+  String get tourShelvesTitle => '내 책장';
+
+  @override
+  String get tourShelvesBody =>
+      '읽는 중, 읽고 싶은 책, 읽은 책. 책을 탭하면 열기, 평점, 이동을 할 수 있어요.';
+
+  @override
+  String get tourHelpTitle => '모든 화면에 도움말';
+
+  @override
+  String get tourHelpBody => '궁금하면 ? 버튼이 지금 화면을 설명해 줘요.';
+
+  @override
+  String get tourAccountTitle => '내 계정';
+
+  @override
+  String get tourAccountBody => '사진을 탭해서 계정을 보거나, 만들거나, 로그아웃하세요.';
+
+  @override
+  String get tourFocusTitle => '읽으면서 식물 키우기';
+
+  @override
+  String get tourFocusBody => '책과 식물을 고르고 시작을 탭하세요. 읽는 동안 식물이 자라요.';
+
+  @override
+  String get tourGardenTitle => '내 정원';
+
+  @override
+  String get tourGardenBody => '읽을 때마다 여기에 식물이 하나씩 남고, 이번 주 독서 시간도 보여요.';
+
+  @override
+  String get tourFriendsTitle => '친구';
+
+  @override
+  String get tourFriendsBody => '@사용자명으로 친구를 찾아 팔로우하고 무엇을 읽는지 보세요.';
+
+  @override
+  String get tourFriendsGuestBody => '친구 기능은 계정이 필요해요. 여기서 만들면 책도 그대로 함께 가요.';
+
+  @override
+  String get tourProfileTitle => '내 프로필';
+
+  @override
+  String get tourProfileBody => '좋아하는 책 4권을 고르고 최근에 읽은 책을 보세요.';
+
+  @override
+  String get tourSettingsTitle => '내 마음대로';
+
+  @override
+  String get tourSettingsBody => '테마, 색상, 글꼴, 글자 크기를 바꿔 보세요.';
+
+  @override
+  String get tourReplayTitle => '다시 보기';
+
+  @override
+  String get tourReplayBody => '이 안내는 언제든 여기서 다시 볼 수 있어요. 즐거운 독서 되세요!';
 }

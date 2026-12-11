@@ -19,6 +19,7 @@ import '../books/book_cover.dart';
 import '../books/rating_widgets.dart';
 import '../focus/focus_session_notifier.dart';
 import '../friends/follow_button.dart';
+import '../help/tour/tour_anchor.dart';
 import 'favorites_picker.dart';
 import 'user_profile.dart';
 
@@ -203,7 +204,12 @@ class _ProfileBody extends ConsumerWidget {
 
     final header = _Header(data: data, isGuest: isGuest);
     final stats = _StatsRow(data: data);
-    final favorites = _Favorites(data: data);
+    final Widget favorites = data.isOwn
+        ? TourAnchor(
+            id: 'profile.favorites',
+            child: _Favorites(data: data),
+          )
+        : _Favorites(data: data);
     final recent = _Recent(data: data);
     final guest = isGuest
         ? Padding(

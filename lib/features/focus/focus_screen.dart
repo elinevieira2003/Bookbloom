@@ -9,6 +9,7 @@ import '../../core/widgets/messenger.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../books/book.dart';
 import '../books/book_actions.dart';
+import '../help/tour/tour_anchor.dart';
 import 'focus_actions.dart';
 import 'focus_running_view.dart';
 import 'focus_session_notifier.dart';
@@ -129,7 +130,10 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
                 ),
                 const VerticalDivider(width: 1),
                 Expanded(
-                  child: _Pane(title: l10n.focusGardenTab, child: garden),
+                  child: TourAnchor(
+                    id: 'focus.garden',
+                    child: _Pane(title: l10n.focusGardenTab, child: garden),
+                  ),
                 ),
               ],
             )
@@ -137,24 +141,28 @@ class _FocusScreenState extends ConsumerState<FocusScreen> {
               children: [
                 Padding(
                   padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-                  child: SizedBox(
-                    width: double.infinity,
-                    child: SegmentedButton<int>(
-                      showSelectedIcon: false,
-                      segments: [
-                        ButtonSegment(
-                          value: 0,
-                          icon: const Icon(Icons.timer_outlined),
-                          label: Text(l10n.focusTimerTab),
-                        ),
-                        ButtonSegment(
-                          value: 1,
-                          icon: const Icon(Icons.yard_outlined),
-                          label: Text(l10n.focusGardenTab),
-                        ),
-                      ],
-                      selected: {_tab},
-                      onSelectionChanged: (s) => setState(() => _tab = s.first),
+                  child: TourAnchor(
+                    id: 'focus.garden',
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: SegmentedButton<int>(
+                        showSelectedIcon: false,
+                        segments: [
+                          ButtonSegment(
+                            value: 0,
+                            icon: const Icon(Icons.timer_outlined),
+                            label: Text(l10n.focusTimerTab),
+                          ),
+                          ButtonSegment(
+                            value: 1,
+                            icon: const Icon(Icons.yard_outlined),
+                            label: Text(l10n.focusGardenTab),
+                          ),
+                        ],
+                        selected: {_tab},
+                        onSelectionChanged: (s) =>
+                            setState(() => _tab = s.first),
+                      ),
                     ),
                   ),
                 ),

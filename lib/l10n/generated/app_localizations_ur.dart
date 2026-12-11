@@ -1136,4 +1136,87 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'دیکھیں کہ دوست کیا شروع کرتے، مکمل کرتے اور پسند کرتے ہیں، اور اپنا مطالعہ شیئر کریں۔';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current از $total';
+  }
+
+  @override
+  String get tourBack => 'واپس';
+
+  @override
+  String get tourDone => 'مکمل';
+
+  @override
+  String get tourAddTitle => 'کتاب شامل کریں';
+
+  @override
+  String get tourAddBody =>
+      'یہاں سے شروع کریں: عنوان، مصنف یا ISBN سے تلاش کریں اور کتاب کو شیلف پر رکھیں۔';
+
+  @override
+  String get tourShelvesTitle => 'آپ کے شیلف';
+
+  @override
+  String get tourShelvesBody =>
+      'پڑھ رہے ہیں، پڑھنا چاہتے ہیں اور پڑھ لی۔ کتاب پر ٹیپ کر کے کھولیں، ریٹنگ دیں یا منتقل کریں۔';
+
+  @override
+  String get tourHelpTitle => 'ہر اسکرین پر مدد';
+
+  @override
+  String get tourHelpBody => 'الجھن ہے؟ ? بٹن موجودہ اسکرین سمجھاتا ہے۔';
+
+  @override
+  String get tourAccountTitle => 'آپ کا اکاؤنٹ';
+
+  @override
+  String get tourAccountBody =>
+      'اپنی تصویر پر ٹیپ کر کے اکاؤنٹ دیکھیں، نیا بنائیں یا لاگ آؤٹ کریں۔';
+
+  @override
+  String get tourFocusTitle => 'پڑھیں اور پودا اگائیں';
+
+  @override
+  String get tourFocusBody =>
+      'کتاب اور پودا چنیں، پھر شروع کریں پر ٹیپ کریں۔ پڑھتے ہوئے پودا بڑھتا ہے۔';
+
+  @override
+  String get tourGardenTitle => 'آپ کا باغ';
+
+  @override
+  String get tourGardenBody =>
+      'ہر بار پڑھنے پر یہاں ایک پودا آتا ہے، ساتھ ہی اس ہفتے کے منٹ بھی۔';
+
+  @override
+  String get tourFriendsTitle => 'دوست';
+
+  @override
+  String get tourFriendsBody =>
+      '@یوزرنیم سے دوست تلاش کریں، فالو کریں اور دیکھیں وہ کیا پڑھ رہے ہیں۔';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'دوستوں کے لیے اکاؤنٹ ضروری ہے۔ یہاں بنائیں، آپ کی کتابیں ساتھ رہیں گی۔';
+
+  @override
+  String get tourProfileTitle => 'آپ کی پروفائل';
+
+  @override
+  String get tourProfileBody =>
+      'اپنی 4 پسندیدہ کتابیں چنیں اور حال ہی میں پڑھی کتابیں دیکھیں۔';
+
+  @override
+  String get tourSettingsTitle => 'اپنی مرضی سے';
+
+  @override
+  String get tourSettingsBody => 'تھیم، رنگ، فونٹ اور متن کا سائز بدلیں۔';
+
+  @override
+  String get tourReplayTitle => 'دوبارہ دیکھیں';
+
+  @override
+  String get tourReplayBody =>
+      'یہ ٹور آپ کبھی بھی یہاں سے دوبارہ دیکھ سکتے ہیں۔ خوش مطالعہ!';
 }
