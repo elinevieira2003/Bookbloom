@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/fallback_localizations.dart';
 import '../../core/data/data_providers.dart';
 import '../../core/utils/breakpoints.dart';
 import '../../core/utils/relative_time.dart';
@@ -153,7 +154,7 @@ class _FriendsBodyState extends ConsumerState<_FriendsBody> {
               onRefresh: _refresh,
               child: ListView(
                 physics: const AlwaysScrollableScrollPhysics(),
-                padding: const EdgeInsets.fromLTRB(8, 8, 24, 32),
+                padding: const EdgeInsetsDirectional.fromSTEB(8, 8, 24, 32),
                 children: [feedHeader, feed],
               ),
             ),
@@ -338,7 +339,7 @@ class _Connections extends ConsumerWidget {
       loading: (_) => const SizedBox(height: 112),
       builder: (context, d) {
         final now = ref.read(clockProvider)();
-        final locale = Localizations.localeOf(context).toString();
+        final locale = intlLocaleOf(context);
         String? when(DateTime? at) =>
             at == null ? null : relativeTime(l10n, at, now, locale);
         Widget followBack(UserProfile p) => FollowButton(
@@ -628,12 +629,7 @@ class _ActivityRow extends StatelessWidget {
       }
     }
     flush();
-    final when = relativeTime(
-      l10n,
-      a.createdAt,
-      now,
-      Localizations.localeOf(context).toString(),
-    );
+    final when = relativeTime(l10n, a.createdAt, now, intlLocaleOf(context));
     final showStars =
         a.rating != null &&
         (a.type == ActivityType.rated || a.type == ActivityType.finished);

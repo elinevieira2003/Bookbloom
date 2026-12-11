@@ -187,3 +187,15 @@ Small choices made where the spec was open. Newest last.
 - **Tab changes fade through** (300 ms fade + tiny rise), off when reduce motion is on.
 - **Empty and error states scroll** when space is short (320 px, 140% text, keyboard open) instead of overflowing. A new test found the search screen's empty state overflowing at 320 px / 140%.
 - The "Choose your @username" step got the Help button too, so every screen has one.
+
+## Phase 7: Translations
+
+- **All 23 languages are in.** One ARB file per language in `lib/l10n/`, each with every key of `app_en.arb`. English and Portuguese are reviewed by the team; the other 21 are machine translated (said in the README). Proper names stay as they are: the search filter chips keep "Português" and "English", and the font names keep their own names.
+- **Plurals follow each language.** Polish and Russian use `few`/`many`, Arabic uses one/two/few/many; languages without plural forms (Chinese, Japanese, Korean, Indonesian, Javanese, Vietnamese, Bengali) use one form.
+- **Locale codes.** Mandarin is the `zh` file (Simplified Chinese text) and Western Panjabi is the `pa` file written in Shahmukhi (Arabic script). Settings already store only the language code, so `zh` and `pa` match the flags' `zh_Hans` and `pa_Arab`.
+- **Fallbacks for Flutter's own strings** (`lib/core/l10n/fallback_localizations.dart`): Flutter has no built-in strings for Javanese, so system texts like "Cancel" and date names use **Indonesian**. Flutter's Panjabi is Gurmukhi script and left to right, so Western Panjabi uses **Urdu** for those texts, which also makes the whole layout right to left. Our own texts are fully translated in both.
+- **Dates and numbers** use the same fallback (`intlLocaleOf(context)`), because `intl` has no Javanese data and would throw.
+- **Fonts for other scripts.** The four app fonts are made for Latin letters (Atkinson Hyperlegible has no Cyrillic or Vietnamese), so the theme adds a Noto fallback for the current language: Noto Naskh Arabic (Arabic, Urdu, Panjabi), Noto Sans Bengali, Devanagari, Malayalam, Tamil, SC, JP, KR, and Noto Sans for Russian and Vietnamese. Only the current language's Noto font is downloaded.
+- **Right to left.** Arabic, Urdu and Western Panjabi mirror the whole app (shelves start on the right, arrows flip). A book spine's title direction now follows the title itself, so an Arabic title reads correctly even when the app is in English.
+- **Long words.** "See all" on a shelf may now wrap (it overflowed at 320 px / 140% in Polish and Tamil).
+- **Tests.** `test/translations_test.dart` checks keys and placeholders in every file, the fallbacks, RTL, the language picker, and opens every main tab, Help and Account in each of the 23 languages on a 320 px phone at 140% text. Two older friends tests used "2 h ago", which becomes "yesterday" just after midnight and failed at night; they now use minutes.

@@ -36,4 +36,4 @@ Checks: `flutter analyze`, `flutter test`, `flutter build web`.
 
 TODO: names (see `kGroupMembers` in `lib/core/constants.dart`).
 
-English and Portuguese texts are reviewed by the team; other languages will be machine translated.
+The app is in 23 languages (pick one with the flag button on the sign-in page or in Settings). English and Portuguese texts are reviewed by the team; the other 21 languages are machine translated, so they may sound a bit stiff in places. Fixes are welcome: edit `lib/l10n/app_<code>.arb` and run `flutter gen-l10n`.

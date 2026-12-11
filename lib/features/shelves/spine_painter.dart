@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart' show Bidi;
+
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
@@ -20,6 +22,11 @@ Color spineColor(SpineStyle style) =>
 /// top and bottom, a hand-drawn motif, the title in vertical text, the
 /// author's last name, plus a bookmark ribbon (Reading) and a heart
 /// (favorite). Spec §8.2.
+/// Titles can be in any script, whatever the app language, so the text
+/// direction comes from the title itself (Arabic or Urdu titles are RTL).
+TextDirection _directionOf(String text) =>
+    Bidi.detectRtlDirectionality(text) ? TextDirection.rtl : TextDirection.ltr;
+
 class SpinePainter extends CustomPainter {
   SpinePainter({
     required this.style,
@@ -124,7 +131,7 @@ class SpinePainter extends CustomPainter {
             fontFamily: fontFamily ?? 'serif',
           ),
         ),
-        textDirection: TextDirection.ltr,
+        textDirection: _directionOf(last),
         maxLines: 1,
         ellipsis: '…',
       )..layout(maxWidth: w - 4);
@@ -204,7 +211,7 @@ class SpinePainter extends CustomPainter {
           height: 1.1,
         ),
       ),
-      textDirection: TextDirection.ltr,
+      textDirection: _directionOf(text),
       maxLines: maxThickness > fontSize * 2.6 ? 2 : 1,
       ellipsis: '…',
       textAlign: TextAlign.center,
