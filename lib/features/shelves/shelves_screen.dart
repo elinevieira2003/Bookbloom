@@ -8,6 +8,7 @@ import '../../core/widgets/data_future_builder.dart';
 import '../../core/widgets/state_views.dart';
 import '../../l10n/generated/app_localizations.dart';
 import '../books/book.dart';
+import '../help/tour/tour_anchor.dart';
 import 'shelf_widget.dart';
 
 /// Home: three shelves, Reading first (most used), then Want to read and
@@ -23,10 +24,13 @@ class ShelvesScreen extends ConsumerWidget {
     return AppScaffold(
       title: l10n.navShelves,
       helpSection: 'shelves',
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: addBook,
-        icon: const Icon(Icons.add_rounded),
-        label: Text(l10n.addBook),
+      floatingActionButton: TourAnchor(
+        id: 'shelves.add',
+        child: FloatingActionButton.extended(
+          onPressed: addBook,
+          icon: const Icon(Icons.add_rounded),
+          label: Text(l10n.addBook),
+        ),
       ),
       body: DataFutureBuilder<List<Book>>(
         load: () => ref.read(bookRepositoryProvider).listBooks(),
@@ -44,11 +48,16 @@ class ShelvesScreen extends ConsumerWidget {
                 BookStatus.want,
                 BookStatus.read,
               ])
-                ShelfWidget(
+                TourAnchor(
                   key: ValueKey(status),
-                  status: status,
-                  books: on(status),
-                  onAddBook: addBook,
+                  id: status == BookStatus.reading
+                      ? 'shelves.shelves'
+                      : 'shelves.${status.name}',
+                  child: ShelfWidget(
+                    status: status,
+                    books: on(status),
+                    onAddBook: addBook,
+                  ),
                 ),
             ],
           );

@@ -14,6 +14,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../focus/focus_session.dart';
 import '../focus/plant_labels.dart';
 import '../focus/plant_painter.dart';
+import '../help/tour/tour_anchor.dart';
 import 'settings_notifier.dart';
 
 /// Settings (spec §8.7): appearance (theme, color, font, text size),
@@ -48,31 +49,37 @@ class SettingsScreen extends ConsumerWidget {
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
           child: ListView(
+            // Build the whole (short) page, so the guided tour can find
+            // and scroll to any part of it.
+            scrollCacheExtent: const ScrollCacheExtent.pixels(4000),
             padding: const EdgeInsets.fromLTRB(16, 0, 16, 32),
             children: [
               heading(l10n.settingsAppearance),
               Text(l10n.settingsThemeMode, style: theme.textTheme.titleSmall),
               const SizedBox(height: 8),
-              SegmentedButton<ThemeMode>(
-                segments: [
-                  ButtonSegment(
-                    value: ThemeMode.system,
-                    icon: const Icon(Icons.brightness_auto_rounded),
-                    label: Text(l10n.themeSystem),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.light,
-                    icon: const Icon(Icons.light_mode_rounded),
-                    label: Text(l10n.themeLight),
-                  ),
-                  ButtonSegment(
-                    value: ThemeMode.dark,
-                    icon: const Icon(Icons.dark_mode_rounded),
-                    label: Text(l10n.themeDark),
-                  ),
-                ],
-                selected: {settings.themeMode},
-                onSelectionChanged: (s) => notifier.setThemeMode(s.first),
+              TourAnchor(
+                id: 'settings.appearance',
+                child: SegmentedButton<ThemeMode>(
+                  segments: [
+                    ButtonSegment(
+                      value: ThemeMode.system,
+                      icon: const Icon(Icons.brightness_auto_rounded),
+                      label: Text(l10n.themeSystem),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.light,
+                      icon: const Icon(Icons.light_mode_rounded),
+                      label: Text(l10n.themeLight),
+                    ),
+                    ButtonSegment(
+                      value: ThemeMode.dark,
+                      icon: const Icon(Icons.dark_mode_rounded),
+                      label: Text(l10n.themeDark),
+                    ),
+                  ],
+                  selected: {settings.themeMode},
+                  onSelectionChanged: (s) => notifier.setThemeMode(s.first),
+                ),
               ),
               label(l10n.settingsColorTheme),
               Wrap(
@@ -158,12 +165,15 @@ class SettingsScreen extends ConsumerWidget {
                 subtitle: Text(l10n.settingsFinishAlertHint),
               ),
               heading(l10n.settingsHelpAbout),
-              ListTile(
-                contentPadding: EdgeInsets.zero,
-                leading: const Icon(Icons.replay_rounded),
-                title: Text(l10n.settingsReplayTutorial),
-                trailing: const Icon(Icons.chevron_right_rounded),
-                onTap: () => context.push('/onboarding?replay=1'),
+              TourAnchor(
+                id: 'settings.replay',
+                child: ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.replay_rounded),
+                  title: Text(l10n.settingsReplayTutorial),
+                  trailing: const Icon(Icons.chevron_right_rounded),
+                  onTap: () => context.push('/onboarding?replay=1'),
+                ),
               ),
               ListTile(
                 contentPadding: EdgeInsets.zero,

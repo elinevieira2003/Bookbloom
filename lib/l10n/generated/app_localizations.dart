@@ -2019,6 +2019,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'See what your friends start, finish and love, and share your own reading.'**
   String get onboarding3Body;
+
+  /// Step counter in the guided tour bubble
+  ///
+  /// In en, this message translates to:
+  /// **'{current} of {total}'**
+  String tourProgress(int current, int total);
+
+  /// No description provided for @tourBack.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get tourBack;
+
+  /// No description provided for @tourDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get tourDone;
+
+  /// No description provided for @tourAddTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a book'**
+  String get tourAddTitle;
+
+  /// No description provided for @tourAddBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Start here: search by title, author or ISBN and put the book on a shelf.'**
+  String get tourAddBody;
+
+  /// No description provided for @tourShelvesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your shelves'**
+  String get tourShelvesTitle;
+
+  /// No description provided for @tourShelvesBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading, Want to read and Read. Tap a book to open it, rate it or move it.'**
+  String get tourShelvesBody;
+
+  /// No description provided for @tourHelpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help on every screen'**
+  String get tourHelpTitle;
+
+  /// No description provided for @tourHelpBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Stuck? The ? button explains the screen you\'re on.'**
+  String get tourHelpBody;
+
+  /// No description provided for @tourAccountTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account'**
+  String get tourAccountTitle;
+
+  /// No description provided for @tourAccountBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap your picture to see your account, create one or log out.'**
+  String get tourAccountBody;
+
+  /// No description provided for @tourFocusTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Read and grow a plant'**
+  String get tourFocusTitle;
+
+  /// No description provided for @tourFocusBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a book and a plant, then tap Start. The plant grows while you read.'**
+  String get tourFocusBody;
+
+  /// No description provided for @tourGardenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your garden'**
+  String get tourGardenTitle;
+
+  /// No description provided for @tourGardenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Every reading session leaves a plant here, with your minutes of the week.'**
+  String get tourGardenBody;
+
+  /// No description provided for @tourFriendsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get tourFriendsTitle;
+
+  /// No description provided for @tourFriendsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Find friends by @username, follow them and see what they\'re reading.'**
+  String get tourFriendsBody;
+
+  /// No description provided for @tourFriendsGuestBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends need an account. Create one here, and your books come with you.'**
+  String get tourFriendsGuestBody;
+
+  /// No description provided for @tourProfileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your profile'**
+  String get tourProfileTitle;
+
+  /// No description provided for @tourProfileBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick your 4 favorite books and see what you read lately.'**
+  String get tourProfileBody;
+
+  /// No description provided for @tourSettingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Make it yours'**
+  String get tourSettingsTitle;
+
+  /// No description provided for @tourSettingsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Change the theme, colors, font and text size.'**
+  String get tourSettingsBody;
+
+  /// No description provided for @tourReplayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'See this again'**
+  String get tourReplayTitle;
+
+  /// No description provided for @tourReplayBody.
+  ///
+  /// In en, this message translates to:
+  /// **'You can replay this tour any time from here. Happy reading!'**
+  String get tourReplayBody;
 }
 
 class _AppLocalizationsDelegate

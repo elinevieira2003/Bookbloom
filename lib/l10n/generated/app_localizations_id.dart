@@ -1133,4 +1133,88 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'Lihat apa yang teman mulai, selesaikan, dan sukai, lalu bagikan bacaanmu sendiri.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current dari $total';
+  }
+
+  @override
+  String get tourBack => 'Kembali';
+
+  @override
+  String get tourDone => 'Selesai';
+
+  @override
+  String get tourAddTitle => 'Tambah buku';
+
+  @override
+  String get tourAddBody =>
+      'Mulai di sini: cari berdasarkan judul, penulis, atau ISBN lalu taruh buku di rak.';
+
+  @override
+  String get tourShelvesTitle => 'Rak kamu';
+
+  @override
+  String get tourShelvesBody =>
+      'Sedang dibaca, Ingin dibaca, dan Sudah dibaca. Ketuk buku untuk membuka, menilai, atau memindahkannya.';
+
+  @override
+  String get tourHelpTitle => 'Bantuan di setiap layar';
+
+  @override
+  String get tourHelpBody =>
+      'Bingung? Tombol ? menjelaskan layar yang sedang kamu buka.';
+
+  @override
+  String get tourAccountTitle => 'Akun kamu';
+
+  @override
+  String get tourAccountBody =>
+      'Ketuk fotomu untuk melihat akun, membuat akun, atau keluar.';
+
+  @override
+  String get tourFocusTitle => 'Baca dan tanam';
+
+  @override
+  String get tourFocusBody =>
+      'Pilih buku dan tanaman, lalu ketuk Mulai. Tanaman tumbuh selama kamu membaca.';
+
+  @override
+  String get tourGardenTitle => 'Kebunmu';
+
+  @override
+  String get tourGardenBody =>
+      'Setiap sesi membaca meninggalkan tanaman di sini, beserta menit bacamu minggu ini.';
+
+  @override
+  String get tourFriendsTitle => 'Teman';
+
+  @override
+  String get tourFriendsBody =>
+      'Cari teman lewat @username, ikuti mereka, dan lihat apa yang mereka baca.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'Fitur teman butuh akun. Buat akun di sini, bukumu ikut pindah.';
+
+  @override
+  String get tourProfileTitle => 'Profilmu';
+
+  @override
+  String get tourProfileBody =>
+      'Pilih 4 buku favoritmu dan lihat bacaan terakhirmu.';
+
+  @override
+  String get tourSettingsTitle => 'Sesuai seleramu';
+
+  @override
+  String get tourSettingsBody => 'Ubah tema, warna, font, dan ukuran teks.';
+
+  @override
+  String get tourReplayTitle => 'Lihat lagi';
+
+  @override
+  String get tourReplayBody =>
+      'Kamu bisa memutar ulang tur ini kapan saja dari sini. Selamat membaca!';
 }

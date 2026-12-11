@@ -11,6 +11,7 @@ import '../../l10n/generated/app_localizations.dart';
 import '../books/book.dart';
 import '../books/book_actions.dart';
 import '../books/book_cover.dart';
+import '../help/tour/tour_anchor.dart';
 import '../settings/settings_notifier.dart';
 import 'focus_session.dart';
 import 'focus_session_notifier.dart';
@@ -213,20 +214,23 @@ class _SetupFormState extends ConsumerState<_SetupForm> {
             const SizedBox(height: 20),
             _StepTitle(number: 3, text: l10n.focusChoosePlant),
             const SizedBox(height: 8),
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                for (final p in PlantType.values) ...[
-                  if (p != PlantType.values.first) const SizedBox(width: 8),
-                  Expanded(
-                    child: _PlantCard(
-                      type: p,
-                      selected: p == _plant,
-                      onTap: () => setState(() => _plant = p),
+            TourAnchor(
+              id: 'focus.plants',
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final p in PlantType.values) ...[
+                    if (p != PlantType.values.first) const SizedBox(width: 8),
+                    Expanded(
+                      child: _PlantCard(
+                        type: p,
+                        selected: p == _plant,
+                        onTap: () => setState(() => _plant = p),
+                      ),
                     ),
-                  ),
+                  ],
                 ],
-              ],
+              ),
             ),
             const SizedBox(height: 24),
             FilledButton.icon(

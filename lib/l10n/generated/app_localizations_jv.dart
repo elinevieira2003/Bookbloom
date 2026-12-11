@@ -1131,4 +1131,88 @@ class AppLocalizationsJv extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'Deleng apa sing diwiwiti, dirampungake, lan disenengi kancamu, lan bagekna wacanmu dhewe.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current saka $total';
+  }
+
+  @override
+  String get tourBack => 'Bali';
+
+  @override
+  String get tourDone => 'Rampung';
+
+  @override
+  String get tourAddTitle => 'Tambah buku';
+
+  @override
+  String get tourAddBody =>
+      'Wiwiti saka kene: goleki miturut judhul, panulis utawa ISBN banjur deleh buku ing rak.';
+
+  @override
+  String get tourShelvesTitle => 'Rakmu';
+
+  @override
+  String get tourShelvesBody =>
+      'Lagi diwaca, Arep diwaca lan Wis diwaca. Tutul buku kanggo mbukak, menehi biji utawa mindhah.';
+
+  @override
+  String get tourHelpTitle => 'Pitulungan ing saben layar';
+
+  @override
+  String get tourHelpBody =>
+      'Bingung? Tombol ? nerangake layar sing lagi kok bukak.';
+
+  @override
+  String get tourAccountTitle => 'Akunmu';
+
+  @override
+  String get tourAccountBody =>
+      'Tutul fotomu kanggo ndeleng akun, gawe akun utawa metu.';
+
+  @override
+  String get tourFocusTitle => 'Maca lan nandur';
+
+  @override
+  String get tourFocusBody =>
+      'Pilih buku lan tanduran, banjur tutul Wiwiti. Tandurane tuwuh nalika kowe maca.';
+
+  @override
+  String get tourGardenTitle => 'Kebonmu';
+
+  @override
+  String get tourGardenBody =>
+      'Saben wektu maca ninggalake tanduran ing kene, uga menit macamu minggu iki.';
+
+  @override
+  String get tourFriendsTitle => 'Kanca';
+
+  @override
+  String get tourFriendsBody =>
+      'Golek kanca liwat @jeneng, tindakake lan deleng apa sing lagi diwaca.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'Fitur kanca butuh akun. Gawe akun ing kene, bukumu melu.';
+
+  @override
+  String get tourProfileTitle => 'Profilmu';
+
+  @override
+  String get tourProfileBody =>
+      'Pilih 4 buku favoritmu lan deleng sing pungkasan kok waca.';
+
+  @override
+  String get tourSettingsTitle => 'Sakarepmu';
+
+  @override
+  String get tourSettingsBody => 'Ganti tema, warna, aksara lan ukuran teks.';
+
+  @override
+  String get tourReplayTitle => 'Delengen maneh';
+
+  @override
+  String get tourReplayBody =>
+      'Kowe bisa mbaleni tur iki kapan wae saka kene. Sugeng maca!';
 }

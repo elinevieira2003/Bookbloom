@@ -1149,4 +1149,87 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'شاهد ما يبدأه أصدقاؤك وما ينهونه وما يحبّونه، وشارك قراءاتك.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current من $total';
+  }
+
+  @override
+  String get tourBack => 'رجوع';
+
+  @override
+  String get tourDone => 'تم';
+
+  @override
+  String get tourAddTitle => 'أضف كتابًا';
+
+  @override
+  String get tourAddBody =>
+      'ابدأ من هنا: ابحث بالعنوان أو المؤلف أو ISBN وضع الكتاب على رف.';
+
+  @override
+  String get tourShelvesTitle => 'رفوفك';
+
+  @override
+  String get tourShelvesBody =>
+      'أقرأ الآن، أريد قراءته، قرأته. اضغط على كتاب لفتحه أو تقييمه أو نقله.';
+
+  @override
+  String get tourHelpTitle => 'مساعدة في كل شاشة';
+
+  @override
+  String get tourHelpBody => 'محتار؟ زر ? يشرح الشاشة التي أنت فيها.';
+
+  @override
+  String get tourAccountTitle => 'حسابك';
+
+  @override
+  String get tourAccountBody =>
+      'اضغط على صورتك لرؤية حسابك أو إنشاء حساب أو تسجيل الخروج.';
+
+  @override
+  String get tourFocusTitle => 'اقرأ وازرع نبتة';
+
+  @override
+  String get tourFocusBody =>
+      'اختر كتابًا ونبتة ثم اضغط ابدأ. تنمو النبتة وأنت تقرأ.';
+
+  @override
+  String get tourGardenTitle => 'حديقتك';
+
+  @override
+  String get tourGardenBody =>
+      'كل جلسة قراءة تترك هنا نبتة، مع دقائق قراءتك هذا الأسبوع.';
+
+  @override
+  String get tourFriendsTitle => 'الأصدقاء';
+
+  @override
+  String get tourFriendsBody =>
+      'ابحث عن أصدقائك عبر @اسم المستخدم وتابعهم وشاهد ما يقرؤونه.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'الأصدقاء يحتاجون إلى حساب. أنشئ حسابًا هنا وستبقى كتبك معك.';
+
+  @override
+  String get tourProfileTitle => 'ملفك الشخصي';
+
+  @override
+  String get tourProfileBody =>
+      'اختر كتبك المفضلة الأربعة وشاهد ما قرأته مؤخرًا.';
+
+  @override
+  String get tourSettingsTitle => 'على ذوقك';
+
+  @override
+  String get tourSettingsBody => 'غيّر المظهر والألوان والخط وحجم النص.';
+
+  @override
+  String get tourReplayTitle => 'شاهد مجددًا';
+
+  @override
+  String get tourReplayBody =>
+      'يمكنك إعادة هذه الجولة في أي وقت من هنا. قراءة ممتعة!';
 }

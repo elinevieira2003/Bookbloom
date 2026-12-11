@@ -11,7 +11,7 @@
 | 7 | Routing with go_router (StatefulShellRoute, auth redirect) | `lib/core/router.dart` | Done |
 | 8 | Animations | Spine pull-out Hero and drop (`lib/features/shelves/book_spine.dart`), heart/star (`rating_widgets.dart`), plant growth, sway and leaf burst (`lib/features/focus/`), follow button, favorite slots | Done; Phase 6 adds tab fade-through and onboarding page transitions |
 | 9 | Cloud Firestore; reads shown with FutureBuilder | `lib/core/widgets/data_future_builder.dart` used by shelves, book details, garden, profile, friends feed | Done |
-| 10 | Help button on every main screen | `lib/core/widgets/help_button.dart` in `AppScaffold`, `lib/features/help/help_screen.dart` (opens at the current screen's topic), onboarding in `onboarding_screen.dart` | Done (Phase 6) |
+| 10 | Help button on every main screen | `lib/core/widgets/help_button.dart` in `AppScaffold`, `lib/features/help/help_screen.dart` (opens at the current screen's topic), onboarding in `onboarding_screen.dart`, guided tour in `lib/features/help/tour/` | Done (Phase 6 + guided tour) |
 | 11 | Responsive (phone, desktop, resized window) | `lib/core/widgets/app_shell.dart`, `lib/core/utils/breakpoints.dart`; two-column Focus, Profile and Friends | Done; Phase 6 tests every main screen, search, details, help and onboarding at 320 px / 140% text |
 | 12 | Code on GitHub | https://github.com/elinevieira2003/Bookbloom | Done |
 | 13 | Published on the web (GitHub Pages) | `.github/workflows/deploy.yml`, live at https://elinevieira2003.github.io/Bookbloom/ | Done |

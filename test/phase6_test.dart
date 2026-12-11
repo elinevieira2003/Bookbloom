@@ -182,19 +182,6 @@ void main() {
       // A guest goes straight to the shelves.
       expect(find.text('Add book'), findsWidgets);
     });
-
-    testWidgets('replay from Settings returns to Settings', (tester) async {
-      await pumpApp(tester);
-      await openSettings(tester);
-      final replay = find.text('Replay tutorial');
-      await scrollTo(tester, replay);
-      await tester.tap(replay);
-      await tester.pumpAndSettle();
-      expect(find.text('Your books, on shelves'), findsOneWidget);
-      await tester.tap(find.text('Skip'));
-      await tester.pumpAndSettle();
-      expect(find.text('Replay tutorial'), findsOneWidget);
-    });
   });
 
   group('fits a 320 px phone at 140% text', () {

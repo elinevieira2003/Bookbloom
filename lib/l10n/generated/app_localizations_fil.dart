@@ -1150,4 +1150,89 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'Tingnan kung ano ang sinisimulan, tinatapos at minamahal ng mga kaibigan mo, at ibahagi ang sarili mong binabasa.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current sa $total';
+  }
+
+  @override
+  String get tourBack => 'Bumalik';
+
+  @override
+  String get tourDone => 'Tapos na';
+
+  @override
+  String get tourAddTitle => 'Magdagdag ng libro';
+
+  @override
+  String get tourAddBody =>
+      'Magsimula rito: maghanap ayon sa pamagat, may-akda o ISBN at ilagay ang libro sa isang istante.';
+
+  @override
+  String get tourShelvesTitle => 'Ang iyong mga istante';
+
+  @override
+  String get tourShelvesBody =>
+      'Binabasa, Gustong basahin at Nabasa na. I-tap ang libro para buksan, i-rate o ilipat.';
+
+  @override
+  String get tourHelpTitle => 'Tulong sa bawat screen';
+
+  @override
+  String get tourHelpBody =>
+      'May tanong? Ipinapaliwanag ng button na ? ang screen na nasa iyo.';
+
+  @override
+  String get tourAccountTitle => 'Ang iyong account';
+
+  @override
+  String get tourAccountBody =>
+      'I-tap ang iyong larawan para makita ang account, gumawa ng isa o mag-log out.';
+
+  @override
+  String get tourFocusTitle => 'Magbasa at magtanim';
+
+  @override
+  String get tourFocusBody =>
+      'Pumili ng libro at halaman, saka i-tap ang Simulan. Lumalaki ang halaman habang nagbabasa ka.';
+
+  @override
+  String get tourGardenTitle => 'Ang iyong hardin';
+
+  @override
+  String get tourGardenBody =>
+      'Bawat pagbabasa ay nag-iiwan ng halaman dito, kasama ang minuto mo ngayong linggo.';
+
+  @override
+  String get tourFriendsTitle => 'Mga kaibigan';
+
+  @override
+  String get tourFriendsBody =>
+      'Hanapin ang mga kaibigan sa @username, i-follow sila at tingnan ang binabasa nila.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'Kailangan ng account para sa mga kaibigan. Gumawa rito, at sasama ang mga libro mo.';
+
+  @override
+  String get tourProfileTitle => 'Ang iyong profile';
+
+  @override
+  String get tourProfileBody =>
+      'Piliin ang 4 na paborito mong libro at tingnan ang huli mong nabasa.';
+
+  @override
+  String get tourSettingsTitle => 'Ayon sa gusto mo';
+
+  @override
+  String get tourSettingsBody =>
+      'Palitan ang tema, kulay, font at laki ng teksto.';
+
+  @override
+  String get tourReplayTitle => 'Ulitin ito';
+
+  @override
+  String get tourReplayBody =>
+      'Mauulit mo ang tour na ito anumang oras mula rito. Masayang pagbabasa!';
 }

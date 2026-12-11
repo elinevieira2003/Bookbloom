@@ -18,6 +18,7 @@ import '../auth/guest_card.dart';
 import '../books/book_cover.dart';
 import '../books/rating_widgets.dart';
 import '../focus/focus_session_notifier.dart';
+import '../help/tour/tour_anchor.dart';
 import '../profile/user_profile.dart';
 import '../settings/settings_notifier.dart';
 import 'follow_repository.dart';
@@ -40,9 +41,12 @@ class FriendsScreen extends ConsumerWidget {
           ? ListView(
               padding: const EdgeInsets.all(16),
               children: [
-                GuestAccountCard(
-                  title: l10n.friendsGuestTitle,
-                  message: l10n.friendsGuestBody,
+                TourAnchor(
+                  id: 'friends.main',
+                  child: GuestAccountCard(
+                    title: l10n.friendsGuestTitle,
+                    message: l10n.friendsGuestBody,
+                  ),
                 ),
               ],
             )
@@ -104,26 +108,29 @@ class _FriendsBodyState extends ConsumerState<_FriendsBody> {
     final wide = windowSizeOf(context) == WindowSize.expanded;
 
     final find = <Widget>[
-      TextField(
-        controller: _search,
-        focusNode: _searchFocus,
-        onChanged: _onChanged,
-        onSubmitted: _run,
-        textInputAction: TextInputAction.search,
-        decoration: InputDecoration(
-          prefixIcon: const Icon(Icons.person_search_rounded),
-          hintText: l10n.friendsSearchHint,
-          border: const OutlineInputBorder(),
-          suffixIcon: _query.isEmpty
-              ? null
-              : IconButton(
-                  tooltip: l10n.clearSearch,
-                  icon: const Icon(Icons.close_rounded),
-                  onPressed: () {
-                    _search.clear();
-                    _run('');
-                  },
-                ),
+      TourAnchor(
+        id: 'friends.main',
+        child: TextField(
+          controller: _search,
+          focusNode: _searchFocus,
+          onChanged: _onChanged,
+          onSubmitted: _run,
+          textInputAction: TextInputAction.search,
+          decoration: InputDecoration(
+            prefixIcon: const Icon(Icons.person_search_rounded),
+            hintText: l10n.friendsSearchHint,
+            border: const OutlineInputBorder(),
+            suffixIcon: _query.isEmpty
+                ? null
+                : IconButton(
+                    tooltip: l10n.clearSearch,
+                    icon: const Icon(Icons.close_rounded),
+                    onPressed: () {
+                      _search.clear();
+                      _run('');
+                    },
+                  ),
+          ),
         ),
       ),
       if (_results != null)

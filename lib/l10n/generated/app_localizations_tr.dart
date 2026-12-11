@@ -1137,4 +1137,89 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'Arkadaşlarının neye başladığını, neyi bitirdiğini ve neyi sevdiğini gör, kendi okumalarını paylaş.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current / $total';
+  }
+
+  @override
+  String get tourBack => 'Geri';
+
+  @override
+  String get tourDone => 'Bitti';
+
+  @override
+  String get tourAddTitle => 'Kitap ekle';
+
+  @override
+  String get tourAddBody =>
+      'Buradan başla: başlık, yazar veya ISBN ile ara ve kitabı bir rafa koy.';
+
+  @override
+  String get tourShelvesTitle => 'Rafların';
+
+  @override
+  String get tourShelvesBody =>
+      'Okuyorum, Okumak istiyorum ve Okudum. Bir kitaba dokunarak aç, puan ver veya taşı.';
+
+  @override
+  String get tourHelpTitle => 'Her ekranda yardım';
+
+  @override
+  String get tourHelpBody =>
+      'Emin değil misin? ? düğmesi bulunduğun ekranı anlatır.';
+
+  @override
+  String get tourAccountTitle => 'Hesabın';
+
+  @override
+  String get tourAccountBody =>
+      'Hesabını görmek, hesap açmak veya çıkış yapmak için fotoğrafına dokun.';
+
+  @override
+  String get tourFocusTitle => 'Oku ve bitki yetiştir';
+
+  @override
+  String get tourFocusBody =>
+      'Bir kitap ve bir bitki seç, sonra Başla\'ya dokun. Sen okudukça bitki büyür.';
+
+  @override
+  String get tourGardenTitle => 'Bahçen';
+
+  @override
+  String get tourGardenBody =>
+      'Her okuma burada bir bitki bırakır; haftalık dakikaların da burada.';
+
+  @override
+  String get tourFriendsTitle => 'Arkadaşlar';
+
+  @override
+  String get tourFriendsBody =>
+      'Arkadaşlarını @kullanıcıadı ile bul, takip et ve ne okuduklarını gör.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'Arkadaşlar için hesap gerekir. Buradan bir hesap aç, kitapların seninle gelir.';
+
+  @override
+  String get tourProfileTitle => 'Profilin';
+
+  @override
+  String get tourProfileBody =>
+      'En sevdiğin 4 kitabı seç ve son okuduklarını gör.';
+
+  @override
+  String get tourSettingsTitle => 'Sana göre';
+
+  @override
+  String get tourSettingsBody =>
+      'Temayı, renkleri, yazı tipini ve metin boyutunu değiştir.';
+
+  @override
+  String get tourReplayTitle => 'Yeniden izle';
+
+  @override
+  String get tourReplayBody =>
+      'Bu turu istediğin zaman buradan tekrar izleyebilirsin. Keyifli okumalar!';
 }

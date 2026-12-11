@@ -691,5 +691,40 @@
   "onboarding2Title": "Grow plants while you read",
   "onboarding2Body": "Start the focus timer, pick a flower, bush or tree, and watch it grow. Every plant goes to your garden.",
   "onboarding3Title": "Follow your friends",
-  "onboarding3Body": "See what your friends start, finish and love, and share your own reading."
+  "onboarding3Body": "See what your friends start, finish and love, and share your own reading.",
+  "tourProgress": "{current} of {total}",
+  "tourBack": "Back",
+  "tourDone": "Done",
+  "tourAddTitle": "Add a book",
+  "tourAddBody": "Start here: search by title, author or ISBN and put the book on a shelf.",
+  "tourShelvesTitle": "Your shelves",
+  "tourShelvesBody": "Reading, Want to read and Read. Tap a book to open it, rate it or move it.",
+  "tourHelpTitle": "Help on every screen",
+  "tourHelpBody": "Stuck? The ? button explains the screen you're on.",
+  "tourAccountTitle": "Your account",
+  "tourAccountBody": "Tap your picture to see your account, create one or log out.",
+  "tourFocusTitle": "Read and grow a plant",
+  "tourFocusBody": "Pick a book and a plant, then tap Start. The plant grows while you read.",
+  "tourGardenTitle": "Your garden",
+  "tourGardenBody": "Every reading session leaves a plant here, with your minutes of the week.",
+  "tourFriendsTitle": "Friends",
+  "tourFriendsBody": "Find friends by @username, follow them and see what they're reading.",
+  "tourFriendsGuestBody": "Friends need an account. Create one here, and your books come with you.",
+  "tourProfileTitle": "Your profile",
+  "tourProfileBody": "Pick your 4 favorite books and see what you read lately.",
+  "tourSettingsTitle": "Make it yours",
+  "tourSettingsBody": "Change the theme, colors, font and text size.",
+  "tourReplayTitle": "See this again",
+  "tourReplayBody": "You can replay this tour any time from here. Happy reading!",
+  "@tourProgress": {
+    "description": "Step counter in the guided tour bubble",
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  }
 }

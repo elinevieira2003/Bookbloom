@@ -1154,4 +1154,89 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'Zobacz, co znajomi zaczynają, kończą i kochają, i dziel się swoimi lekturami.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current z $total';
+  }
+
+  @override
+  String get tourBack => 'Wstecz';
+
+  @override
+  String get tourDone => 'Gotowe';
+
+  @override
+  String get tourAddTitle => 'Dodaj książkę';
+
+  @override
+  String get tourAddBody =>
+      'Zacznij tutaj: szukaj po tytule, autorze lub ISBN i postaw książkę na półce.';
+
+  @override
+  String get tourShelvesTitle => 'Twoje półki';
+
+  @override
+  String get tourShelvesBody =>
+      'Czytam, Chcę przeczytać i Przeczytane. Dotknij książki, aby ją otworzyć, ocenić lub przenieść.';
+
+  @override
+  String get tourHelpTitle => 'Pomoc na każdym ekranie';
+
+  @override
+  String get tourHelpBody =>
+      'Masz wątpliwości? Przycisk ? wyjaśnia ekran, na którym jesteś.';
+
+  @override
+  String get tourAccountTitle => 'Twoje konto';
+
+  @override
+  String get tourAccountBody =>
+      'Dotknij zdjęcia, aby zobaczyć konto, założyć je lub się wylogować.';
+
+  @override
+  String get tourFocusTitle => 'Czytaj i hoduj roślinę';
+
+  @override
+  String get tourFocusBody =>
+      'Wybierz książkę i roślinę, a potem dotknij Start. Roślina rośnie, gdy czytasz.';
+
+  @override
+  String get tourGardenTitle => 'Twój ogród';
+
+  @override
+  String get tourGardenBody =>
+      'Każda sesja czytania zostawia tu roślinę, razem z minutami z tego tygodnia.';
+
+  @override
+  String get tourFriendsTitle => 'Znajomi';
+
+  @override
+  String get tourFriendsBody =>
+      'Znajdź znajomych po @nazwie, obserwuj ich i zobacz, co czytają.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'Znajomi wymagają konta. Załóż je tutaj, a twoje książki zostaną z tobą.';
+
+  @override
+  String get tourProfileTitle => 'Twój profil';
+
+  @override
+  String get tourProfileBody =>
+      'Wybierz 4 ulubione książki i zobacz, co ostatnio przeczytałeś.';
+
+  @override
+  String get tourSettingsTitle => 'Po swojemu';
+
+  @override
+  String get tourSettingsBody =>
+      'Zmień motyw, kolory, czcionkę i rozmiar tekstu.';
+
+  @override
+  String get tourReplayTitle => 'Zobacz ponownie';
+
+  @override
+  String get tourReplayBody =>
+      'Możesz w każdej chwili powtórzyć tę wycieczkę stąd. Miłego czytania!';
 }

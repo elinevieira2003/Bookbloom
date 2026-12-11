@@ -6,6 +6,7 @@ import 'core/l10n/fallback_localizations.dart';
 import 'core/router.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/messenger.dart';
+import 'features/help/tour/tour_overlay.dart';
 import 'features/settings/settings_notifier.dart';
 import 'features/settings/settings_sync.dart';
 import 'l10n/generated/app_localizations.dart';
@@ -50,7 +51,7 @@ class BookbloomApp extends ConsumerWidget {
               (device * settings.textScale).clamp(0.85, 2.0),
             ),
           ),
-          child: child!,
+          child: TourHost(child: child!),
         );
       },
     );

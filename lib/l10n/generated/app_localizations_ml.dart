@@ -1149,4 +1149,87 @@ class AppLocalizationsMl extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'സുഹൃത്തുക്കൾ തുടങ്ങുന്നതും പൂർത്തിയാക്കുന്നതും ഇഷ്ടപ്പെടുന്നതും കാണൂ, നിങ്ങളുടെ വായനയും പങ്കിടൂ.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$total ൽ $current';
+  }
+
+  @override
+  String get tourBack => 'പിന്നോട്ട്';
+
+  @override
+  String get tourDone => 'കഴിഞ്ഞു';
+
+  @override
+  String get tourAddTitle => 'പുസ്തകം ചേർക്കുക';
+
+  @override
+  String get tourAddBody =>
+      'ഇവിടെ തുടങ്ങൂ: പേര്, എഴുത്തുകാരൻ അല്ലെങ്കിൽ ISBN വഴി തിരഞ്ഞ് പുസ്തകം ഷെൽഫിൽ വെക്കൂ.';
+
+  @override
+  String get tourShelvesTitle => 'നിങ്ങളുടെ ഷെൽഫുകൾ';
+
+  @override
+  String get tourShelvesBody =>
+      'വായിക്കുന്നു, വായിക്കണം, വായിച്ചു. പുസ്തകത്തിൽ തൊട്ട് തുറക്കാം, റേറ്റ് ചെയ്യാം, മാറ്റാം.';
+
+  @override
+  String get tourHelpTitle => 'എല്ലാ സ്ക്രീനിലും സഹായം';
+
+  @override
+  String get tourHelpBody => 'സംശയമുണ്ടോ? ? ബട്ടൺ ഈ സ്ക്രീൻ വിശദീകരിക്കും.';
+
+  @override
+  String get tourAccountTitle => 'നിങ്ങളുടെ അക്കൗണ്ട്';
+
+  @override
+  String get tourAccountBody =>
+      'ചിത്രത്തിൽ തൊട്ട് അക്കൗണ്ട് കാണാം, പുതിയത് ഉണ്ടാക്കാം, ലോഗ് ഔട്ട് ചെയ്യാം.';
+
+  @override
+  String get tourFocusTitle => 'വായിക്കൂ, ചെടി വളർത്തൂ';
+
+  @override
+  String get tourFocusBody =>
+      'ഒരു പുസ്തകവും ചെടിയും തിരഞ്ഞെടുത്ത് തുടങ്ങുക അമർത്തൂ. വായിക്കുമ്പോൾ ചെടി വളരും.';
+
+  @override
+  String get tourGardenTitle => 'നിങ്ങളുടെ തോട്ടം';
+
+  @override
+  String get tourGardenBody =>
+      'ഓരോ വായനയും ഇവിടെ ഒരു ചെടി ബാക്കിവെക്കും, ഈ ആഴ്ചയിലെ മിനിറ്റുകളും.';
+
+  @override
+  String get tourFriendsTitle => 'സുഹൃത്തുക്കൾ';
+
+  @override
+  String get tourFriendsBody =>
+      '@ഉപയോക്തൃനാമം വഴി സുഹൃത്തുക്കളെ കണ്ടെത്തി ഫോളോ ചെയ്ത് അവർ എന്ത് വായിക്കുന്നു എന്ന് കാണൂ.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'സുഹൃത്തുക്കൾക്ക് അക്കൗണ്ട് വേണം. ഇവിടെ ഉണ്ടാക്കൂ, പുസ്തകങ്ങൾ കൂടെ വരും.';
+
+  @override
+  String get tourProfileTitle => 'നിങ്ങളുടെ പ്രൊഫൈൽ';
+
+  @override
+  String get tourProfileBody =>
+      'ഇഷ്ടപ്പെട്ട 4 പുസ്തകങ്ങൾ തിരഞ്ഞെടുത്ത് അടുത്തിടെ വായിച്ചവ കാണൂ.';
+
+  @override
+  String get tourSettingsTitle => 'നിങ്ങളുടെ രീതിയിൽ';
+
+  @override
+  String get tourSettingsBody => 'തീം, നിറങ്ങൾ, ഫോണ്ട്, അക്ഷരവലിപ്പം മാറ്റൂ.';
+
+  @override
+  String get tourReplayTitle => 'വീണ്ടും കാണുക';
+
+  @override
+  String get tourReplayBody =>
+      'ഈ ടൂർ എപ്പോൾ വേണമെങ്കിലും ഇവിടെനിന്ന് വീണ്ടും കാണാം. സന്തോഷകരമായ വായന!';
 }

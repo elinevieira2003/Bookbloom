@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../features/focus/focus_running_pill.dart';
+import '../../features/help/tour/tour_anchor.dart';
 import '../utils/breakpoints.dart';
 import 'account_button.dart';
 import 'help_button.dart';
@@ -32,8 +33,11 @@ class AppScaffold extends StatelessWidget {
         title: Text(title),
         actions: [
           if (showFocusPill) const FocusRunningPill(),
-          HelpButton(section: helpSection),
-          const AccountButton(),
+          TourAnchor(
+            id: 'help.$helpSection',
+            child: HelpButton(section: helpSection),
+          ),
+          TourAnchor(id: 'account.$helpSection', child: const AccountButton()),
           const SizedBox(width: 8),
         ],
       ),

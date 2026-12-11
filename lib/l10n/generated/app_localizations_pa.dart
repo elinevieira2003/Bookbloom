@@ -1134,4 +1134,87 @@ class AppLocalizationsPa extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'ویکھو یار کیہ شروع کردے، مکاؤندے تے پسند کردے نیں، تے اپنی پڑھائی شیئر کرو۔';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$total وچوں $current';
+  }
+
+  @override
+  String get tourBack => 'پچھے';
+
+  @override
+  String get tourDone => 'مکمل';
+
+  @override
+  String get tourAddTitle => 'کتاب جوڑو';
+
+  @override
+  String get tourAddBody =>
+      'ایتھوں شروع کرو: سرلیکھ، لکھاری یا ISBN نال لبھو تے کتاب شیلف تے رکھو۔';
+
+  @override
+  String get tourShelvesTitle => 'تہاڈے شیلف';
+
+  @override
+  String get tourShelvesBody =>
+      'پڑھ رہے، پڑھنی اے تے پڑھ لئی۔ کتاب تے ٹیپ کر کے کھولو، ریٹنگ دیو یا بدلو۔';
+
+  @override
+  String get tourHelpTitle => 'ہر سکرین تے مدد';
+
+  @override
+  String get tourHelpBody => 'الجھن اے؟ ? بٹن ایس سکرین بارے دسدا اے۔';
+
+  @override
+  String get tourAccountTitle => 'تہاڈا کھاتہ';
+
+  @override
+  String get tourAccountBody =>
+      'اپنی تصویر تے ٹیپ کر کے کھاتہ ویکھو، نواں بناؤ یا باہر نکلو۔';
+
+  @override
+  String get tourFocusTitle => 'پڑھو تے بوٹا اگاؤ';
+
+  @override
+  String get tourFocusBody =>
+      'کتاب تے بوٹا چنو، فیر شروع تے ٹیپ کرو۔ پڑھدیاں بوٹا وددا اے۔';
+
+  @override
+  String get tourGardenTitle => 'تہاڈا باغ';
+
+  @override
+  String get tourGardenBody =>
+      'ہر واری پڑھن نال ایتھے اک بوٹا لگدا اے، ایس ہفتے دے منٹ وی۔';
+
+  @override
+  String get tourFriendsTitle => 'یار';
+
+  @override
+  String get tourFriendsBody =>
+      '@یوزرنیم نال یار لبھو، فالو کرو تے ویکھو اوہ کی پڑھ رہے نیں۔';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'یاراں لئی کھاتہ چاہیدا اے۔ ایتھے بناؤ، تہاڈیاں کتاباں نال رہن گیاں۔';
+
+  @override
+  String get tourProfileTitle => 'تہاڈی پروفائل';
+
+  @override
+  String get tourProfileBody =>
+      'اپنیاں 4 پسندیدہ کتاباں چنو تے حالیہ پڑھیاں ویکھو۔';
+
+  @override
+  String get tourSettingsTitle => 'اپنی مرضی نال';
+
+  @override
+  String get tourSettingsBody => 'تھیم، رنگ، فونٹ تے لکھت دا سائز بدلو۔';
+
+  @override
+  String get tourReplayTitle => 'فیر ویکھو';
+
+  @override
+  String get tourReplayBody =>
+      'ایہ ٹور تسی جدوں چاہو ایتھوں فیر ویکھ سکدے او۔ چنگا پڑھو!';
 }

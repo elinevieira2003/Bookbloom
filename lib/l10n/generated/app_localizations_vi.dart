@@ -1128,4 +1128,88 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get onboarding3Body =>
       'Xem bạn bè bắt đầu, đọc xong và yêu thích gì, và chia sẻ việc đọc của chính bạn.';
+
+  @override
+  String tourProgress(int current, int total) {
+    return '$current/$total';
+  }
+
+  @override
+  String get tourBack => 'Quay lại';
+
+  @override
+  String get tourDone => 'Xong';
+
+  @override
+  String get tourAddTitle => 'Thêm sách';
+
+  @override
+  String get tourAddBody =>
+      'Bắt đầu ở đây: tìm theo tên sách, tác giả hoặc ISBN rồi đặt sách lên kệ.';
+
+  @override
+  String get tourShelvesTitle => 'Kệ sách của bạn';
+
+  @override
+  String get tourShelvesBody =>
+      'Đang đọc, Muốn đọc và Đã đọc. Chạm vào sách để mở, chấm điểm hoặc chuyển kệ.';
+
+  @override
+  String get tourHelpTitle => 'Trợ giúp ở mọi màn hình';
+
+  @override
+  String get tourHelpBody =>
+      'Còn thắc mắc? Nút ? giải thích màn hình bạn đang xem.';
+
+  @override
+  String get tourAccountTitle => 'Tài khoản của bạn';
+
+  @override
+  String get tourAccountBody =>
+      'Chạm vào ảnh để xem tài khoản, tạo tài khoản hoặc đăng xuất.';
+
+  @override
+  String get tourFocusTitle => 'Đọc và trồng cây';
+
+  @override
+  String get tourFocusBody =>
+      'Chọn sách và cây rồi chạm Bắt đầu. Cây lớn dần khi bạn đọc.';
+
+  @override
+  String get tourGardenTitle => 'Khu vườn của bạn';
+
+  @override
+  String get tourGardenBody =>
+      'Mỗi lần đọc để lại một cây ở đây, cùng số phút đọc trong tuần.';
+
+  @override
+  String get tourFriendsTitle => 'Bạn bè';
+
+  @override
+  String get tourFriendsBody =>
+      'Tìm bạn bằng @tên, theo dõi và xem họ đang đọc gì.';
+
+  @override
+  String get tourFriendsGuestBody =>
+      'Tính năng bạn bè cần tài khoản. Tạo ở đây, sách của bạn vẫn được giữ.';
+
+  @override
+  String get tourProfileTitle => 'Hồ sơ của bạn';
+
+  @override
+  String get tourProfileBody =>
+      'Chọn 4 cuốn sách yêu thích và xem những gì bạn đọc gần đây.';
+
+  @override
+  String get tourSettingsTitle => 'Theo ý bạn';
+
+  @override
+  String get tourSettingsBody => 'Đổi giao diện, màu sắc, phông chữ và cỡ chữ.';
+
+  @override
+  String get tourReplayTitle => 'Xem lại';
+
+  @override
+  String get tourReplayBody =>
+      'Bạn có thể xem lại hướng dẫn này bất cứ lúc nào tại đây. Chúc đọc vui!';
 }
