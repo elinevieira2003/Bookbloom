@@ -23,9 +23,7 @@ class AppLanguage {
   final bool isRtl;
 }
 
-/// All 23 languages the app will support. Only those with an ARB file
-/// (see [AppLocalizations.supportedLocales]) are offered for now;
-/// the rest are added in Phase 7.
+/// All 23 languages of the app (spec §11), each with its own ARB file.
 const List<AppLanguage> kAllLanguages = [
   AppLanguage(Locale('ar'), 'SA', 'العربية', 'Arabic', isRtl: true),
   AppLanguage(Locale('bn'), 'BD', 'বাংলা', 'Bengali'),
@@ -63,7 +61,7 @@ const List<AppLanguage> kAllLanguages = [
   AppLanguage(Locale('vi'), 'VN', 'Tiếng Việt', 'Vietnamese'),
 ];
 
-/// Languages that currently have translations.
+/// Languages that have translations (all 23; a test checks this).
 List<AppLanguage> get availableLanguages => kAllLanguages
     .where(
       (l) => AppLocalizations.supportedLocales.any(

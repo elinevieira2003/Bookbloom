@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/fallback_localizations.dart';
 import '../../core/data/data_providers.dart';
 import '../../core/utils/breakpoints.dart';
 import '../../core/utils/motion.dart';
@@ -288,7 +289,7 @@ class _StatsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final locale = Localizations.localeOf(context).toString();
+    final locale = intlLocaleOf(context);
     final hours = NumberFormat.decimalPatternDigits(
       locale: locale,
       decimalDigits: data.focusMinutes % 60 == 0 ? 0 : 1,

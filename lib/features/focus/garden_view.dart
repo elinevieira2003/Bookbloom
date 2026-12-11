@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/fallback_localizations.dart';
 import '../../core/data/data_providers.dart';
 import '../../core/theme/palette.dart';
 import '../../core/utils/motion.dart';
@@ -164,7 +165,7 @@ class _PlantTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final date = DateFormat.yMMMd(Localizations.localeOf(context).toString())
+    final date = DateFormat.yMMMd(intlLocaleOf(context))
         .format(session.endedAt);
     final name = plantName(l10n, session.plantType);
     final label = l10n.gardenPlantLabel(name, date, session.bookTitle);
@@ -230,7 +231,7 @@ class _PlantTile extends StatelessWidget {
   void _showDetails(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final date = DateFormat.yMMMMd(Localizations.localeOf(context).toString())
+    final date = DateFormat.yMMMMd(intlLocaleOf(context))
         .add_jm()
         .format(session.endedAt);
     final name = plantName(l10n, session.plantType);

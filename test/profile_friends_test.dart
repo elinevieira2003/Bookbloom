@@ -53,7 +53,9 @@ Future<void> seedLeo(FakeFirebaseFirestore db) async {
     'bookTitle': 'Dune',
     'rating': 4.5,
     'createdAt': Timestamp.fromDate(
-      DateTime.now().subtract(const Duration(hours: 2)),
+      // Minutes, not hours: "2 h ago" turns into "yesterday" just after
+      // midnight and made this test fail at night.
+      DateTime.now().subtract(const Duration(minutes: 20)),
     ),
   });
 }
@@ -181,12 +183,12 @@ void main() {
       ),
       findsOneWidget,
     );
-    expect(find.text('2 h ago'), findsOneWidget);
+    expect(find.text('20 min ago'), findsOneWidget);
 
     // Clear the search, then tap the feed row → Leo's profile.
     await tester.tap(find.byTooltip('Clear search'));
     await frames(tester);
-    await tester.tap(find.text('2 h ago'));
+    await tester.tap(find.text('20 min ago'));
     await frames(tester, 1200);
     expect(find.text('@leo_reads'), findsWidgets);
     expect(find.text('Following'), findsOneWidget);
@@ -321,19 +323,19 @@ void main() {
     // Leo follows Ana (as his app would write it).
     await db.doc('users/$leoUid/following/$me').set({
       'followedAt': Timestamp.fromDate(
-        DateTime.now().subtract(const Duration(hours: 3)),
+        DateTime.now().subtract(const Duration(minutes: 30)),
       ),
     });
     await db.doc('users/$me/followers/$leoUid').set({
       'followedAt': Timestamp.fromDate(
-        DateTime.now().subtract(const Duration(hours: 3)),
+        DateTime.now().subtract(const Duration(minutes: 30)),
       ),
     });
     await open(tester, 'Friends');
 
     expect(find.text('New followers'), findsOneWidget);
     expect(find.text('@leo_reads'), findsOneWidget);
-    expect(find.text('Started following you · 3 h ago'), findsOneWidget);
+    expect(find.text('Started following you · 30 min ago'), findsOneWidget);
     expect(find.text('Followers (1)'), findsOneWidget);
     expect(find.text('Following (0)'), findsOneWidget);
 

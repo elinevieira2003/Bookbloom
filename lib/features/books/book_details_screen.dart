@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../core/l10n/fallback_localizations.dart';
 import '../../core/data/data_providers.dart';
 import '../../core/utils/breakpoints.dart';
 import '../../core/widgets/data_future_builder.dart';
@@ -357,7 +358,7 @@ class _SessionHistory extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final date = DateFormat.yMMMd(Localizations.localeOf(context).toString());
+    final date = DateFormat.yMMMd(intlLocaleOf(context));
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [

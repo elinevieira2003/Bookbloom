@@ -47,6 +47,9 @@ void main() {
     await scrollTo(tester, find.text('English'));
     await tester.tap(find.text('English'));
     await tester.pumpAndSettle();
+    // 23 languages: search to bring Portuguese into view.
+    await tester.enterText(find.byType(TextField).last, 'portu');
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Português'));
     await tester.pumpAndSettle();
     expect(find.text('Ajustes'), findsWidgets);

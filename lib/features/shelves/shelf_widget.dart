@@ -120,9 +120,13 @@ class _ShelfWidgetState extends ConsumerState<ShelfWidget> {
                 ),
               ),
               if (books.isNotEmpty)
-                TextButton(
-                  onPressed: () => context.push('/shelves/${status.name}'),
-                  child: Text(l10n.seeAll),
+                // Flexible: "See all" is long in some languages (Polish,
+                // Tamil) and may wrap at large text sizes.
+                Flexible(
+                  child: TextButton(
+                    onPressed: () => context.push('/shelves/${status.name}'),
+                    child: Text(l10n.seeAll, textAlign: TextAlign.end),
+                  ),
                 ),
             ],
           ),

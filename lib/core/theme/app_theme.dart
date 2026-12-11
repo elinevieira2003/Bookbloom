@@ -26,10 +26,15 @@ abstract final class AppTheme {
     );
   }
 
-  static ThemeData light(SeedPreset seed, AppFont font) =>
-      _build(lightScheme(seed), font);
+  /// [languageCode] picks the Noto fallback font for scripts like Arabic,
+  /// Devanagari or CJK (see [scriptFallbackFamily]).
+  static ThemeData light(
+    SeedPreset seed,
+    AppFont font, [
+    String? languageCode,
+  ]) => _build(lightScheme(seed), font, languageCode);
 
-  static ThemeData dark(SeedPreset seed, AppFont font) {
+  static ThemeData dark(SeedPreset seed, AppFont font, [String? languageCode]) {
     final scheme =
         ColorScheme.fromSeed(
           seedColor: seed.color,
@@ -42,17 +47,21 @@ abstract final class AppTheme {
           surfaceContainerHigh: BrandColors.darkSurfaceHigh,
           onSurface: BrandColors.cream,
         );
-    return _build(scheme, font);
+    return _build(scheme, font, languageCode);
   }
 
-  static ThemeData _build(ColorScheme scheme, AppFont font) {
+  static ThemeData _build(
+    ColorScheme scheme,
+    AppFont font,
+    String? languageCode,
+  ) {
     final base = ThemeData(colorScheme: scheme, useMaterial3: true);
     final shape = RoundedRectangleBorder(
       borderRadius: BorderRadius.circular(radius),
     );
     return base.copyWith(
       scaffoldBackgroundColor: scheme.surface,
-      textTheme: buildTextTheme(base.textTheme, font),
+      textTheme: buildTextTheme(base.textTheme, font, languageCode),
       cardTheme: CardThemeData(
         shape: shape,
         elevation: 1,
