@@ -4,8 +4,8 @@ Small choices made where the spec was open. Newest last.
 
 ## Phase 0
 
-- **App name is a placeholder.** `kAppName = 'Bookbloom'` in `lib/core/constants.dart`
-  (the spec's working title is "Shelf & Sprout"). Also change it in `web/index.html`,
+- **App name.** `kAppName = 'Bookbloom'` in `lib/core/constants.dart`
+  (the spec's working title was "Shelf & Sprout"; the team confirmed Bookbloom in Phase 8). Also change it in `web/index.html`,
   `web/manifest.json` and `android/app/src/main/AndroidManifest.xml` if renamed.
 - **Flutter 3.50 uses `package:material_ui`.** Material was moved out of the core
   framework into the `material_ui` package, so the code imports
@@ -209,3 +209,13 @@ Small choices made where the spec was open. Newest last.
 - Settings builds its whole list up front (`scrollCacheExtent`) so the tour can reach "Replay tutorial" at the bottom.
 - Tests turn the automatic start off (`tourAutoStartProvider`) except in `test/tour_test.dart`.
 - Strings are in all 23 languages; besides en and pt they are machine translations, like the rest.
+
+## Phase 8: Deploy and docs
+
+- **The deploy itself was already done** (PR 6): every push to `main` builds and publishes the site. Phase 8 adds `flutter analyze` to it, so a warning stops a deploy the same way a failing test does.
+- **New "Checks" workflow on pull requests** runs analyze, tests and a release web build without publishing, so the team sees a problem before merging instead of after.
+- **Flutter version in CI is "stable"**, not pinned, like the spec asks. If a future stable release breaks the build, pin `flutter-version` in both workflows.
+- **No `BOOKS_API_KEY` secret.** The team chose to keep the Google Books key in the code (public repo), restricted to `localhost:5000` and the GitHub Pages site, so the workflows don't pass a `--dart-define`.
+- **Names filled in:** `kGroupMembers` = Camila Martins, Eline Vieira; the app name stays Bookbloom.
+- **Manual steps live in `docs/MANUAL_STEPS.md`**, in Portuguese because it is for the team, with what is already done and step-by-step instructions for the rest (checking the deploy and rules, the two-account test, Android fingerprints).
+- **README rewritten** for people seeing the project for the first time: features with screenshots, live link, how to run, Firebase, deploy, languages, team.
