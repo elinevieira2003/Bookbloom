@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Brand palette extracted from docs/design-references (spec §9.1).
+/// Brand palette extracted from the team's design references (spec §9.1).
 abstract final class BrandColors {
   static const cream = Color(0xFFF3E6D3);
   static const parchment = Color(0xFFF1D0A5);
