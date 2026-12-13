@@ -8,17 +8,28 @@ feitos; os outros estão em ordem de prioridade.
 - ✅ Projeto Firebase `bookbloom-bfcb9` criado, `lib/firebase_options.dart` no repositório.
 - ✅ Login por Email/Senha, Google e Anônimo ativados.
 - ✅ Firestore criado, os 2 índices compostos criados.
-- ✅ GitHub Pages ligado (Source: GitHub Actions), site no ar.
-- ✅ `elinevieira2003.github.io` nos domínios autorizados do Firebase.
-- ✅ Chave do Google Books restrita a `localhost:5000` e ao site.
+- ✅ Chave do Google Books restrita a `localhost:5000` (falta o domínio da Vercel, veja o passo 0).
 - ✅ Nomes do grupo e nome do app no código.
 
-## 1. Depois do merge do PR da Fase 8: conferir o site (5 min)
+## 0. Hospedagem na Vercel (uma vez, 15 min)
 
-1. No GitHub, abra a aba **Actions** do repositório.
-2. Espere o "Deploy to GitHub Pages" do merge ficar verde (uns 5 minutos).
-   Se ficar vermelho, clique nele e veja qual passo falhou.
-3. Abra https://elinevieira2003.github.io/Bookbloom/ e recarregue forçando
+1. Em https://vercel.com: **Add New → Project**, importe
+   `elinevieira2003/Bookbloom`, escolha **Framework Preset: Other** e deixe os
+   comandos de build vazios (eles vêm do `vercel.json`). Clique em **Deploy**.
+2. Firebase → **Authentication → Settings → Authorized domains** → adicione o
+   domínio da Vercel (ex.: `bookbloom.vercel.app`).
+3. Google Cloud → **APIs e serviços → Credenciais** → chave do Books →
+   **Restrições de sites** → adicione `https://bookbloom.vercel.app/*` (o
+   domínio real).
+4. GitHub → **Settings → Pages** do repositório → desligue o GitHub Pages.
+5. Troque a URL provisória no README pela final.
+
+## 1. Depois de cada merge: conferir o site (5 min)
+
+1. Na Vercel, abra o projeto e veja o deploy de **Production** do merge.
+2. Espere ficar **Ready** (uns 5 minutos, porque baixa o Flutter).
+   Se der erro, clique nele e veja o log do build.
+3. Abra https://bookbloom.vercel.app e recarregue forçando
    (**Ctrl + Shift + R**), senão o navegador mostra a versão antiga.
 4. Confira no rodapé do login: "Feito por: Camila Martins, Eline Vieira".
 
@@ -80,8 +91,8 @@ passos 3 a 5 na máquina da Camila, se ela também for rodar no Android).
 ## 5. Toques finais no GitHub (2 min)
 
 1. Na página do repositório, clique na engrenagem ao lado de **About**.
-2. Em **Website**, cole https://elinevieira2003.github.io/Bookbloom/ e
-   marque "Use your GitHub Pages website". Salve.
+2. Em **Website**, cole a URL da Vercel (ex.: https://bookbloom.vercel.app).
+   Salve.
 
 ## 6. Antes da apresentação
 
@@ -89,4 +100,5 @@ passos 3 a 5 na máquina da Camila, se ela também for rodar no Android).
   automática, como diz o README).
 - Se quiserem prints novos no README, eles ficam em `docs/screenshots/`.
 - Para mudar algo depois: abra um PR; o workflow **Checks** roda analyze,
-  testes e build no PR, e o merge no `main` republica o site sozinho.
+  testes e build no PR, a Vercel publica uma prévia do PR, e o merge no
+  `main` republica o site sozinho.

@@ -134,7 +134,7 @@ class BookSearchApi {
   /// The team's Google Books key, kept in the code at the team's request.
   /// It is a browser key that ships in the web app anyway, and it is
   /// restricted in Google Cloud to the Books API, http://localhost:5000 and
-  /// the GitHub Pages site.
+  /// the published site (Vercel).
   static const teamApiKey = 'AIzaSyAf_5WEsGPWnUWDUibtmHufyaMnUwLhgjI';
 
   /// `--dart-define=BOOKS_API_KEY=...` overrides the team key. An empty

@@ -1,0 +1,7 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "git clone https://github.com/flutter/flutter.git -b stable --depth 1 .flutter-sdk",
+  "buildCommand": ".flutter-sdk/bin/flutter config --no-analytics && .flutter-sdk/bin/flutter pub get && .flutter-sdk/bin/flutter gen-l10n && .flutter-sdk/bin/flutter build web --release --base-href / --dart-define=BOOKS_API_KEY=$BOOKS_API_KEY",
+  "outputDirectory": "build/web",
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

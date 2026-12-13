@@ -7,7 +7,7 @@ you can follow friends to see what they are reading.
 University project for the Mobile Development course (Computer Science).
 Made by **Camila Martins** and **Eline Vieira**.
 
-**Live app:** https://elinevieira2003.github.io/Bookbloom/
+**Live app:** https://bookbloom.vercel.app (placeholder until the final Vercel URL is confirmed)
 
 | Shelves | Focus | Friends |
 |---|---|---|
@@ -53,7 +53,7 @@ choices are explained in [docs/DECISIONS.md](docs/DECISIONS.md).
 Flutter (Material 3) for web and Android · Firebase Authentication · Cloud
 Firestore (screens read data with `FutureBuilder`) · Riverpod · go_router ·
 `flutter_localizations` + `intl` with ARB files · Google Books and Open
-Library APIs · GitHub Actions + GitHub Pages.
+Library APIs · GitHub Actions (checks) + Vercel (hosting).
 
 ```
 lib/
@@ -75,7 +75,7 @@ flutter run -d chrome --web-port 5000
 
 - **Always use port 5000.** The Google Books key (in
   `lib/features/books/book_search_api.dart`) only accepts
-  `http://localhost:5000` and the GitHub Pages site. On another port, book
+  `http://localhost:5000` and the published site. On another port, book
   search uses Open Library only.
 - Google sign-in doesn't open inside the Chrome window that `flutter run`
   starts. To test it, run `flutter run -d web-server --web-port 5000` and open
@@ -100,8 +100,8 @@ The app uses the Firebase project `bookbloom-bfcb9`. Its web config in
 `lib/firebase_options.dart` is public by design. Firebase needs:
 
 - Sign-in methods **Email/Password**, **Google** and **Anonymous** turned on.
-- `elinevieira2003.github.io` in **Authentication → Settings → Authorized
-  domains**.
+- The Vercel domain (e.g. `bookbloom.vercel.app`) in **Authentication →
+  Settings → Authorized domains**.
 - The rules in [`firestore.rules`](firestore.rules) and the indexes in
   [`firestore.indexes.json`](firestore.indexes.json). Publish them with
   `firebase deploy --only firestore`, or paste the rules in the console
@@ -112,15 +112,42 @@ Step-by-step instructions for everything that must be done by hand are in
 
 ## Deploy
 
-Two GitHub Actions workflows:
+The web app is hosted on **Vercel**, connected to this GitHub repository:
 
-- **Checks** (`.github/workflows/checks.yml`) runs on every pull request:
-  analyze, tests and a web build, so problems show up before the merge.
-- **Deploy to GitHub Pages** (`.github/workflows/deploy.yml`) runs on every
-  push to `main`: analyze, tests, `flutter build web --release`, then publishes
-  `build/web`. The site updates a few minutes after each merge.
+- Every push to `main` (each merged pull request) is a **production deploy**
+  to https://bookbloom.vercel.app.
+- Every pull request gets a **preview deploy** with its own URL, posted by
+  Vercel on the pull request.
 
-GitHub Pages must use **Source: GitHub Actions** (repository Settings → Pages).
+Vercel's build image has no Flutter, so [`vercel.json`](vercel.json) makes the
+build download it: the install step clones Flutter stable into `.flutter-sdk/`
+(ignored by git and by `flutter analyze`), and the build step runs
+`flutter pub get`, `flutter gen-l10n` and
+`flutter build web --release --base-href /`. Vercel serves `build/web` and
+sends every path to `index.html`, so deep links and refreshes work. An optional
+`BOOKS_API_KEY` environment variable in Vercel overrides the Google Books key
+in the code; leave it unset to use the team key.
+
+The **Checks** workflow (`.github/workflows/checks.yml`) still runs on every
+pull request: analyze, tests and a web build, so problems show up before the
+merge. Vercel doesn't run the tests, it only builds.
+
+### Vercel setup
+
+Done once, by hand:
+
+1. On https://vercel.com, **Add New → Project**, import
+   `elinevieira2003/Bookbloom`, choose **Framework Preset: Other** and leave
+   the build settings empty (they come from `vercel.json`). Click **Deploy**.
+   The first build takes a few minutes because it downloads Flutter.
+2. Firebase console → **Authentication → Settings → Authorized domains** →
+   add the Vercel domain (e.g. `bookbloom.vercel.app`). Without it Google
+   sign-in closes without signing in.
+3. Google Cloud console → **APIs & Services → Credentials** → the Books API
+   key → **Website restrictions** → add `https://bookbloom.vercel.app/*`
+   (the real domain). Without it book search falls back to Open Library.
+4. GitHub → repository **Settings → Pages** → turn GitHub Pages off.
+5. Replace the placeholder URL in this README with the final one.
 
 ## Languages
 

@@ -117,7 +117,7 @@ Small choices made where the spec was open. Newest last.
 
 ## Google Books key
 
-- The key is restricted in Google Cloud to the Books API and to `http://localhost:5000/*` and the GitHub Pages site. Google doesn't accept a wildcard port, so local runs use `--web-port 5000` (see README).
+- The key is restricted in Google Cloud to the Books API and to `http://localhost:5000/*` and the published site (now the Vercel domain). Google doesn't accept a wildcard port, so local runs use `--web-port 5000` (see README).
 - The team chose to keep the key in the code (`book_search_api.dart`), so nobody needs extra flags. It is a browser key that ships in the web app anyway, and the restrictions above protect it. `--dart-define=BOOKS_API_KEY=...` still overrides it.
 
 ## Settings follow the account
@@ -211,7 +211,16 @@ Small choices made where the spec was open. Newest last.
 - **The deploy itself was already done** (PR 6): every push to `main` builds and publishes the site. Phase 8 adds `flutter analyze` to it, so a warning stops a deploy the same way a failing test does.
 - **New "Checks" workflow on pull requests** runs analyze, tests and a release web build without publishing, so the team sees a problem before merging instead of after.
 - **Flutter version in CI is "stable"**, not pinned, like the spec asks. If a future stable release breaks the build, pin `flutter-version` in both workflows.
-- **No `BOOKS_API_KEY` secret.** The team chose to keep the Google Books key in the code (public repo), restricted to `localhost:5000` and the GitHub Pages site, so the workflows don't pass a `--dart-define`.
+- **No `BOOKS_API_KEY` secret.** The team chose to keep the Google Books key in the code (public repo), restricted to `localhost:5000` and the published site, so the build doesn't need a `--dart-define`.
 - **Names filled in:** `kGroupMembers` = Camila Martins, Eline Vieira; the app name stays Bookbloom.
 - **Manual steps live in `docs/MANUAL_STEPS.md`**, in Portuguese because it is for the team, with what is already done and step-by-step instructions for the rest (checking the deploy and rules, the two-account test, Android fingerprints).
 - **README rewritten** for people seeing the project for the first time: features with screenshots, live link, how to run, Firebase, deploy, languages, team.
+
+## Hosting moved to Vercel
+
+- **GitHub Pages → Vercel.** Vercel connects to the GitHub repository: every push to `main` is a production deploy and every pull request gets a preview URL, so the team can try a change before merging. `.github/workflows/deploy.yml` was removed.
+- **Flutter is downloaded during the build.** Vercel's build image has no Flutter, so `vercel.json`'s install step clones Flutter stable (shallow) into `.flutter-sdk/`, which is in `.gitignore` and excluded from `flutter analyze`. Like CI, it isn't pinned; if a future stable breaks the build, change `-b stable` to a version tag.
+- **Served from the root.** The build uses `--base-href /`, and a rewrite sends every path to `index.html`. The app uses go_router's default hash URLs, no asset or link names `/Bookbloom/`, and Firebase Auth uses the popup on web, so nothing depended on the old base path.
+- **`flutter gen-l10n` runs in the build** even though the generated files are committed, so an edited ARB file can't ship stale texts.
+- **`BOOKS_API_KEY` is passed through** (`--dart-define=BOOKS_API_KEY=$BOOKS_API_KEY`). Unset in Vercel it is empty and the app keeps the team key in the code, so nothing has to be configured.
+- **Checks stay in GitHub Actions.** Vercel only builds; analyze and tests keep running in `checks.yml` on every pull request.

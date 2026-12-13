@@ -2,7 +2,7 @@
 
 Final review in Phase 8: every file below exists on `main`, and the "Tests"
 column names the test files that check the requirement. All tests run on every
-pull request (Checks workflow) and before every deploy.
+pull request (Checks workflow).
 
 | # | Requirement | Where | Tests | Status |
 |---|---|---|---|---|
@@ -18,7 +18,7 @@ pull request (Checks workflow) and before every deploy.
 | 10 | Help button on every main screen | `lib/core/widgets/help_button.dart` in `AppScaffold`, `lib/features/help/help_screen.dart` (opens at the current screen's topic), `onboarding_screen.dart`, guided tour in `lib/features/help/tour/` | `phase6_test.dart`, `tour_test.dart` | Done |
 | 11 | Responsive (phone, desktop, resized window) | `lib/core/widgets/app_shell.dart`, `lib/core/utils/breakpoints.dart`; two columns in Focus, Profile and Friends | `widget_test.dart`, `phase6_test.dart`, `translations_test.dart` (320 px / 140% text) | Done |
 | 12 | Code on GitHub | https://github.com/elinevieira2003/Bookbloom | n/a | Done |
-| 13 | Published on the web (GitHub Pages) | `.github/workflows/deploy.yml` (every push to `main`), `.github/workflows/checks.yml` (every pull request); live at https://elinevieira2003.github.io/Bookbloom/ | n/a | Done (Phase 8 adds analyze and PR checks) |
+| 13 | Published on the web (Vercel) | `vercel.json` (Vercel builds with Flutter stable; every push to `main` is a production deploy, every pull request a preview), `.github/workflows/checks.yml` (analyze, tests and build on every pull request); live at https://bookbloom.vercel.app (placeholder) | n/a | Done (moved from GitHub Pages to Vercel) |
 | 14 | Usability first | §10 rules: Undo instead of "Are you sure?", empty/loading/error states with a next step, ≥ 48 px targets, tooltips on icon buttons, Help everywhere, reduce motion | `phase6_test.dart`, `translations_test.dart` | Reviewed in Phase 6 |
 
 Steps that only the team can do (Firebase console, Android fingerprints, the
