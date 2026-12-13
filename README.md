@@ -1,13 +1,10 @@
 # Bookbloom
 
-A cozy reading tracker made with Flutter. Your books stand as illustrated
-spines on three shelves, a focus timer grows a little plant while you read, and
-you can follow friends to see what they are reading.
+Bookbloom é um aplicativo para acompanhar leituras de um jeito acolhedor e visual. Os livros do usuário aparecem como lombadas ilustradas em três estantes: Quero ler, Lendo e Lidos. Dá para adicionar um livro em poucos toques, buscando por título, autor ou ISBN (Google Books e Open Library), e também marcar favoritos, dar notas com estrelas e registrar em que página a leitura parou.
 
-University project for the Mobile Development course (Computer Science).
-Made by **Camila Martins** and **Eline Vieira**.
+Para incentivar o hábito de ler, o app tem um modo foco: a pessoa escolhe o livro e uma planta (flor, arbusto ou árvore), inicia o cronômetro, e a planta cresce enquanto ela lê. Cada sessão vira uma planta no seu jardim pessoal. No perfil, ficam os 4 livros favoritos e os últimos lidos. Na área de amigos, é possível seguir outras pessoas pelo @usuário e ver o que elas estão lendo.
 
-**Live app:** https://elinevieira2003.github.io/Bookbloom/
+O app pode ser usado com conta (email/senha ou Google) ou sem conta, como convidado. Ele está disponível em 23 idiomas, tem tema claro e escuro, permite ajustar o tamanho e o tipo da letra e se adapta a celular, tablet e computador. Foi feito em Flutter, com Firebase (autenticação e banco de dados Cloud Firestore), e está publicado em https://elinevieira2003.github.io/Bookbloom/.
 
 | Shelves | Focus | Friends |
 |---|---|---|
