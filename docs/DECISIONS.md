@@ -118,7 +118,7 @@ Small choices made where the spec was open. Newest last.
 ## Google Books key
 
 - The key is restricted in Google Cloud to the Books API and to `http://localhost:5000/*` and the GitHub Pages site. Google doesn't accept a wildcard port, so local runs use `--web-port 5000` (see README).
-- The team chose to keep the key in the code (`book_search_api.dart`), so nobody needs extra flags. This differs from CLAUDE.md §7.1. It is a browser key that ships in the web app anyway, and the restrictions above protect it. `--dart-define=BOOKS_API_KEY=...` still overrides it.
+- The team chose to keep the key in the code (`book_search_api.dart`), so nobody needs extra flags. It is a browser key that ships in the web app anyway, and the restrictions above protect it. `--dart-define=BOOKS_API_KEY=...` still overrides it.
 
 ## Settings follow the account
 

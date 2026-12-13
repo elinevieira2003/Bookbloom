@@ -1,4 +1,4 @@
-# Requirements checklist (CLAUDE.md §3)
+# Requirements checklist
 
 Final review in Phase 8: every file below exists on `main`, and the "Tests"
 column names the test files that check the requirement. All tests run on every
